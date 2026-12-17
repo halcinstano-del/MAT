@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlomky na obdĺžnikovom modeli</title>
+<meta name="claude:search" content="Interaktívna učebná pomôcka o zlomkoch pre základnú školu. Žiak volí čísla a na obdĺžnikovom modeli celku vidí krok za krokom rozširovanie, krátenie, sčítanie, odčítanie, násobenie a delenie zlomkov aj prevod zlomku na desatinné číslo delením s číselnou osou a naopak. Každá téma má databázu 15 príkladov. Pripomína zošit so štvorčekovým papierom s modrými a žltými vyfarbenými dielmi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#16204a,#e9edff);--mut:light-dark(#4a5580,#a9b3dd);
+--c1:light-dark(#2f5bea,#6f8fff);--c2:light-dark(#ffc21f,#f0b323);--ac:light-dark(#e5412d,#ff6d56);
+--cell:light-dark(#ffffff,#1a2552);--grid:light-dark(#b3bee6,#44528a);--rule:light-dark(#e3e8f7,#1b2550);
+--hd:light-dark(#1b3aa8,#15265e);--pan:light-dark(#f0f3ff,#141d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff;padding-bottom:0!important}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0 0 18px;max-width:62ch;color:#dfe6ff}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:6px;padding-bottom:0}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500;background:rgba(255,255,255,.1)}
+.tabs a:hover{background:rgba(255,255,255,.2)}
+.tabs a.on{background:var(--bg);color:var(--ink)}
+main .in{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){main .in{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--pan);border-radius:16px;padding:20px}
+h2{font-size:26px;line-height:1.1;margin:0 0 16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.seg button{flex:1 1 140px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.seg button,.opts button,.sp button,.chip,.go{background:var(--bg);border:2px solid var(--grid);border-radius:10px;min-height:44px}
+.seg button.on,.opts button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.ctls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.ctl{display:grid;gap:6px;justify-items:center}
+.lb{font-size:14px;color:var(--mut)}
+.fin{display:grid;gap:0;justify-items:center}
+.fin hr{border:0;height:3px;width:100%;background:var(--ink);margin:6px 0}
+.sp{display:flex;gap:4px}
+.sp button{width:44px;font-size:22px;line-height:1}
+input{font:inherit;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--grid);border-radius:10px;height:44px;text-align:center}
+input[type=number]{width:64px;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.txt{display:flex;gap:6px}.txt input{width:120px}
+.go{padding:0 14px}
+.ch{width:100%;display:grid;gap:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{width:44px;font-weight:500}
+.op{font-size:30px;font-weight:700;color:var(--mut);line-height:1}
+.eq{font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:22px 0 8px;padding:14px 0;border-top:2px solid var(--grid);border-bottom:2px solid var(--grid)}
+.eq div+div{margin-top:8px;font-size:.8em;color:var(--mut)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15}
+.fr i{font-style:normal;padding:0 .2em}
+.fr i:first-child{border-bottom:.1em solid currentColor}
+.note{color:var(--ac);font-weight:500}
+.rule{font-size:15px;color:var(--mut);margin:14px 0}
+.rnd{background:var(--ac);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:500}
+#stage{background:var(--bg);border:1px solid var(--grid);border-radius:16px;padding:4px clamp(14px,2.4vw,28px)}
+.step{padding:20px 0;border-top:1px solid var(--grid)}
+.step:first-child{border-top:0}
+.step>p{margin:0 0 14px;max-width:70ch;font-size:17px}
+.step>p b{color:var(--c1)}
+.figs{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:20px}
+.ws{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ws svg{width:min(280px,100%);height:auto;display:block}
+.ws.sm svg{width:min(130px,100%)}
+.ws.sq svg{width:min(210px,100%)}
+.ws.sq.sm svg{width:min(150px,100%)}
+svg line,svg rect{vector-effect:non-scaling-stroke}
+.bg{fill:var(--cell)}.a{fill:var(--c1)}.b{fill:var(--c2)}.ab{fill:var(--ac)}.x{fill:url(#hatch)}
+.ln{stroke:var(--grid);stroke-width:1.2}.fn{stroke:var(--grid);stroke-width:.5;opacity:.7}
+.a~.ln{stroke:var(--grid)}
+.cut{stroke:var(--ac);stroke-width:2.5;stroke-dasharray:6 4}
+.gr{stroke:var(--ink);stroke-width:4}
+.bd{fill:none;stroke:var(--ink);stroke-width:3}
+.ov{text-decoration:overline}
+.nlf{width:100%}.nlf svg{width:100%;max-width:720px;height:auto;display:block}
+.ax{stroke:var(--ink);stroke-width:2}.ht{stroke:var(--grid);stroke-width:1}
+.nb{fill:var(--ink);font-size:26px;font-weight:700;text-anchor:middle}
+.ns{fill:var(--mut);font-size:17px;text-anchor:middle}
+.mk{stroke:var(--ac);stroke-width:2.5;stroke-dasharray:6 4}.dot{fill:var(--ac)}
+.ml{fill:var(--ac);font-size:26px;font-weight:700}
+table{border-collapse:collapse;font-size:16px}
+td,th{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--grid)}
+th{font-weight:500;color:var(--mut);font-size:14px}
+.db h2{margin-bottom:6px}
+.db p{margin:0 0 16px;color:var(--mut)}
+#db{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.chip{min-height:72px;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.chip small{font-size:13px;color:var(--mut)}
+.chip.on{border-color:var(--c1);background:var(--pan);box-shadow:inset 0 0 0 2px var(--c1)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="8" height="8" class="bg"/><rect width="3" height="8" style="fill:var(--ac)"/></pattern></defs></svg>
+
+<header class="band"><div class="in">
+<h1>Zlomky</h1>
+<p>Celok je obdĺžnik. Zvoľ čísla a sleduj, čo sa deje s dielmi pri každej úprave zlomku.</p>
+<nav class="tabs scroll" id="nav" aria-label="Témy"></nav>
+</div></header>
+
+<main class="band"><div class="in">
+<aside id="ctl"></aside>
+<section id="stage" aria-live="polite"></section>
+</div></main>
+
+<section class="band db"><div class="in">
+<h2 id="dbt">Databáza príkladov</h2>
+<p>15 pripravených príkladov k zvolenej téme. Klikni na príklad a zobrazí sa krok za krokom.</p>
+<div id="db"></div>
+</div></section>
+
+<footer class="band"><div class="in">Modrá a žltá: vyfarbené diely zlomkov · červená: výsledok alebo prekryv · prečiarknuté: odobrané diely.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const cl=(v,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(+v||lo)));
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const PL={diel:['diel','diely','dielov'],cast:['časť','časti','častí'],pas:['pás','pásy','pásov'],kus:['kúsok','kúsky','kúskov'],des:['desatina','desatiny','desatín'],sto:['stotina','stotiny','stotín'],tis:['tisícina','tisíciny','tisícin'],raz:['raz','razy','razy']};
+const pl=(n,k)=>{const f=PL[k];return n==1?f[0]:(n>=2&&n<=4?f[1]:f[2])};
+const W=(n,k)=>`${n} ${pl(n,k)}`;
+const vyf=n=>n==1?'vyfarbený je 1':n<5?`vyfarbené sú ${n}`:`vyfarbených je ${n}`;
+const mix=(P,Q)=>`${Math.floor(P/Q)}${F(P%Q,Q)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- kreslenie obdĺžnikového modelu ---------- */
+function whole(o){
+  const {cols,rows=1,cls,cuts,group=0,w=300,h=170}=o;
+  const cw=w/cols,rh=h/rows;let s=`<rect class="bg" width="${w}" height="${h}"/>`;
+  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const k=cls(c,r);if(k)s+=`<rect class="${k}" x="${(c*cw).toFixed(2)}" y="${(r*rh).toFixed(2)}" width="${(cw+.4).toFixed(2)}" height="${(rh+.4).toFixed(2)}"/>`}
+  for(let i=1;i<cols;i++){const x=(i*cw).toFixed(2);s+=`<line class="${group&&i%group==0?'gr':'ln'}" x1="${x}" x2="${x}" y1="0" y2="${h}"/>`}
+  for(let j=1;j<rows;j++){const y=(j*rh).toFixed(2);s+=`<line class="${cuts?'cut':rows>20?(j%10?'fn':'ln'):'ln'}" x1="0" x2="${w}" y1="${y}" y2="${y}"/>`}
+  return `<svg viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="obdĺžnik – celok">${s}<rect class="bd" width="${w}" height="${h}"/></svg>`;
+}
+function multi(o){
+  const n=o.n||1;let h='';
+  for(let w=0;w<n;w++)h+=whole({...o,cls:(c,r)=>o.cls(c,r,w)});
+  return `<div class="ws${o.small||n>2?' sm':''}${o.sq?' sq':''}">${h}</div>`;
+}
+const colF=(a,cols,k='a')=>(c,r,w)=>w*cols+c<a?k:'';
+const bar=(a,b,o={})=>multi({n:Math.max(1,Math.ceil(a/b)),cols:b,cls:colF(a,b,o.k||'a'),...o});
+const fig=(g,cap='')=>`<figure>${g}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const op=x=>`<span class="op">${x}</span>`;
+function decGrid(N,m,o={}){
+  const U=10**m,rows=m==1?1:m==2?10:100;
+  return multi({n:Math.max(1,Math.ceil(N/U)),cols:10,rows,sq:m>1,w:m==1?300:200,h:m==1?80:200,cls:(c,r,w)=>w*U+c*rows+r<N?'a':'',...o});
+}
+
+function numLine(a,b,lab){
+  const u=Math.max(1,Math.ceil(a/b)),Wd=640,p=24,L=(Wd-2*p)/u,cw=L/b,X=p+a/b*L,y=136,f=v=>v.toFixed(2);let s='';
+  for(let w=0;w<u;w++){const x0=p+w*L;s+=`<rect class="bg" x="${f(x0)}" y="8" width="${f(L)}" height="56"/>`;
+    for(let c=0;c<b;c++)if(w*b+c<a)s+=`<rect class="a" x="${f(x0+c*cw)}" y="8" width="${f(cw+.4)}" height="56"/>`;
+    if(b<=40)for(let c=1;c<b;c++)s+=`<line class="ln" x1="${f(x0+c*cw)}" x2="${f(x0+c*cw)}" y1="8" y2="64"/>`;
+    s+=`<rect class="bd" x="${f(x0)}" y="8" width="${f(L)}" height="56"/>`}
+  s+=`<line class="ax" x1="${p-14}" x2="${Wd-p+14}" y1="${y}" y2="${y}"/>`;
+  const per=u==1?100:10;
+  for(let i=0;i<=u*per;i++){const x=f(p+i*L/per),M=i%per==0,T=u==1?i%10==0:true,H=u==1?i%50==0:i%5==0,d=M?14:H?10:T?7:3;
+    s+=`<line class="${T||M?'ax':'ht'}" x1="${x}" x2="${x}" y1="${y-d}" y2="${y+d}"/>`;
+    if(M)s+=`<text class="nb" x="${x}" y="${y+42}">${i/per}</text>`;
+    else if(u==1&&T)s+=`<text class="ns" x="${x}" y="${y+36}">0,${i/10}</text>`;
+    else if(u>1&&H)s+=`<text class="ns" x="${x}" y="${y+36}">${String(i/10).replace('.',',')}</text>`}
+  const right=X>Wd-170;
+  s+=`<line class="mk" x1="${f(X)}" x2="${f(X)}" y1="8" y2="${y}"/><circle class="dot" cx="${f(X)}" cy="${y}" r="8"/><text class="ml" x="${f(right?X-10:X+10)}" y="${y-26}" text-anchor="${right?'end':'start'}">${lab}</text>`;
+  return `<svg viewBox="0 0 ${Wd} 196" role="img" aria-label="obdĺžnikový model nad číselnou osou">${s}</svg>`;
+}
+
+/* ---------- výsledok: krátenie a zmiešané číslo ---------- */
+function chain(p,q){
+  if(p==0)return['0'];
+  const g=gcd(p,q),P=p/g,Q=q/g,o=[];
+  if(Q==1)return[String(P)];
+  if(g>1)o.push(F(P,Q));
+  if(P>Q)o.push(mix(P,Q));
+  return o;
+}
+function lastStep(p,q,k='a'){
+  if(p==0)return['Výsledok je 0 – nezostal žiadny vyfarbený diel.',''];
+  const g=gcd(p,q),P=p/g,Q=q/g,t=[];
+  if(g>1)t.push(`Výsledok ${F(p,q)} sa dá krátiť číslom ${g}: spojíme vždy ${g} diely do jedného väčšieho.`);
+  if(Q==1)t.push(`Výsledok je celé číslo ${P}.`);
+  else if(P>Q)t.push(`Nepravý zlomok ${F(P,Q)} zapíšeme ako zmiešané číslo ${mix(P,Q)}: ${(w=>w==1?'1 celok':w+(w<5?' celky':' celkov'))(Math.floor(P/Q))} a ${F(P%Q,Q)}.`);
+  if(!t.length)return null;
+  return[t.join(' '),g>1&&Q<=40?fig(bar(P,Q,{k,group:0}),F(P,Q)):''];
+}
+
+/* ---------- prevod na desatinné číslo: delenie ---------- */
+function longDiv(a,b){
+  const ip=Math.floor(a/b);let r=a%b;const rows=[[`${a} : ${b}`,ip,r]],digs=[],seen={};let rep=-1;
+  while(r&&digs.length<14){
+    if(seen[r]!==undefined){rep=seen[r];break}
+    seen[r]=digs.length;const n=r*10,d=Math.floor(n/b);r=n%b;digs.push(d);rows.push([`${n} : ${b}`,d,r]);
+  }
+  let str=String(ip);
+  if(digs.length){str+=','+(rep>=0?digs.slice(0,rep).join('')+`<span class="ov">${digs.slice(rep).join('')}</span>`:digs.join('')+(r?'…':''))}
+  return{ip,digs,rep,rows,r,str};
+}
+
+/* ---------- ovládanie ---------- */
+const num=(k,v)=>`<div class="sp"><button type="button" id="m-${k}" data-k="${k}" data-d="-1" aria-label="zmenšiť">−</button><input id="i-${k}" data-k="${k}" type="number" inputmode="numeric" value="${v}" aria-label="${k}"><button type="button" id="p-${k}" data-k="${k}" data-d="1" aria-label="zväčšiť">+</button></div>`;
+const fin=(a,b,l,s)=>`<div class="ctl"><span class="lb">${l}</span><div class="fin">${num(a,s[a])}<hr>${num(b,s[b])}</div></div>`;
+const stp=(k,l,s)=>`<div class="ctl"><span class="lb">${l}</span>${num(k,s[k])}</div>`;
+const chs=(k,l,opts,s)=>`<div class="ch"><span class="lb">${l}</span><div class="opts">${opts.map(v=>`<button type="button" id="c-${k}-${v}" data-k="${k}" data-v="${v}" class="${v==s[k]?'on':''}">${v}</button>`).join('')}</div></div>`;
+const divs=n=>{const o=[];for(let i=2;i<=n;i++)if(n%i==0)o.push(i);return o};
+
+/* ---------- témy ---------- */
+const M={
+roz:{t:'Rozširovanie zlomkov',keys:['a','b','k'],
+ ex:[[1,2,2],[1,2,3],[1,3,2],[2,3,2],[1,4,3],[3,4,2],[2,5,2],[1,3,4],[3,5,3],[1,6,2],[5,6,2],[2,7,3],[3,8,2],[4,5,4],[1,2,5]],
+ lab:e=>`${F(e.a,e.b)}<small>číslom ${e.k}</small>`,
+ fix(s){s.b=cl(s.b,1,12);s.a=cl(s.a,1,2*s.b);s.k=cl(s.k,2,10)},
+ ctl:s=>fin('a','b','Zlomok',s)+chs('k','Rozšír číslom',[2,3,4,5,6,7,8,9,10],s),
+ rule:'Rozšíriť zlomok znamená vynásobiť čitateľa aj menovateľa tým istým číslom (rôznym od nuly). Hodnota zlomku sa nezmení – diely sú menšie, ale je ich viac.',
+ run({a,b,k}){
+  const row=[1,2,3,4,5].map(i=>F(a*i,b*i)).join(' = ');
+  return{eq:`${F(a,b)} = ${F(a+'·'+k,b+'·'+k)} = ${F(a*k,b*k)}`,
+  note:`Rad rovnakých zlomkov: ${row} = …`,
+  steps:[
+   [`Zlomok ${F(a,b)}: celok je rozdelený na ${W(b,'diel')}, ${vyf(a)}.`,fig(bar(a,b),F(a,b))],
+   [`Každý diel rozrežeme vodorovnými čiarami na ${k} ${pl(k,'cast')} (červené čiary). Vyfarbená plocha sa nezmenila.`,fig(bar(a,b,{rows:k,cuts:1}))],
+   [`Celok má teraz ${b} · ${k} = ${W(b*k,'diel')}, vyfarbených je ${a} · ${k} = ${a*k}. Oba zlomky zaberajú rovnakú plochu, preto sú rovnaké.`,
+    fig(bar(a,b),F(a,b))+op('=')+fig(bar(a,b,{rows:k}),F(a*k,b*k))]
+  ]}}},
+kra:{t:'Krátenie zlomkov',keys:['a','b','d'],
+ ex:[[2,4],[3,6],[4,8],[6,8],[2,6],[4,6],[6,9],[3,12],[8,12],[6,10],[9,12],[10,15],[12,16],[4,10],[12,18]].map(([a,b])=>[a,b,gcd(a,b)]),
+ lab:e=>`${F(e.a,e.b)}<small>číslom ${e.d}</small>`,
+ fix(s){s.b=cl(s.b,2,24);s.a=cl(s.a,1,2*s.b);const c=divs(gcd(s.a,s.b));if(c.length&&!c.includes(+s.d))s.d=c[0]},
+ ctl:s=>{const c=divs(gcd(s.a,s.b));return fin('a','b','Zlomok',s)+(c.length?chs('d','Krátiť číslom (len spoločné delitele)',c,s):`<p class="note">${s.a} a ${s.b} nemajú spoločného deliteľa väčšieho ako 1.</p>`)},
+ rule:'Krátiť zlomok znamená vydeliť čitateľa aj menovateľa tým istým číslom – ich spoločným deliteľom. Malé diely spájame do väčších, hodnota zlomku sa nemení.',
+ run({a,b,d}){
+  const g=gcd(a,b);
+  if(g==1)return{eq:`${F(a,b)}`,note:'Zlomok je v základnom tvare – nedá sa krátiť.',steps:[[`Zlomok ${F(a,b)}: ${W(b,'diel')}, ${vyf(a)}. Vyfarbené diely sa nedajú rozdeliť do rovnakých skupín tak, aby sa zároveň rozdelil celý celok – zlomok je v základnom tvare.`,fig(bar(a,b),F(a,b))]]};
+  const A=a/d,B=b/d,g2=gcd(A,B);
+  return{eq:`${F(a,b)} = ${F(a+' : '+d,b+' : '+d)} = ${F(A,B)}`,
+  note:g2>1?`${F(A,B)} sa dá ešte krátiť číslom ${g2}. Najväčší spoločný deliteľ je ${g} – krátením číslom ${g} dostaneš hneď základný tvar ${F(a/g,b/g)}.`:(d<g?'':`Krátili sme najväčším spoločným deliteľom – ${F(A,B)} je základný tvar.`),
+  steps:[
+   [`Zlomok ${F(a,b)}: celok má ${W(b,'diel')}, ${vyf(a)}. Spoločné delitele čísel ${a} a ${b}: ${divs(g).join(', ')}.`,fig(bar(a,b),F(a,b))],
+   [`Spojíme vždy ${d} susedné diely do jedného väčšieho (hrubé čiary). Delíme ${d} oba počty: ${b} : ${d} = ${B} a ${a} : ${d} = ${A}.`,fig(bar(a,b,{group:d}))],
+   [`Z ${b} malých dielov vzniklo ${B} väčších, ${vyf(A)}. Vyfarbená plocha je stále rovnaká.`,fig(bar(a,b),F(a,b))+op('=')+fig(bar(A,B),F(A,B))]
+  ]}}},
+sci:{t:'Sčítanie zlomkov',keys:['a','b','c','d'],
+ ex:[[1,4,2,4],[2,5,1,5],[1,2,1,4],[1,3,1,6],[1,2,1,3],[2,3,1,4],[1,4,1,6],[3,8,1,4],[2,5,1,2],[1,6,2,3],[3,4,1,8],[1,2,2,5],[5,6,1,4],[3,4,2,3],[2,3,5,6]],
+ lab:e=>`${F(e.a,e.b)} + ${F(e.c,e.d)}`,
+ fix(s){s.b=cl(s.b,2,12);s.d=cl(s.d,2,12);s.a=cl(s.a,1,s.b);s.c=cl(s.c,1,s.d)},
+ ctl:s=>fin('a','b','1. zlomok',s)+op('+')+fin('c','d','2. zlomok',s),
+ rule:'Sčítať môžeme len rovnako veľké diely. Zlomky preto rozšírime na spoločný menovateľ a potom sčítame čitateľov; menovateľ zostáva.',
+ run:s=>addSub(s,1)},
+odc:{t:'Odčítanie zlomkov',keys:['a','b','c','d'],
+ ex:[[3,5,1,5],[5,6,1,6],[1,2,1,4],[2,3,1,6],[1,2,1,3],[3,4,1,2],[5,8,1,4],[3,4,1,3],[2,3,1,4],[5,6,1,2],[7,8,1,2],[4,5,1,2],[5,6,3,4],[7,10,2,5],[11,12,1,3]],
+ lab:e=>`${F(e.a,e.b)} − ${F(e.c,e.d)}`,
+ fix(s){s.b=cl(s.b,2,12);s.d=cl(s.d,2,12);s.a=cl(s.a,1,2*s.b);s.c=cl(s.c,1,s.d)},
+ ctl:s=>fin('a','b','Menšenec',s)+op('−')+fin('c','d','Menšiteľ',s),
+ rule:'Odčítať môžeme len rovnako veľké diely. Zlomky rozšírime na spoločný menovateľ a od čitateľa odčítame čitateľa; menovateľ zostáva.',
+ run:s=>addSub(s,0)},
+nasc:{t:'Násobenie zlomku celým číslom',sub:'Zlomok · celé číslo',keys:['a','b','k'],
+ ex:[[1,4,2],[1,3,3],[2,5,2],[1,2,3],[3,4,2],[2,3,3],[1,6,4],[3,8,2],[2,5,3],[3,4,3],[1,5,4],[5,6,2],[2,7,3],[3,10,4],[4,9,2]],
+ lab:e=>`${F(e.a,e.b)} · ${e.k}`,
+ fix(s){s.b=cl(s.b,2,12);s.a=cl(s.a,1,s.b);s.k=cl(s.k,2,10)},
+ ctl:s=>fin('a','b','Zlomok',s)+op('·')+stp('k','Celé číslo',s),
+ rule:'Zlomok násobíme celým číslom tak, že týmto číslom vynásobíme čitateľa. Menovateľ (veľkosť dielov) sa nemení.',
+ run({a,b,k}){
+  const p=a*k,n=Math.max(1,Math.ceil(p/b));
+  const L=lastStep(p,b);
+  return{eq:[`${F(a,b)} · ${k}`,F(a+' · '+k,b),F(p,b),...chain(p,b).filter(x=>x!=F(p,b))].join(' = '),
+  steps:[
+   [`Násobiť číslom ${k} znamená zobrať zlomok ${F(a,b)} ${k}-krát a sčítať: ${Array(k).fill(F(a,b)).join(' + ')}.`,Array.from({length:k},()=>fig(bar(a,b,{small:1}))).join(op('+'))],
+   [`Všetky vyfarbené diely poukladáme do celkov za sebou (každá kópia má inú farbu). Spolu ${a} · ${k} = ${W(p,'diel')} veľkosti ${F(1,b)}.`,
+    fig(multi({n,cols:b,small:n>1,cls:(c,r,w)=>{const i=w*b+c;return i<p?(Math.floor(i/a)%2?'b':'a'):''}}),F(p,b))],
+   ...(L?[L]:[])
+  ]}}},
+nasz:{t:'Násobenie zlomku zlomkom',sub:'Zlomok · zlomok',keys:['a','b','c','d'],
+ ex:[[1,2,1,2],[1,2,1,3],[2,3,1,2],[1,3,3,4],[3,4,1,2],[2,3,3,4],[1,4,2,3],[2,5,1,2],[3,5,2,3],[3,4,2,5],[1,2,4,5],[4,5,3,4],[5,6,2,3],[2,3,4,5],[5,8,2,3]],
+ lab:e=>`${F(e.a,e.b)} · ${F(e.c,e.d)}`,
+ fix(s){s.b=cl(s.b,2,10);s.d=cl(s.d,2,10);s.a=cl(s.a,1,s.b);s.c=cl(s.c,1,s.d)},
+ ctl:s=>fin('a','b','1. zlomok',s)+op('·')+fin('c','d','2. zlomok',s),
+ rule:'Čitateľa násobíme čitateľom, menovateľa menovateľom. Násobiť zlomkom znamená zobrať „časť z časti“ – preto je súčin menší ako každý z činiteľov (ak sú oba menšie ako 1).',
+ run({a,b,c,d}){
+  const L=lastStep(a*c,b*d,'ab');
+  return{eq:[`${F(a,b)} · ${F(c,d)}`,F(a+' · '+c,b+' · '+d),F(a*c,b*d),...chain(a*c,b*d)].join(' = '),
+  steps:[
+   [`Najprv ${F(a,b)}: celok rozdelíme zvislými čiarami na ${W(b,'diel')} a vyfarbíme ${a} (modrá).`,fig(bar(a,b),F(a,b))],
+   [`Z tejto časti zoberieme ${F(c,d)}: celok rozdelíme vodorovnými čiarami na ${W(d,'pas')} a vyznačíme ${c} (žltá). Kde sa farby prekrývajú (červená), je ${F(c,d)} z ${F(a,b)}.`,
+    fig(multi({cols:b,rows:d,cuts:1,cls:(x,y)=>x<a&&y<c?'ab':x<a?'a':y<c?'b':''}))],
+   [`Celok je teraz rozdelený na ${b} · ${d} = ${b*d} rovnakých dielikov, červených je ${a} · ${c} = ${a*c}.`,
+    fig(multi({cols:b,rows:d,cls:(x,y)=>x<a&&y<c?'ab':''}),F(a*c,b*d))],
+   ...(L?[L]:[])
+  ]}}},
+delc:{t:'Delenie zlomku celým číslom',sub:'Zlomok : celé číslo',keys:['a','b','k'],
+ ex:[[1,2,2],[1,2,3],[2,3,2],[3,4,3],[1,3,2],[4,5,2],[2,5,3],[3,4,2],[1,4,2],[6,7,3],[2,3,4],[5,6,5],[1,2,4],[3,5,2],[4,9,4]],
+ lab:e=>`${F(e.a,e.b)} : ${e.k}`,
+ fix(s){s.b=cl(s.b,2,12);s.a=cl(s.a,1,2*s.b);s.k=cl(s.k,2,8)},
+ ctl:s=>fin('a','b','Zlomok',s)+op(':')+stp('k','Celé číslo',s),
+ rule:'Zlomok delíme celým číslom tak, že týmto číslom vynásobíme menovateľa (diely sa zmenšia). Je to to isté ako násobiť zlomkom 1/k.',
+ run({a,b,k}){
+  const n=Math.max(1,Math.ceil(a/b)),L=lastStep(a,b*k,'ab');
+  return{eq:[`${F(a,b)} : ${k}`,F(a,b+' · '+k),F(a,b*k),...chain(a,b*k)].join(' = '),
+  note:a%k==0?`Tu sa dá deliť aj priamo čitateľ: ${a} : ${k} = ${a/k}, teda ${F(a/k,b)} – vyjde to isté.`:'',
+  steps:[
+   [`Zlomok ${F(a,b)}: ${W(b,'diel')} v celku, ${vyf(a)}.`,fig(bar(a,b),F(a,b))],
+   [`Vyfarbenú časť rozdelíme vodorovnými čiarami na ${k} ${pl(k,'cast')}. Jedna z nich (červená) je výsledok delenia.`,
+    fig(multi({n,cols:b,rows:k,cuts:1,cls:(c,r,w)=>w*b+c<a?(r==0?'ab':'a'):''}))],
+   [`Ako sa volá červená časť? Celok je teraz rozrezaný na ${b} · ${k} = ${W(b*k,'kus')} a červených je ${a}.`,
+    fig(multi({n,cols:b,rows:k,cls:(c,r,w)=>w*b+c<a&&r==0?'ab':''}),F(a,b*k))],
+   ...(L?[L]:[])
+  ]}}},
+delz:{t:'Delenie zlomku zlomkom',sub:'Zlomok : zlomok',keys:['a','b','c','d'],
+ ex:[[1,2,1,4],[3,4,1,4],[1,2,1,6],[2,3,1,6],[3,4,1,8],[1,2,1,8],[2,3,1,3],[5,6,1,3],[3,4,3,8],[1,2,3,4],[2,3,3,4],[3,5,3,10],[5,4,1,2],[3,2,3,4],[7,8,1,4]],
+ lab:e=>`${F(e.a,e.b)} : ${F(e.c,e.d)}`,
+ fix(s){s.b=cl(s.b,2,12);s.d=cl(s.d,2,12);s.a=cl(s.a,1,3*s.b);s.c=cl(s.c,1,s.d)},
+ ctl:s=>fin('a','b','Delenec',s)+op(':')+fin('c','d','Deliteľ',s),
+ rule:'Zlomkom delíme tak, že násobíme jeho prevrátenou hodnotou: a/b : c/d = a/b · d/c. Na modeli sa pýtame, koľkokrát sa deliteľ zmestí do delenca.',
+ run({a,b,c,d}){
+  const n=lcm(b,d),A=a*n/b,C=c*n/d,full=Math.floor(A/C),rem=A%C,w=Math.max(1,Math.ceil(A/n));
+  const st=[[`Delenec ${F(a,b)} (modrá) a deliteľ ${F(c,d)} (žltá).`,fig(bar(a,b),F(a,b))+op(':')+fig(bar(c,d,{k:'b'}),F(c,d))]];
+  if(b!=d)st.push([`Aby sme mohli porovnávať, upravíme oba zlomky na spoločný menovateľ ${n}: ${F(a,b)} = ${F(A,n)} a ${F(c,d)} = ${F(C,n)}. Teraz sú diely rovnako veľké.`,fig(bar(A,n),F(A,n))+op(':')+fig(bar(C,n,{k:'b'}),F(C,n))]);
+  let t=`Koľkokrát sa ${W(C,'diel')} (deliteľ) zmestí do ${A} ${A==1?'dielu':'dielov'} (delenec)? Odpočítavame skupiny po ${C} – každá skupina má inú farbu. `;
+  if(!rem)t+=`Zmestí sa presne <b>${full}-krát</b>.`;
+  else if(!full)t+=`Nezmestí sa ani raz celá – ${W(A,'diel')} je len ${F(A,C)} skupiny.`;
+  else t+=`Zmestí sa ${full}-krát celá a zostane ${W(rem,'diel')} (červené), čo je ${F(rem,C)} ďalšej skupiny. Spolu ${full} a ${F(rem,C)} = ${F(A,C)}.`;
+  st.push([t,fig(multi({n:w,cols:n,cls:(x,y,v)=>{const i=v*n+x;return i>=A?'':i<full*C?(Math.floor(i/C)%2?'b':'a'):'ab'}}))]);
+  const L=lastStep(A,C);if(L)st.push(L);
+  return{eq:`<div>${[`${F(a,b)} : ${F(c,d)}`,...(b!=d?[`${F(A,n)} : ${F(C,n)}`]:[]),`${A} : ${C}`,F(A,C),...chain(A,C)].join(' = ')}</div><div>Pravidlom: ${F(a,b)} · ${F(d,c)} = ${F(a*d,b*c)}${gcd(a*d,b*c)>1||a*d>b*c?' = '+chain(a*d,b*c).join(' = '):''}</div>`,steps:st};
+ }},
+zd:{t:'Zlomok na desatinné číslo',sub:'Zlomok → desatinné číslo',keys:['a','b'],
+ ex:[[1,2],[1,4],[3,4],[2,5],[3,10],[7,20],[1,8],[3,8],[9,25],[11,50],[5,4],[1,3],[2,3],[1,6],[5,9]],
+ lab:e=>F(e.a,e.b),
+ fix(s){s.b=cl(s.b,2,50);s.a=cl(s.a,1,3*s.b)},
+ ctl:s=>fin('a','b','Zlomok',s),
+ rule:'Zlomková čiara znamená delenie: a/b = a : b. Čitateľa vydelíme menovateľom. Ak delenie skončí so zvyškom 0, vznikne konečné desatinné číslo; ak sa zvyšky začnú opakovať, číslo je periodické.',
+ run({a,b}){
+  const D=longDiv(a,b),st=[];
+  const plain=D.rep>=0?`${D.ip},${(D.digs.join('')+D.digs.slice(D.rep).join('').repeat(4)).slice(0,Math.max(4,D.digs.length+1))}…`:D.str;
+  st.push([`Zlomková čiara znamená delenie: ${F(a,b)} = ${a} : ${b}. Na jednoradovom modeli je celok rozdelený na ${W(b,'diel')} a ${vyf(a)}.`,fig(bar(a,b),F(a,b))]);
+  const tab=`<div class="scroll"><table><tr><th>Delíme</th><th>Číslica</th><th>Zvyšok</th></tr>${D.rows.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}${i==0?' (celá časť)':''}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`;
+  let tx=`Delíme čitateľa menovateľom: ${a} : ${b}. `;
+  if(!D.digs.length)tx+=`Delenie vyšlo bez zvyšku: <b>${a} : ${b} = ${D.ip}</b> – zlomok sa rovná celému číslu.`;
+  else{
+   tx+=(D.ip==0?`${a} sa do ${b} nezmestí ani raz – píšeme 0 celých a desatinnú čiarku. `:`Celá časť je ${D.ip}, za ňu píšeme desatinnú čiarku. `)+'Zvyšok vždy vynásobíme 10 (pripíšeme nulu) a delíme ďalej. ';
+   tx+=D.rep>=0?`Zvyšok ${D.rows[D.rep].at(-1)} sa už raz objavil, preto sa budú číslice stále opakovať: <b>${F(a,b)} = ${D.str}</b> = ${plain} (periodické číslo, opakujúca sa časť je nadčiarknutá).`
+     :D.r?`Delenie by pokračovalo ďalej: <b>${F(a,b)} ≈ ${D.str}</b>.`:`Zvyšok je 0 – delenie skončilo: <b>${F(a,b)} = ${D.str}</b>.`;
+  }
+  st.push([tx,tab]);
+  st.push([`Porovnanie veľkosti: celok na obdĺžnikovom modeli je presne taký dlhý ako úsek od 0 do 1 na číselnej osi. Vyfarbená časť končí v bode ${plain} – zlomok ${F(a,b)} a desatinné číslo ${D.str} sú to isté číslo.`,`<figure class="nlf">${numLine(a,b,plain)}</figure>`]);
+  const g=gcd(a,b),A=a/g,B=b/g;let t=B,e2=0,e5=0;while(t%2==0){t/=2;e2++}while(t%5==0){t/=5;e5++}
+  const m=Math.max(e2,e5),U=10**m;
+  const note=B>1&&t==1&&m<=3?`Skúška iným spôsobom – rozšírením na ${U}: ${g>1?`${F(a,b)} = `:''}${F(A,B)} = ${F(A*U/B,U)} = ${D.str}.`:'';
+  return{eq:`${F(a,b)} = ${a} : ${b} = ${D.str}`,note,steps:st};
+ }},
+dz:{t:'Desatinné číslo na zlomok',sub:'Desatinné číslo → zlomok',keys:['x'],
+ ex:['0,5','0,2','0,25','0,75','0,4','0,6','0,8','0,05','0,35','0,125','0,375','0,04','1,5','1,25','0,625'].map(x=>[x]),
+ lab:e=>esc(e.x),
+ fix(s){s.x=String(s.x??'0,5').trim().replace('.',',')},
+ ctl:s=>`<div class="ctl"><label class="lb" for="i-x">Desatinné číslo (najviac 3 miesta za čiarkou, do 3)</label><div class="txt"><input id="i-x" data-k="x" type="text" inputmode="decimal" value="${esc(s.x)}"><button type="button" class="go" id="go-x">Previesť</button></div></div>`,
+ rule:'Číslice za desatinnou čiarkou sú desatiny, stotiny, tisíciny. Desatinné číslo zapíšeme ako zlomok s menovateľom 10, 100 alebo 1000 a potom ho skrátime.',
+ run({x}){
+  if(!/^\d{1,2}(,\d{1,3})?$/.test(x))return{eq:esc(x),note:'Zadaj číslo v tvare napr. 0,75 – najviac 3 číslice za čiarkou.',steps:[]};
+  const [ip,fp='']=x.split(','),m=fp.length,U=10**m,N=parseInt(ip+fp,10);
+  if(N/U>3)return{eq:esc(x),note:'Zvoľ číslo najviac 3, aby sa model zmestil.',steps:[]};
+  if(m==0)return{eq:`${N} = ${F(N,1)}`,steps:[[`Celé číslo ${N} je zlomok s menovateľom 1.`,'']]};
+  const name=['','des','sto','tis'][m],g=gcd(N,U),P=N/g,Q=U/g;
+  const st=[[`${m==1?'Jedno miesto za čiarkou – desatiny':m==2?'Dve miesta za čiarkou – stotiny':'Tri miesta za čiarkou – tisíciny'}. Číslo ${esc(x)} je ${N} ${pl(N,name)}: celok rozdelíme na ${U} dielikov a vyfarbíme ${N}.`,fig(decGrid(N,m),F(N,U))]];
+  if(g>1)st.push([`Čitateľ aj menovateľ vydelíme najväčším spoločným deliteľom ${g}: spojíme vždy ${g} dielikov do jedného väčšieho. Celok má potom ${W(Q,'diel')} a ${vyf(P)}.`,Q<=40?fig(decGrid(N,m,{small:1}),F(N,U))+op('=')+fig(bar(P,Q),F(P,Q)):'']);
+  else st.push([`${F(N,U)} sa už nedá krátiť – ${N} a ${U} nemajú spoločného deliteľa väčšieho ako 1.`,'']);
+  st.push([`Porovnanie veľkosti: celok na obdĺžnikovom modeli je presne taký dlhý ako úsek od 0 do 1 na číselnej osi. Zlomok ${F(P,Q)} vyfarbený na modeli končí presne v bode ${esc(x)} – je to to isté číslo.`,`<figure class="nlf">${numLine(P,Q,esc(x))}</figure>`]);
+  if(P>Q&&Q>1)st.push([`Nepravý zlomok ${F(P,Q)} môžeme zapísať aj ako zmiešané číslo ${mix(P,Q)}.`,'']);
+  return{eq:[esc(x),F(N,U),...chain(N,U)].join(' = '),steps:st};
+ }}
+};
+
+function addSub({a,b,c,d},add){
+  const n=lcm(b,d),p=n/b,q=n/d,A=a*p,C=c*q,sg=add?'+':'−';
+  const st=[[b==d?`Oba zlomky majú rovnaký menovateľ ${b} – diely sú rovnako veľké, môžeme rovno ${add?'sčítať':'odčítať'}.`:`Diely sú rôzne veľké: ${F(1,b)} a ${F(1,d)} nie sú rovnaké kúsky, preto ich nemôžeme hneď ${add?'sčítať':'odčítať'}.`,
+    fig(bar(a,b),F(a,b))+op(sg)+fig(bar(c,d,{k:'b'}),F(c,d))]];
+  if(b!=d)st.push([`Spoločný menovateľ je ${n} (najmenší spoločný násobok čísel ${b} a ${d}). Prvý zlomok rozšírime číslom ${p}, druhý číslom ${q}. Hrubé čiary ukazujú pôvodné diely – teraz sú všetky malé diely rovnako veľké.`,
+    fig(bar(A,n,{group:p>1?p:0}),F(A,n))+op(sg)+fig(bar(C,n,{k:'b',group:q>1?q:0}),F(C,n))]);
+  const eq0=[`${F(a,b)} ${sg} ${F(c,d)}`];if(b!=d)eq0.push(`${F(A,n)} ${sg} ${F(C,n)}`);
+  if(!add&&A<C)return{eq:eq0.join(' = '),note:`${F(A,n)} je menej ako ${F(C,n)} – výsledok by bol záporný. Zvoľ menší menšiteľ.`,steps:st};
+  const R=add?A+C:A-C,w=Math.max(1,Math.ceil((add?R:A)/n));
+  if(add)st.push([`Spojíme vyfarbené diely: ${A} + ${C} = ${W(R,'diel')} veľkosti ${F(1,n)}.`,fig(multi({n:w,cols:n,cls:(x,y,v)=>{const i=v*n+x;return i<A?'a':i<R?'b':''}}),F(R,n))]);
+  else st.push([`Z ${A} vyfarbených dielov odoberieme ${C} (prečiarknuté). Zostane ${A} − ${C} = ${W(R,'diel')} veľkosti ${F(1,n)}.`,fig(multi({n:w,cols:n,cls:(x,y,v)=>{const i=v*n+x;return i<R?'a':i<A?'x':''}}),F(R,n))]);
+  const L=lastStep(R,n);if(L)st.push(L);
+  eq0.push(F(`${A} ${sg} ${C}`,n),F(R,n),...chain(R,n).filter(z=>z!=F(R,n)));
+  return{eq:[...new Set(eq0)].join(' = '),steps:st};
+}
+
+const TABS=[['rozsirovanie','Rozširovanie',['roz']],['kratenie','Krátenie',['kra']],['scitanie','Sčítanie',['sci']],['odcitanie','Odčítanie',['odc']],['nasobenie','Násobenie',['nasc','nasz']],['delenie','Delenie',['delc','delz']],['desatinne','Desatinné čísla',['zd','dz']]];
+const toObj=(m,e)=>Object.fromEntries(m.keys.map((k,i)=>[k,e[i]]));
+
+let st={tab:'rozsirovanie',sub:{},v:{}};
+try{const s=JSON.parse(localStorage.getItem('zlomky-v1'));if(s&&s.v)st=s}catch(e){}
+for(const k in M)if(!st.v[k])st.v[k]=toObj(M[k],M[k].ex[0]);
+const save=()=>{try{localStorage.setItem('zlomky-v1',JSON.stringify(st))}catch(e){}};
+const tab=()=>TABS.find(t=>t[0]==st.tab)||TABS[0];
+const cur=()=>{const t=tab();return t[2].includes(st.sub[t[0]])?st.sub[t[0]]:t[2][0]};
+const same=(m,s,e)=>m.keys.every((k,i)=>String(s[k])==String(e[i]));
+
+function render(focus){
+  const t=tab(),mk=cur(),m=M[mk],s=st.v[mk];
+  m.fix(s);
+  let r;try{r=m.run(s)}catch(e){r={eq:'',note:'Chyba: '+esc(e.message),steps:[]}}
+  $('#nav').innerHTML=TABS.map(x=>`<a href="#${x[0]}" class="${x==t?'on':''}">${x[1]}</a>`).join('');
+  $('#ctl').innerHTML=(t[2].length>1?`<div class="seg">${t[2].map(k=>`<button type="button" id="sw-${k}" data-m="${k}" class="${k==mk?'on':''}">${M[k].sub}</button>`).join('')}</div>`:'')+
+   `<h2>${m.t}</h2><div class="ctls">${m.ctl(s)}</div><div class="eq">${r.eq}</div>${r.note?`<p class="note">${r.note}</p>`:''}<p class="rule"><b>Pravidlo.</b> ${m.rule}</p><button type="button" id="rnd" class="rnd">Náhodný príklad z databázy</button>`;
+  $('#stage').innerHTML=r.steps.map((x,i)=>`<div class="step"><p><b>Krok ${i+1}.</b> ${x[0]}</p>${x[1]?`<div class="figs">${x[1]}</div>`:''}</div>`).join('')||'<div class="step"><p>Uprav zadanie vľavo.</p></div>';
+  $('#dbt').textContent=`Databáza príkladov: ${m.t.toLowerCase()}`;
+  $('#db').innerHTML=m.ex.map((e,i)=>`<button type="button" class="chip${same(m,s,e)?' on':''}" id="ex-${i}" data-ex="${i}"><small>${i+1}.</small>${m.lab(toObj(m,e))}</button>`).join('');
+  if(focus){const el=document.getElementById(focus);if(el)el.focus({preventScroll:true})}
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const mk=cur(),m=M[mk],s=st.v[mk],k=b.dataset.k;
+  if(b.dataset.d&&k)s[k]=+s[k]+ +b.dataset.d;
+  else if(b.dataset.v!==undefined&&k)s[k]=+b.dataset.v;
+  else if(b.dataset.m)st.sub[st.tab]=b.dataset.m;
+  else if(b.dataset.ex!==undefined)st.v[mk]=toObj(m,m.ex[+b.dataset.ex]);
+  else if(b.id=='rnd'){const c=m.ex.findIndex(x=>same(m,s,x));let i;do{i=Math.floor(Math.random()*m.ex.length)}while(i==c);st.v[mk]=toObj(m,m.ex[i])}
+  else if(b.id=='go-x')s.x=$('#i-x').value;
+  else return;
+  save();render(b.id);
+});
+document.addEventListener('change',e=>{
+  const i=e.target;if(!i.dataset||!i.dataset.k)return;
+  const s=st.v[cur()];s[i.dataset.k]=i.type=='number'?+i.value:i.value;save();render(i.id);
+});
+const fromHash=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]==h))st.tab=h;save();render()};
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

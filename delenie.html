@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Písomné delenie</title>
+<meta name="claude:search" content="Interaktívny trenažér písomného delenia prirodzených a desatinných čísel krok za krokom. Žiak si vyberie delenie prirodzených čísel (dvojciferné až štvorciferné číslo jednociferným alebo dvojciferným) alebo delenie desatinných čísel na zvolený počet desatinných miest (prirodzené : prirodzené, desatinné : prirodzené, desatinné : desatinné s posunom čiarky) alebo zadá vlastný príklad a postupne dopĺňa čiastočný delenec, cifru podielu, súčin, čiastočný zvyšok a pripísanú cifru v štvorčekovom zošite, potom robí skúšku násobením. Pripomína školský zošit z matematiky a pracovný list na delenie so zvyškom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f0fa,#0c1322);
+--hd:light-dark(#1f45b5,#14296b);
+--paper:light-dark(#fffefa,#131c30);
+--gl:light-dark(#cbddf2,#223150);
+--ink:light-dark(#14213d,#e6ebf6);
+--pen:light-dark(#1f45b5,#9cc0ff);
+--red:light-dark(#d62839,#ff6b78);
+--ok:light-dark(#11804a,#5fd69a);
+--mark:light-dark(#ffe46b,#5e4f0f);
+--muted:light-dark(#4b5873,#a8b3cb);
+--panel:light-dark(#ffffff,#172139);
+--line:light-dark(#d3dcea,#2a3756);
+--chip:light-dark(#edf2fb,#1e2a47);
+--c:clamp(30px,6vw,46px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff;padding-block:22px 20px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Kalam,Nunito,cursive;margin:0 0 4px}
+header p{margin:0 0 16px;color:#dbe5ff;max-width:68ch}
+.branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-bottom:14px;max-width:760px}
+.branch button{font:800 17px Nunito,sans-serif;min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff}
+.branch button[aria-pressed=true]{background:#ffe46b;border-color:#ffe46b;color:#14213d}
+.opt{display:inline-flex;gap:8px;align-items:center}
+.models{display:flex;flex-wrap:wrap;gap:8px}
+.models button{font:600 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.models button[aria-pressed=true]{background:#fff;color:#1f45b5;border-color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+.opts label{font-weight:600;color:#dbe5ff}
+select,input{font:16px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 10px}
+header select{border-color:transparent}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:light-dark(#fff,#0c1322);cursor:pointer}
+button.ghost{background:transparent;color:var(--pen)}
+header button.lt{background:#ffe46b;border-color:#ffe46b;color:#14213d}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#own{display:none;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+#own.on{display:flex}
+#own label{display:grid;color:#dbe5ff;font-weight:600;font-size:14px}
+#own input{width:9.5em}
+#cerr{color:#ffd0d4;font-weight:600;width:100%;margin:0}
+main{padding-block:24px 40px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:var(--c) var(--c);background-attachment:local;padding:var(--c);border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(rgba(31,69,181,.12),rgba(0,0,0,.4));overflow-x:auto;min-height:calc(var(--c)*9)}
+.lbl{font:700 calc(var(--c)*.5)/var(--c) Kalam,cursive;color:var(--red);height:var(--c);margin:0}
+.sheet{display:grid;grid-auto-columns:var(--c);grid-auto-rows:var(--c);font:400 calc(var(--c)*.7)/1 Kalam,cursive;color:var(--pen);width:max-content}
+.sheet>div{display:flex;align-items:center;justify-content:center;position:relative}
+.sheet .op{color:var(--ink)}
+.sheet .zv{justify-content:flex-start;padding-left:6px;font-size:calc(var(--c)*.55);white-space:nowrap}
+.sheet .hl{background:var(--mark);border-radius:4px}
+.sheet .tg{color:var(--red);outline:2px dashed var(--red);outline-offset:-4px;border-radius:6px}
+.sheet .tg:focus-within{outline-style:solid;animation:none;background:light-dark(#fff3f4,#3a1d26)}
+.sheet .ci,.sheet .pk{width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--red);font:inherit;text-align:center;caret-color:var(--red)}
+.sheet .ci:focus-visible{outline:0}
+.sheet .pk{color:var(--pen);cursor:pointer;border-bottom:2px dashed var(--red)}
+.sheet .pk:hover,.sheet .pk.sel{background:var(--mark)}
+.sheet .pk:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.sheet .new{animation:pop .45s ease-out}
+.sheet .ln{display:block;align-self:end;height:0;border-bottom:3px solid var(--pen);z-index:1;pointer-events:none}
+.sheet .tick::after{content:"";position:absolute;bottom:5px;left:34%;width:32%;height:2px;background:var(--red);border-radius:2px}
+.sheet .arr::before{content:"↓";position:absolute;top:calc(var(--c)*.62);font-size:calc(var(--c)*.5);color:var(--red);z-index:2}
+.sheet .cm::after{content:",";position:absolute;right:-3px;bottom:calc(var(--c)*.02);color:var(--pen);font-size:calc(var(--c)*.7);line-height:1;z-index:2}
+.sheet .sh{color:var(--red)}
+.sheet .vl{display:block;border-right:3px solid var(--red);margin-right:-2px;z-index:3;pointer-events:none}
+.sheet .ok{color:var(--ok);font-weight:700}
+.sheet .note{justify-content:flex-start;font-size:calc(var(--c)*.45);color:var(--ok);white-space:nowrap;padding-left:4px}
+@keyframes pop{from{transform:scale(1.5);color:var(--ok)}to{transform:none}}
+@keyframes pulse{50%{outline-color:transparent}}
+.sheet .tg{animation:pulse 1.4s ease-in-out infinite}
+.sheet .tg.shake{animation:sh .35s}
+@media(prefers-reduced-motion:reduce){.sheet .tg,.sheet .new,.shake{animation:none!important}}
+.gap{height:var(--c)}
+aside{background:var(--panel);border-radius:14px;padding:20px;border:1px solid var(--line);position:sticky;top:12px}
+@media(max-width:860px){aside{position:static}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.chips li.on{background:var(--red);color:#fff}
+.chips li.dn{color:var(--ok)}
+.bar{height:6px;border-radius:6px;background:var(--chip);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+h2{font:800 22px/1.2 Nunito,sans-serif;margin:0 0 8px}
+#qp{margin:0 0 14px;font-size:17px}
+#qp b{color:var(--pen)}
+.big{font:700 32px/1.2 Kalam,cursive;color:var(--pen);margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#fb{min-height:1.6em;margin:12px 0 0;font-weight:700}
+#fb.good{color:var(--ok)}#fb.bad{color:var(--red)}
+#hint{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+#hint.on{display:block}
+.mult{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:400 18px Kalam,cursive;color:var(--pen)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.tools button{font-size:14px;min-height:40px;padding:6px 12px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stat{color:var(--muted);font-size:14px;margin-top:10px}
+footer{color:var(--muted);font-size:14px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Písomné delenie</h1>
+  <p>Vyber si, čo budeš deliť, a potom model príkladu. Delíme krok za krokom od najvyššieho rádu: odhad cifry podielu, násobenie, odčítanie, pripísanie ďalšej cifry – a nakoniec skúška.</p>
+  <div class="branch" id="branch" role="group" aria-label="Druh delenia">
+   <button type="button" data-b="1">1 · Delenie prirodzených čísel</button>
+   <button type="button" data-b="2">2 · Delenie desatinných čísel</button>
+  </div>
+  <div class="models" id="models" role="group" aria-label="Model príkladu"></div>
+  <div class="opts" id="gopts">
+   <span class="opt" id="remw"><label for="rem">Zvyšok</label>
+   <select id="rem"><option value="any">náhodne</option><option value="none">bez zvyšku</option><option value="yes">so zvyškom</option></select></span>
+   <span class="opt" id="dpw"><label for="dp">Deliť na</label>
+   <select id="dp"><option value="1">1 desatinné miesto</option><option value="2" selected>2 desatinné miesta</option><option value="3">3 desatinné miesta</option></select></span>
+   <button class="lt" id="newb" type="button">Nový príklad</button>
+  </div>
+  <form id="own" autocomplete="off">
+   <label>Delenec<input id="cn" inputmode="decimal" placeholder="napr. 7385 alebo 45,6"></label>
+   <label>Deliteľ<input id="cd" inputmode="decimal" placeholder="napr. 23 alebo 1,2"></label>
+   <button class="lt" type="submit">Počítať</button>
+   <p id="cerr" role="alert"></p>
+  </form>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap cols">
+  <section class="paper" aria-label="Zošit">
+   <p class="lbl" id="ttl"></p>
+   <div class="sheet" id="sheet"></div>
+   <div class="gap"></div>
+   <p class="lbl" id="ckl">Skúška</p>
+   <div class="sheet" id="check"></div>
+  </section>
+  <aside aria-live="polite">
+   <ul class="chips" id="chips"></ul>
+   <div class="bar"><i id="prog"></i></div>
+   <h2 id="qh"></h2>
+   <div id="qp"></div>
+   <div class="row" id="ib"><button type="button" id="cont"></button></div>
+   <p id="fb"></p>
+   <div id="hint"></div>
+   <div class="tools">
+    <button class="ghost" type="button" id="hb">Nápoveda</button>
+    <button class="ghost" type="button" id="sb">Ukáž odpoveď</button>
+    <button class="ghost" type="button" id="ub">Krok späť</button>
+    <button class="ghost" type="button" id="ab">Ukáž celý postup</button>
+   </div>
+   <p class="stat" id="stat"></p>
+  </aside>
+ </div>
+</main>
+<footer class="band"><div class="wrap">Príklady v modeloch sa generujú náhodne. Cifry zapísané v zošite modrým perom sú už vypočítané, červený rámček ukazuje, čo práve dopĺňaš, žltý zvýrazňovač čísla, s ktorými pracuješ.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const MODELS={
+ 1:[['2-1','Dvojciferné : jednociferné',2,1],['3-1','Trojciferné : jednociferné',3,1],['4-1','Štvorciferné : jednociferné',4,1],['3-2','Trojciferné : dvojciferné',3,2],['4-2','Štvorciferné : dvojciferné',4,2],['own','Vlastný príklad']],
+ 2:[['pp','Prirodzené : prirodzené'],['dp','Desatinné : prirodzené'],['dd','Desatinné : desatinné'],['own','Vlastný príklad']]};
+const RADY=['jednotiek','desiatok','stoviek','tisícok','desaťtisícok','stotisícok','miliónov','desaťmiliónov','stomiliónov'];
+const DRADY=['desatín','stotín','tisícin','desaťtisícin','stotisícin','miliónt'];
+const CHIPS=[['Posun čiarky',['shiftD','shiftN']],['Čiastočný delenec',['first']],['Koľkokrát?',['q']],['Násobenie',['prod']],['Odčítanie',['rem']],['Pripíš cifru',['bring','result']],['Čiarka v podiele',['comma']],['Skúška',['cmul','cadd','end']]];
+const CI='<input class="ci" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="cifra">';
+const fmt=(x,k)=>{if(!k)return String(x);const s=String(x).padStart(k+1,'0'),f=s.slice(-k).replace(/0+$/,'');return s.slice(0,-k)+(f?','+f:'')};
+const digs=s=>s.replace(',','');
+const miest=k=>k===1?'1 miesto':k<5?k+' miesta':k+' miest';
+const dm=k=>k===1?'1 desatinné miesto':k<5?k+' desatinné miesta':k+' desatinných miest';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let S=null,branch=1,model='3-1';
+
+/* spec: {Nsc,jo,dsc,kd,n,dec}  delenec = Nsc/10^jo, deliteľ = dsc/10^kd, n = na koľko desatinných miest */
+function genNat(nd,md,rem){
+ for(let t=0;t<3000;t++){
+  const d=md===1?rnd(2,9):rnd(11,99);
+  let N;
+  if(rem==='none'){const lo=Math.ceil(10**(nd-1)/d),hi=Math.floor((10**nd-1)/d);if(lo>hi)continue;N=rnd(lo,hi)*d}
+  else N=rnd(10**(nd-1),10**nd-1);
+  if(N<d)continue;
+  if(rem==='yes'&&N%d===0)continue;
+  return {Nsc:N,jo:0,dsc:d,kd:0,n:0,dec:false};
+ }
+ return {Nsc:84,jo:0,dsc:4,kd:0,n:0,dec:false};
+}
+function scaled(sp){
+ const j=Math.max(0,sp.jo-sp.kd),Nsh=sp.jo<=sp.kd?sp.Nsc*10**(sp.kd-sp.jo):sp.Nsc,n0=Math.max(sp.n,j);
+ return {j,Nsh,M:Nsh*10**(n0-j)};
+}
+function genDec(m,n){
+ for(let t=0;t<6000;t++){
+  const nice=Math.random()<.6;
+  let Nsc,jo=0,dsc,kd=0;
+  if(m==='pp'){dsc=Math.random()<.75?rnd(2,9):rnd(11,40);Nsc=rnd(10,999);if(Nsc%dsc===0)continue}
+  else if(m==='dp'){dsc=Math.random()<.75?rnd(2,9):rnd(11,40);jo=rnd(1,n);Nsc=rnd(10**jo+1,5*10**(jo+2));if(Nsc%10===0)continue}
+  else{kd=Math.random()<.7?1:2;dsc=rnd(2,99);if(dsc%10===0)continue;jo=rnd(1,Math.min(kd+n,3));Nsc=rnd(10**jo+1,5*10**(jo+2));if(Nsc%10===0)continue}
+  const sp={Nsc,jo,dsc,kd,n,dec:true},{M,Nsh,j}=scaled(sp);
+  if(Math.floor(M/dsc)<10||String(Math.floor(M/dsc)).length>6)continue;
+  if(nice&&M%dsc)continue;
+  if(m!=='pp'&&(Nsh*10**(Math.max(n,j)-j))%(dsc*10**Math.max(n,j))===0)continue;
+  return sp;
+ }
+ return {Nsc:25,jo:0,dsc:4,kd:0,n:2,dec:true};
+}
+
+function build(sp){
+ const {Nsc,jo,dsc,kd,dec}=sp,k=kd,d=dsc,{j,Nsh}=scaled(sp);
+ const s0=String(Nsh).padStart(j+1,'0'),ip=j?s0.slice(0,-j):s0,fp=j?s0.slice(-j):'';
+ const n0=dec?Math.max(sp.n,j):0;
+ const Ds=ip+fp.padEnd(n0,'0'),D=[...Ds].map(Number),cp=ip.length,Ld=cp+fp.length,Lmax=Ds.length;
+ const lim=dec?cp-1:Lmax-1;
+ let i=0,cur=D[0];
+ while(cur<d&&i<lim){i++;cur=cur*10+D[i]}
+ const st=[];let pr='';
+ for(;;){
+  const q=Math.floor(cur/d),prod=q*d,rem=cur-prod;
+  st.push({i,part:cur,ps:st.length?pr+D[i]:Ds.slice(0,i+1),q,prod,rem});
+  if(i>=Lmax-1)break;
+  if(dec&&rem===0&&i>=Ld-1)break;
+  pr=String(rem);i++;cur=rem*10+D[i];
+ }
+ const L=st[st.length-1].i+1,n=dec?L-cp:0,M=Number(Ds.slice(0,L)),Q=Math.floor(M/d),r=M%d;
+ const qd=st.map(s=>s.q).join(''),ic=cp-st[0].i,commaQ=n?st.findIndex(s=>s.i===cp-1):-1;
+ const P=[];
+ if(k)P.push({t:'shiftD'},{t:'shiftN'});
+ P.push({t:'first',k:0});
+ st.forEach((s,x)=>{if(x){P.push({t:'bring',k:x});if(n&&s.i===cp)P.push({t:'comma',k:x})}P.push({t:'q',k:x},{t:'prod',k:x},{t:'rem',k:x})});
+ P.push({t:'result'},{t:'cmul'});if(r)P.push({t:'cadd'});P.push({t:'end'});
+ return {sp,dec,k,d,ip,fp,Ds,D,cp,Ld,L,n,n0,M,Q,r,st,commaQ,
+  Qdisp:n?qd.slice(0,ic)+','+qd.slice(ic):qd,Nd:ip+(fp?','+fp:''),Norig:fmt(Nsc,jo),dorig:fmt(dsc,kd),
+  P,pi:0,err:0,shown:0,hint:false};
+}
+
+const SC=()=>S.n+S.k;
+function disp(ph){
+ const s=S.st[ph.k]||{};
+ return String({shiftD:()=>S.d,shiftN:()=>S.Nd,first:()=>S.st[0].ps,q:()=>s.q,prod:()=>s.prod,rem:()=>s.rem,bring:()=>S.D[s.i],
+  comma:()=>`čiarka za cifrou ${S.st[S.commaQ].q}`,cmul:()=>fmt(S.Q*S.d,SC()),cadd:()=>fmt(S.M,SC())}[ph.t]());
+}
+const answer=ph=>ph.t==='comma'?String(S.commaQ):ph.t==='first'?String(S.st[0].part):digs(disp(ph));
+const rad=i=>{const p=S.cp-1-i;return p>=0?RADY[p]:DRADY[-p-1]||'desatinného miesta'};
+
+function multTable(d){return '<div class="mult">'+Array.from({length:10},(_,j)=>`<span>${d}·${j} = ${d*j}</span>`).join('')+'</div>'}
+const SH='Posunúť desatinnú čiarku o 1 miesto doprava znamená vynásobiť číslo 10, o 2 miesta – vynásobiť 100. Ak za čiarkou chýbajú cifry, doplníme nuly. Nuly na začiatku čísla nepíšeme (napr. 0,4 · 10 = 4).';
+
+function question(ph){
+ const {d,D,Q,r,cp,n,k,dec,st}=S,s=st[ph.k]||{},T=Math.floor(d/10),U=d%10,f=10**k,sc=n+k;
+ const NN=S.Norig,dd=S.dorig,Nd=S.Nd,rr=fmt(r,sc),sP=fmt(Q*d,sc),QD=S.Qdisp;
+ switch(ph.t){
+ case 'shiftD':
+  return {h:'Posunieme desatinnú čiarku',p:`Písomne vieme deliť iba prirodzeným číslom, preto príklad <b>${NN} : ${dd}</b> upravíme. Desatinnú čiarku v deliteli posunieme o <b>${miest(k)}</b> doprava, aby bol deliteľ prirodzené číslo – vynásobíme ho <b>${f}</b>. O rovnaký počet miest posunieme čiarku aj v delenci. Podiel sa tým nezmení.<br>Najprv napíš nový deliteľ <b>${dd} · ${f}</b> do červených políčok.`,hint:SH};
+ case 'shiftN':
+  return {h:'Posuň čiarku aj v delenci',p:`Teraz posuň desatinnú čiarku o ${miest(k)} doprava aj v delenci: <b>${NN} · ${f} = ?</b><br>Nový delenec napíš do červených políčok.${S.fp?' Desatinná čiarka je v nich už vyznačená.':''}`,hint:SH};
+ case 'first':
+  if(!dec&&S.M<d)return {h:'Prvý čiastočný delenec',p:`Delenec <b>${Nd}</b> je menší ako deliteľ <b>${d}</b>, preto vezmeme celý delenec. Klikni v zošite na jeho poslednú cifru.`,hint:`Je to celé číslo ${Nd}. Deliteľ sa doň nezmestí ani raz, podiel bude 0.`};
+  if(dec&&Number(S.ip)<d)return {h:'Prvý čiastočný delenec',p:`Celá časť delenca <b>${S.ip}</b> je menšia ako deliteľ <b>${d}</b>. Vezmeme preto celú časť – v podiele bude <b>0 celých</b>. Klikni v zošite na poslednú cifru pred desatinnou čiarkou.`,hint:`Čiastočný delenec je ${S.ip}. Deliteľ sa doň nezmestí ani raz, preto prvá cifra podielu je 0.`};
+  return {h:'Prvý čiastočný delenec',p:`Delíme od najvyššieho rádu, teda zľava. Vezmi toľko prvých cifier ${dec&&S.fp?'celej časti ':''}delenca <b>${Nd}</b>, aby vzniknuté číslo bolo väčšie alebo rovné deliteľu <b>${d}</b>. V zošite klikni na poslednú cifru prvého čiastočného delenca.`,
+   hint:D[0]>=d?`Prvá cifra ${D[0]} je väčšia alebo rovná ${d}, takže stačí jedna cifra.`:`Prvá cifra ${D[0]} je menšia ako ${d} – deliteľ sa do nej nezmestí. Pridaj ďalšiu cifru a porovnávaj znova.`};
+ case 'q':
+  return {h:`Koľkokrát sa ${d} zmestí do ${s.part}?`,p:`Čiastočný delenec <b>${s.ps}</b> je zvýraznený. Zisti, koľkokrát sa deliteľ <b>${d}</b> celý zmestí do <b>${s.part}</b>. Číslo napíš do červeného políčka v podiele.`,
+   hint:(s.part<d?`${s.part} je menšie ako ${d}, deliteľ sa doň nezmestí ani raz – do podielu píšeme <b>0</b>.`:d>9?`Odhad: zakry jednotky. Koľkokrát sa ${T} zmestí do ${Math.floor(s.part/10)}? Potom over násobením – ak je súčin väčší ako ${s.part}, zmenši číslo o 1.`:`Hľadaj v násobilke čísla ${d} najväčší násobok, ktorý nie je väčší ako ${s.part}.`)+(d<100?multTable(d):'')};
+ case 'prod':
+  return {h:'Prenásob cifrou podielu',p:`Vynásob cifru podielu deliteľom: <b>${s.q} · ${d} = ?</b><br>Súčin napíš do červených políčok pod čiastočný delenec ${s.ps}, jednotky pod jednotky.`,
+   hint:d>9&&d<100?`Rozlož deliteľ: ${s.q} · ${T*10} + ${s.q} · ${U}. Najprv vynásob jednotky, potom desiatky.`:`Vynásob ${s.q} · ${d}.`};
+ case 'rem':
+  return {h:'Čiastočný zvyšok',p:`Odčítaj súčin od čiastočného delenca: <b>${s.part} − ${s.prod} = ?</b><br>Zvyšok napíš do červených políčok pod čiaru. Musí byť menší ako deliteľ ${d}.`,
+   hint:`Odčítaj odzadu: najprv jednotky, potom desiatky. Ak by zvyšok vyšiel ${d} alebo viac, cifra podielu bola príliš malá.`};
+ case 'bring':{
+  const t=st[ph.k],prev=st[ph.k-1],real=t.i<S.Ld;
+  if(real)return {h:'Pripíš ďalšiu cifru',p:`K zvyšku <b>${prev.rem}</b> pripíšeme nasledujúcu cifru delenca ${Nd}${t.i===cp?' – prvú cifru za desatinnou čiarkou':''}. Napíš ju do červeného políčka vedľa zvyšku.`,
+   hint:`Je to cifra na mieste ${rad(t.i)} – v delenci ju ukazuje šípka. Už použité cifry sú podčiarknuté červenou čiarkou.`};
+  return {h:'Cifry delenca sa minuli',p:`Všetky cifry delenca ${Nd} sú použité, no deliť máme na ${dm(S.n0)} a zvyšok <b>${prev.rem}</b> nie je nula. Čo pripíšeme k zvyšku? Napíš to do červeného políčka.`,
+   hint:`Za desatinnú čiarku môžeme pripísať ľubovoľne veľa núl – hodnota čísla sa nezmení (${Nd} = ${S.ip},${S.fp.padEnd(S.n0,'0')}). Preto k zvyšku pripíšeme <b>0</b>.`};}
+ case 'comma':{
+  const t=st[ph.k];
+  return {h:'Desatinná čiarka v podiele',p:`Práve sme pripísali ${t.i<S.Ld?'prvú cifru za desatinnou čiarkou':'nulu za desatinnou čiarkou'} – sú to desatiny. Preto do podielu teraz napíšeme <b>desatinnú čiarku</b>: ďalšie cifry podielu budú desatiny, stotiny… Klikni v podiele na cifru, za ktorú patrí čiarka.`,
+   hint:'Čiarku píšeme za cifru podielu, ktorú sme vypočítali ako poslednú – za celé.'};}
+ case 'result':{
+  let p;
+  if(!dec)p=`Všetky cifry delenca sú použité. Posledný zvyšok <b>${r}</b> je menší ako deliteľ ${d}${r?', je to zvyšok celého delenia':' – delenie vyšlo bez zvyšku'}.<div class="big">${Nd} : ${d} = ${QD}${r?` zv. ${r}`:''}</div>`;
+  else{
+   p=`<div class="big">${Nd} : ${d} = ${QD}${r?` zv. ${fmt(r,n)}`:''}</div>`;
+   if(k)p+=`Upravený príklad má rovnaký podiel ako pôvodný:<div class="big">${NN} : ${dd} = ${QD}${r?` zv. ${rr}`:''}</div>`;
+   p+=r?`Delili sme na ${dm(n)} a delenie sme zastavili. Zvyšok ${r} vznikol pri ${DRADY[n-1]||'posledných miestach'}, preto má hodnotu <b>${fmt(r,n)}</b>${k?`; pôvodné čísla sú ${f}-krát menšie, takže v pôvodnom príklade je zvyšok <b>${rr}</b>`:''}. `:'Zvyšok je 0 – delenie skončilo bez zvyšku. ';
+  }
+  p+=`${k?'Skúšku urobíme s pôvodnými číslami: ':'Teraz urobíme skúšku: '}podiel vynásobíme deliteľom ${dd}${r?' a pripočítame zvyšok':''}. Musí vyjsť delenec ${NN}.`;
+  return {h:'Delenie je hotové',p,btn:'Urobiť skúšku'};}
+ case 'cmul':
+  return {h:'Skúška: násobenie',p:`Vynásob podiel deliteľom: <b>${QD} · ${dd} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.${sP.includes(',')?' Desatinná čiarka je v políčkach už vyznačená.':''}`,
+   hint:sc?`Násob ako prirodzené čísla a potom oddeľ sprava toľko desatinných miest, koľko majú oba činitele spolu (${n} + ${k} = ${sc}). Nuly na konci desatinnej časti nepíšeme.`:d>9&&d<100?`Rozlož: ${Q} · ${T*10} + ${Q} · ${U}.`:`Násob písomne odzadu, desiatky prenášaj do vyššieho rádu.`};
+ case 'cadd':
+  return {h:'Skúška: pripočítaj zvyšok',p:`K súčinu pripočítaj zvyšok: <b>${sP} + ${rr} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.`,hint:sc?'Sčítavaj desatinné čísla tak, aby bola čiarka pod čiarkou.':`Sčítaj ${sP} a ${rr}.`};
+ case 'end':
+  return {h:'Skúška vyšla',p:`<div class="big">${QD} · ${dd}${r?` + ${rr}`:''} = ${NN} ✓</div>Výsledok skúšky sa rovná delencu, príklad je vypočítaný správne.`,btn:model==='own'?'Zadať iný príklad':'Nový príklad'};
+ }
+}
+
+function praise(ph){
+ const s=S.st[ph.k]||{},d=S.d,k=S.k,sc=SC();
+ return {shiftD:()=>`Správne, ${S.dorig} · ${10**k} = ${d}.`,
+  shiftN:()=>`Správne, ${S.Norig} · ${10**k} = ${S.Nd}. Teraz delíme ${S.Nd} : ${d}.`,
+  first:()=>`Správne. Prvý čiastočný delenec je ${S.st[0].ps}.`,
+  q:()=>`Správne, ${d} sa do ${s.part} zmestí ${s.q}-krát. Cifru ${s.q} píšeme do podielu.`,
+  prod:()=>`Správne, ${s.q} · ${d} = ${s.prod}.`,
+  rem:()=>`Správne, zvyšok je ${s.rem} a je menší ako ${d}.`,
+  bring:()=>`Správne, nový čiastočný delenec je ${s.ps}.`,
+  comma:()=>'Správne, v podiele je desatinná čiarka. Ďalej počítame desatiny, stotiny…',
+  cmul:()=>`Správne, ${S.Qdisp} · ${S.dorig} = ${fmt(S.Q*d,sc)}.`,
+  cadd:()=>`Správne, ${fmt(S.Q*d,sc)} + ${fmt(S.r,sc)} = ${S.Norig}.`}[ph.t]();
+}
+
+function wrong(ph,v){
+ const s=S.st[ph.k]||{},{d,k}=S,sc=SC();
+ switch(ph.t){
+ case 'shiftD':return `${S.dorig} · ${10**k} nie je ${v}. Posuň čiarku o ${miest(k)} doprava.`;
+ case 'shiftN':return `${S.Norig} · ${10**k} nie je ${fmt(v,S.fp.length)}. Posuň čiarku o ${miest(k)} doprava, chýbajúce miesta doplň nulami.`;
+ case 'first':
+  if(v<d)return `${v} je menšie ako ${d} – deliteľ sa doň nezmestí. Pridaj ďalšiu cifru.`;
+  return 'To je zbytočne veľa cifier. Stačí najkratší začiatok delenca, ktorý je aspoň taký veľký ako deliteľ.';
+ case 'q':
+  if(v>9)return 'Cifra podielu je jedno číslo od 0 do 9.';
+  if(v*d>s.part)return `${v} · ${d} = ${v*d}, to je viac ako ${s.part}. Skús menšie číslo.`;
+  return `${v} · ${d} = ${v*d}, zvyšok by bol ${s.part-v*d}, čo nie je menej ako ${d}. Deliteľ sa zmestí viackrát – skús väčšie číslo.`;
+ case 'prod':return `${s.q} · ${d} nie je ${v}. Vynásob ešte raz.`;
+ case 'rem':return `${s.part} − ${s.prod} nie je ${v}. Odčítaj ešte raz.`;
+ case 'bring':return s.i<S.Ld?'Pripisujeme vždy nasledujúcu cifru delenca – tú, ktorá je hneď vpravo od poslednej použitej.':'Cifry delenca sa minuli – za desatinnou čiarkou si predstavíme nuly. Pripisujeme nulu.';
+ case 'comma':return 'Čiarka patrí za cifru podielu, ktorú sme vypočítali ako poslednú pred pripísaním desatín.';
+ case 'cmul':return sc?`Súčin ${S.Qdisp} · ${S.dorig} nie je správny. Násob ešte raz.`:`${S.Q} · ${d} nie je ${v}. Násob ešte raz.`;
+ case 'cadd':return sc?'Súčet nie je správny. Sčítaj ešte raz – čiarka pod čiarkou.':`${S.Q*d} + ${S.r} nie je ${v}. Sčítaj ešte raz.`;
+ }
+}
+
+function sheet(){
+ const {D,Ld,cp,st,d,P,pi,k,fp}=S,ds=String(d),m=ds.length,cur=P[pi];
+ const at=(t,x)=>P.findIndex(p=>p.t===t&&(x===undefined||p.k===x));
+ const done=(t,x)=>{const a=at(t,x);return a>=0&&a<pi},now=(t,x)=>cur.t===t&&(x===undefined||cur.k===x);
+ const C=[],hl=new Set(),col=i=>i+2,Qs=Ld+4+m,R0=k?1:0;
+ const add=(r,c,t,cl='',sp=1)=>C.push({r,c,t,cl,sp});
+ const num=(r,end,str,cl)=>[...str].forEach((x,j)=>add(r,end-str.length+1+j,x,cl));
+ const tgt=(r,end,len)=>{for(let j=0;j<len;j++)add(r,end-len+1+j,CI,'tg')};
+ const mark=(r,c0,c1)=>{for(let c=c0;c<=c1;c++)hl.add(r+','+c)};
+ const partAt=x=>{const s=st[x];return x?[3+2*(x-1),col(s.i-s.ps.length+1),col(s.i)]:[1,col(0),col(s.i)]};
+ const lastNew=pi>0?P[pi-1]:null,isNew=(t,x)=>lastNew&&lastNew.t===t&&lastNew.k===x?' new':'';
+ const reached=at('result')<=pi;
+ if(k){
+  const put=(c0,s,h)=>{let c=c0;for(const ch of s){if(ch===','){C[C.length-1].cl+=' cm';continue}C.push({r:1,c:c++,t:ch,cl:h?'hl':'',sp:1,o:1})}return c};
+  let c=put(2,S.Norig,now('shiftN'));
+  C.push({r:1,c,t:':',cl:'op',sp:1,o:1});
+  c=put(c+1,S.dorig,now('shiftD'));
+  const txt=reached?`= ${S.Qdisp}${S.r?' zv. '+fmt(S.r,S.n+k):''}`:done('shiftD')?`(oboje · ${10**k})`:'';
+  if(txt)C.push({r:1,c,t:txt,cl:'zv'+(reached?'':' sh'),sp:2,o:1});
+ }
+ const shD=!k||done('shiftD'),shN=!k||done('shiftN'),cmc=(i)=>fp&&i===cp-1?' cm':'';
+ if(shN)for(let i=0;i<Ld;i++){
+  const x=D[i];let cl='';
+  const bk=st.findIndex((s,j)=>j>0&&s.i===i);
+  if(bk>0&&done('bring',bk))cl='tick';
+  if(bk>0&&now('bring',bk)&&S.hint)cl='arr';
+  if(lastNew&&lastNew.t==='shiftN')cl+=' new';
+  if(now('first'))add(1,col(i),`<button type="button" class="pk" data-i="${i}" aria-label="cifra ${x}">${x}</button>`,'pc'+cmc(i));
+  else add(1,col(i),x,cl+cmc(i));
+ }
+ else if(now('shiftN'))for(let i=0;i<Ld;i++)add(1,col(i),CI,'tg'+cmc(i));
+ add(1,Ld+2,':','op');
+ if(shD)num(1,Ld+2+m,ds,isNew('shiftD'));else if(now('shiftD'))tgt(1,Ld+2+m,m);
+ add(1,Ld+3+m,'=','op');
+ const commaDone=S.commaQ>=0&&done('comma');
+ st.forEach((s,x)=>{
+  const qcm=commaDone&&x===S.commaQ?' cm':'';
+  if(done('q',x)){
+   if(now('comma'))add(1,Qs+x,`<button type="button" class="pk" data-q="${x}" aria-label="za cifru ${s.q}">${s.q}</button>`,'pc');
+   else add(1,Qs+x,s.q,isNew('q',x)+qcm);
+  }else if(now('q',x))tgt(1,Qs+x,1);
+  const pr=2+2*x,rr=3+2*x,ps=String(s.prod),rs=String(s.rem),e=col(s.i);
+  const pStart=Math.min(e-ps.length+1,partAt(x)[1]);
+  if(done('prod',x)){num(pr,e,ps,isNew('prod',x));add(pr,pStart-1,'−','op');add(pr,pStart-1,'','ln',e-pStart+2)}
+  else if(now('prod',x)){tgt(pr,e,ps.length);add(pr,pStart-1,'−','op');add(pr,pStart-1,'','ln',e-pStart+2)}
+  if(done('rem',x))num(rr,e,rs,isNew('rem',x));else if(now('rem',x))tgt(rr,e,rs.length);
+  if(x+1<st.length){if(done('bring',x+1))add(rr,e+1,D[st[x+1].i],isNew('bring',x+1));else if(now('bring',x+1))tgt(rr,e+1,1)}
+  if(now('q',x)){const[a,b,c]=partAt(x);mark(a,b,c);mark(1,Ld+3,Ld+2+m)}
+  if(now('prod',x)){mark(1,Qs+x,Qs+x);mark(1,Ld+3,Ld+2+m)}
+  if(now('rem',x)){const[a,b,c]=partAt(x);mark(a,b,c);mark(pr,e-ps.length+1,e)}
+  if(now('bring',x+1))mark(rr,e-rs.length+1,e);
+  if(now('comma',x+1))mark(rr,e+1,e+1);
+ });
+ if(S.r&&reached)add(1,Qs+st.length,'zv. '+(S.dec?fmt(S.r,S.n):S.r),'zv',3);
+ if(S.n>0&&shN){const mr=Math.max(...C.filter(c=>!c.o).map(c=>c.r));C.push({r:1,c:col(cp-1),t:'',cl:'vl',sp:1,rs:mr})}
+ return C.map(c=>`<div class="${c.cl}${!c.o&&!c.rs&&hl.has(c.r+','+c.c)?' hl':''}" style="grid-row:${c.r+(c.o?0:R0)}${c.rs?' / span '+c.rs:''};grid-column:${c.c}${c.sp>1?' / span '+c.sp:''}">${c.t}</div>`).join('');
+}
+
+function checkSheet(){
+ const {Q,d,r,M,P,pi}=S,sc=SC(),cur=P[pi];
+ const sQ=S.Qdisp,sD=S.dorig,sP=fmt(Q*d,sc),sR=fmt(r,sc),sN=fmt(M,sc);
+ const sp2=s=>{const [a,b='']=s.split(',');return [a,b]};
+ const all=[sQ,sD,sP,sN].concat(r?[sR]:[]);
+ const I=Math.max(...all.map(s=>sp2(s)[0].length)),F=Math.max(...all.map(s=>sp2(s)[1].length)),W=1+I+F;
+ const C=[];
+ const add=(row,c,t,cl='',sp=1)=>C.push(`<div class="${cl}" style="grid-row:${row};grid-column:${c}${sp>1?' / span '+sp:''}">${t}</div>`);
+ const place=(row,s,cl='',t=false)=>{const [a,b]=sp2(s),st0=2+I-a.length;[...(a+b)].forEach((x,j)=>add(row,st0+j,t?CI:x,(t?'tg':cl)+(b&&j===a.length-1?' cm':'')))};
+ const hlq=cur.t==='cmul'?'hl':'';
+ place(1,sQ,hlq);add(2,1,'·','op');place(2,sD,hlq);add(2,1,'','ln',W);
+ if(cur.t==='cmul')place(3,sP,'',true);
+ else{
+  place(3,sP,cur.t==='cadd'?'hl':'');
+  if(r){
+   add(4,1,'+','op');place(4,sR,cur.t==='cadd'?'hl':'');add(4,1,'','ln',W);
+   if(cur.t==='cadd')place(5,sN,'',true);else place(5,sN);
+  }
+  if(cur.t==='end'){const row=r?5:3;add(row,W+1,'✓','ok');add(row,W+2,'= delenec','note',5)}
+ }
+ return C.join('');
+}
+
+function render(){
+ const ph=S.P[S.pi],q=question(ph);
+ $('#ttl').textContent=`Príklad: ${S.Norig} : ${S.dorig}`+(S.dec?` · deliť na ${dm(S.n0)}`:'');
+ $('#sheet').innerHTML=sheet();
+ const chk=S.pi>=S.P.findIndex(p=>p.t==='cmul');
+ $('#check').innerHTML=chk?checkSheet():'';
+ $('#ckl').style.display=chk?'':'none';
+ $('#chips').innerHTML=CHIPS.filter(c=>S.P.some(p=>c[1].includes(p.t))).map(c=>`<li class="${c[1].includes(ph.t)?'on':''}">${c[0]}</li>`).join('');
+ $('#prog').style.width=(100*S.pi/(S.P.length-1))+'%';
+ $('#qh').textContent=q.h;
+ $('#qp').innerHTML=q.p;
+ const info=!!q.btn;
+ $('#ib').style.display=info?'':'none';
+ $('#cont').textContent=q.btn||'';
+ $('#hint').innerHTML=q.hint||'';
+ $('#hint').classList.toggle('on',S.hint&&!!q.hint);
+ $('#hb').style.display=$('#sb').style.display=info?'none':'';
+ $('#ab').style.display=ph.t==='end'?'none':'';
+ $('#ub').disabled=S.pi===0;
+ $('#stat').textContent=`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`;
+}
+
+function fb(t,c){const f=$('#fb');f.textContent=t;f.className=c||''}
+function focusIn(){const el=$('.paper .ci')||$('.paper .pk')||($('#ib').style.display!=='none'?$('#cont'):null);if(el)el.focus({preventScroll:true})}
+function bad(msg){
+ S.err++;fb(msg,'bad');
+ const cs=[...document.querySelectorAll('.paper .ci')];
+ cs.forEach(c=>{c.value='';const p=c.parentNode;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')});
+ if(cs[0])cs[0].focus({preventScroll:true});
+ $('#stat').textContent=`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`;
+}
+function submit(v){
+ const ph=S.P[S.pi];
+ if(v===answer(ph)){fb(praise(ph),'good');next();return}
+ bad(wrong(ph,Number(v)));
+}
+function next(){S.pi=Math.min(S.pi+1,S.P.length-1);S.hint=false;render();focusIn()}
+
+function start(sp){S=build(sp);fb('');render();focusIn()}
+function newEx(){
+ if(model==='own'){if($('#cn').value&&$('#cd').value)$('#own').requestSubmit();else $('#cn').focus();return}
+ const M=MODELS[branch].find(x=>x[0]===model);
+ start(branch===1?genNat(M[2],M[3],$('#rem').value):genDec(model,+$('#dp').value));
+}
+function setModel(id){
+ model=id;
+ $('#branch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===branch));
+ $('#models').innerHTML=MODELS[branch].map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===model}">${x[1]}</button>`).join('');
+ const own=model==='own';
+ $('#own').classList.toggle('on',own);
+ $('#remw').style.display=branch===1&&!own?'':'none';
+ $('#dpw').style.display=branch===2?'':'none';
+ $('#newb').style.display=own?'none':'';
+ $('#cn').placeholder=branch===1?'napr. 7385':'napr. 45,6';
+ $('#cd').placeholder=branch===1?'napr. 23':'napr. 1,2 alebo 4';
+ $('#cn').inputMode=$('#cd').inputMode=branch===1?'numeric':'decimal';
+}
+
+$('#branch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;branch=+b.dataset.b;$('#cn').value=$('#cd').value='';$('#cerr').textContent='';setModel(MODELS[branch][0][0]);newEx()});
+$('#models').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setModel(b.dataset.m);if(model==='own'){$('#cerr').textContent='';$('#cn').focus()}else newEx()});
+$('#newb').addEventListener('click',newEx);
+$('#rem').addEventListener('change',newEx);
+$('#dp').addEventListener('change',newEx);
+$('#own').addEventListener('submit',e=>{
+ e.preventDefault();
+ const a=$('#cn').value.trim(),b=$('#cd').value.trim(),err=$('#cerr');
+ const pn=s=>{s=s.replace('.',',');if(!/^\d+(,\d+)?$/.test(s))return null;const [i,f='']=s.split(',');return [i,f.replace(/0+$/,'')]};
+ const A=pn(a),B=pn(b);
+ if(branch===1){
+  if(!/^\d+$/.test(a)||!/^\d+$/.test(b)){err.textContent='Zadaj prirodzené čísla (iba cifry). Desatinné čísla nájdeš vo voľbe 2.';return}
+  const N=Number(a),d=Number(b);
+  if(N<1||d<1){err.textContent='Delenec aj deliteľ musia byť prirodzené čísla (aspoň 1). Nulou deliť nemožno.';return}
+  if(String(N).length>9){err.textContent='Delenec môže mať najviac 9 cifier.';return}
+  if(String(d).length>4){err.textContent='Deliteľ môže mať najviac 4 cifry.';return}
+  err.textContent='';start({Nsc:N,jo:0,dsc:d,kd:0,n:0,dec:false});return;
+ }
+ if(!A||!B){err.textContent='Zadaj čísla – iba cifry, prípadne desatinnú čiarku (napr. 45,6).';return}
+ if(A[1].length>4||B[1].length>3){err.textContent='Delenec môže mať najviac 4 a deliteľ najviac 3 desatinné miesta.';return}
+ const sp={Nsc:Number(A[0]+A[1]),jo:A[1].length,dsc:Number(B[0]+B[1]),kd:B[1].length,n:+$('#dp').value,dec:true};
+ if(sp.dsc<1){err.textContent='Nulou deliť nemožno.';return}
+ if(sp.Nsc<1){err.textContent='Delenec musí byť väčší ako 0.';return}
+ if(String(sp.dsc).length>4){err.textContent='Deliteľ môže mať po posunutí čiarky najviac 4 cifry.';return}
+ if(String(scaled(sp).M).length>10){err.textContent='Príklad je príliš dlhý – zadaj menšie čísla alebo menej desatinných miest.';return}
+ err.textContent='';start(sp);
+});
+const paper=$('.paper');
+const cells=()=>[...paper.querySelectorAll('.ci')];
+paper.addEventListener('input',e=>{
+ const c=e.target;if(!c.classList.contains('ci'))return;
+ c.value=c.value.replace(/\D/g,'').slice(-1);
+ if(!c.value)return;
+ const cs=cells();
+ if(cs.every(x=>x.value)){submit(cs.map(x=>x.value).join(''));return}
+ const nx=cs.slice(cs.indexOf(c)+1).find(x=>!x.value)||cs.find(x=>!x.value);
+ if(nx)nx.focus({preventScroll:true});
+});
+paper.addEventListener('keydown',e=>{
+ const c=e.target;if(!c.classList.contains('ci'))return;
+ const cs=cells(),i=cs.indexOf(c);
+ if(e.key==='Backspace'&&!c.value&&i>0){e.preventDefault();cs[i-1].value='';cs[i-1].focus()}
+ else if(e.key==='ArrowLeft'&&i>0){e.preventDefault();cs[i-1].focus()}
+ else if(e.key==='ArrowRight'&&i<cs.length-1){e.preventDefault();cs[i+1].focus()}
+ else if(e.key==='Enter'){e.preventDefault();if(cs.every(x=>x.value))submit(cs.map(x=>x.value).join(''));else fb('Doplň všetky červené políčka.','bad')}
+});
+paper.addEventListener('focusin',e=>{if(e.target.classList.contains('ci'))e.target.select()});
+paper.addEventListener('click',e=>{
+ const b=e.target.closest('.pk');if(!b)return;
+ if(b.dataset.q!==undefined){submit(b.dataset.q);return}
+ const i=+b.dataset.i;
+ if(S.dec&&i>S.cp-1){bad('Prvý čiastočný delenec berieme len z celej časti – pred desatinnou čiarkou.');return}
+ paper.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',+x.dataset.i<=i));
+ submit(String(Number(S.Ds.slice(0,i+1))));
+ if(S.P[S.pi].t==='first')paper.querySelectorAll('.pk').forEach(x=>x.classList.remove('sel'));
+});
+$('#cont').addEventListener('click',()=>{if(S.P[S.pi].t==='end')newEx();else{fb('');next()}});
+$('#hb').addEventListener('click',()=>{S.hint=true;render();focusIn()});
+$('#sb').addEventListener('click',()=>{const ph=S.P[S.pi];S.shown++;const t=praise(ph).replace(/^Správne[,.]? ?/,'');fb(`Odpoveď: ${disp(ph)}. ${t[0].toUpperCase()+t.slice(1)}`,'');next()});
+$('#ub').addEventListener('click',()=>{if(S.pi>0){S.pi--;S.hint=false;fb('');render();focusIn()}});
+$('#ab').addEventListener('click',()=>{S.pi=S.P.length-1;S.hint=false;fb('Celý postup je zapísaný v zošite.','');render()});
+
+window.claude?.hot?.snapshot?.(()=>S&&{branch,model,sp:S.sp,pi:S.pi,err:S.err,shown:S.shown,rem:$('#rem').value,dp:$('#dp').value});
+function boot(data){
+ const h=data||{};
+ if(h.rem)$('#rem').value=h.rem;
+ if(h.dp)$('#dp').value=h.dp;
+ branch=h.branch===2?2:1;
+ setModel(h.model&&MODELS[branch].some(x=>x[0]===h.model)?h.model:MODELS[branch][1][0]);
+ if(h.sp){S=build(h.sp);S.pi=Math.min(h.pi||0,S.P.length-1);S.err=h.err||0;S.shown=h.shown||0;render()}
+ else newEx();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

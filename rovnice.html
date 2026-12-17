@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rovnice na váhach</title>
+<meta name="claude:search" content="Interaktívna aplikácia na riešenie lineárnych rovníc pomocou rovnoramenných váh. Žiak pridáva a odoberá závažia, kocky x a balóny, násobí a delí obsah misiek a pozoruje, či váhy ostanú v rovnováhe. Obsahuje databázu rovníc v náročnostiach A až F vrátane zátvoriek, voľbu celočíselného alebo desatinného koreňa a zadanie vlastnej rovnice. Podobá sa školskej pomôcke váhový model rovnice.">
+<meta name="theme-color" content="#2340d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131b);--ink:light-dark(#141824,#eef0f6);--mut:light-dark(#596075,#a3aabb);--card:light-dark(#f1f3fa,#1a1f2b);--line:light-dark(#d9deea,#2d3446);--co:#2340d0;--co2:light-dark(#2340d0,#8ea0ff);--brass:#d9a21b;--red:#e23b4a;--ok:#16935a;--bagbg:light-dark(#fff8e8,#2a2617);--negbg:light-dark(#fff0f1,#2d1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--co);color:#fff;padding:16px max(16px,4vw) 14px}
+.hd{max-width:1400px;margin:auto;display:grid;gap:10px}
+h1{font:600 clamp(28px,4vw,42px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
+h2{font:600 20px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:800;min-height:44px;border-radius:12px;border:0;padding:0 14px;cursor:pointer;background:var(--card);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+header button{background:rgba(255,255,255,.14);color:#fff}
+header button[aria-pressed=true]{background:#fff;color:var(--co)}
+#lv button{min-width:48px;font:600 20px Fredoka,Nunito,sans-serif}
+#nums button{min-width:44px;padding:0 10px}
+.sub{justify-content:space-between}
+#ldesc{font-weight:700;opacity:.92}
+#cf{gap:8px}
+#cf input{flex:1 1 260px;background:#fff;color:#141824;border-color:transparent}
+#cerr{flex-basis:100%;font-weight:800;color:#ffd2d6}
+#cerr:empty{display:none}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;padding:16px max(16px,4vw) 32px;max-width:1400px;margin:auto}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;gap:10px;align-content:start}
+.eq{font:600 clamp(26px,4.6vw,42px)/1.25 Fredoka,Nunito,sans-serif;text-align:center;padding:4px 0}
+.eq .neq{color:var(--red)}
+i.v{font-style:italic;font-family:Fredoka,Nunito,sans-serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.62em;line-height:1.05;text-align:center;margin:0 .1em}
+.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.msg{border-radius:14px;padding:10px 14px;font-weight:700;min-height:48px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg.info{background:var(--card)}
+.msg.warn{background:var(--negbg);color:light-dark(#9c1624,#ff9aa4)}
+.msg.ok{background:light-dark(#e6f6ee,#14291f);color:light-dark(#0d6b40,#7fe0b0)}
+.msg button{min-height:40px;background:var(--bg);color:inherit;border:2px solid currentColor}
+svg#sc{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tray button{padding:4px 6px;min-width:54px;min-height:54px;background:var(--card);touch-action:none;display:grid;place-items:center}
+.tray svg{width:44px;height:44px;display:block;pointer-events:none}
+.help{margin:0;color:var(--mut);font-size:15px;text-align:center;max-width:70ch;justify-self:center}
+.ghost{position:fixed;left:0;top:0;width:56px;height:56px;pointer-events:none;z-index:9}
+.panel{display:grid;gap:14px;align-content:start}
+.box{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:10px}
+.box h2{margin:0}
+label{font-weight:800;font-size:15px}
+input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:14px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{background:transparent;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff}
+.quick{display:flex;flex-wrap:wrap;gap:4px}
+.quick button{min-height:38px;min-width:44px;padding:0 8px;background:var(--bg);font-weight:700}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ops button{background:var(--co);color:#fff;display:grid;place-items:center;line-height:1.1;padding:6px 2px;min-height:58px}
+.ops b{font:600 26px/1 Fredoka,Nunito,sans-serif}
+.ops small{font-size:13px;font-weight:700}
+.box .row button{flex:1 1 auto;background:var(--bg)}
+#exp{background:var(--brass)!important;color:#2b2006}
+ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid;gap:4px;font-size:18px}
+#hist li{padding:2px 0}
+#hist .e{font-family:Fredoka,Nunito,sans-serif;font-weight:500}
+#hist .o{color:var(--co2);font-weight:800;margin-left:.6em;white-space:nowrap}
+#hist .o.w{color:var(--red)}
+#hist li.bad .e{color:var(--red)}
+#hist small{font-size:13px}
+/* svg */
+.xb{fill:#2340d0;stroke:#13268a;stroke-width:2}
+.xn,.xbal{fill:#8a3ffc;stroke:#5a1fb8;stroke-width:2}
+.bal{fill:#e23b4a;stroke:#a51d2a;stroke-width:2}
+.wt{fill:#4b5262;stroke:#2a2f39;stroke-width:1.5}
+.wb{fill:#e3ae2d;stroke:#9b7414;stroke-width:1.5}
+.hnd{fill:none;stroke:#2a2f39;stroke-width:4}
+.hl{stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round;fill:none}
+.tx{fill:#fff;font:italic 600 21px Fredoka,Nunito,sans-serif;text-anchor:middle}
+.tl{fill:#fff;font:800 15px Nunito,sans-serif;text-anchor:middle}
+.tl.dk{fill:#2b2006}
+.str{stroke:var(--mut);fill:none;stroke-width:1.5}
+.bag{fill:var(--bagbg);stroke:#c58f16;stroke-width:2.5;stroke-dasharray:7 4}
+.bag.neg{stroke:#e23b4a;fill:var(--negbg)}
+.tag{fill:#c58f16}.tag.neg{fill:#e23b4a}
+.it{cursor:pointer}.it:hover{opacity:.8}
+.cord{stroke:light-dark(#8a6a1c,#c9a24a);stroke-width:2;fill:none}
+.dish{fill:url(#gb);stroke:#9b7414;stroke-width:2}
+#sc.dl #pL .dish,#sc.dr #pR .dish{stroke:var(--co2);stroke-width:5}
+.pl{fill:var(--mut);font:700 16px Nunito,sans-serif;text-anchor:middle}
+.arc{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.tick{stroke:var(--mut);stroke-width:2}
+.mid{stroke:var(--mut);stroke-width:4}
+#sc.ok .mid{stroke:var(--ok)}
+.ndl{stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.sh{fill:light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <h1>Rovnice na váhach</h1>
+  <div class="row" id="lv" role="group" aria-label="Náročnosť"></div>
+  <div class="row sub">
+   <span id="ldesc"></span>
+   <div class="row" id="rtw" role="group" aria-label="Typ koreňa">
+    <button id="rtI" type="button">Celočíselný koreň</button>
+    <button id="rtD" type="button">Desatinný / zlomok</button>
+   </div>
+  </div>
+  <div class="row" id="nums" role="group" aria-label="Rovnice v databáze"></div>
+  <form class="row" id="cf" hidden>
+   <input id="cin" autocomplete="off" spellcheck="false" placeholder="napr. 3(x − 2) + 4 = 2x + 7" aria-label="Vlastná rovnica">
+   <button type="submit">Riešiť na váhach</button>
+   <span id="cerr" role="alert"></span>
+  </form>
+ </div>
+</header>
+<main>
+ <section class="stage">
+  <div id="eq" class="eq" aria-live="polite"></div>
+  <div id="msg" class="msg info"></div>
+  <svg id="sc" viewBox="0 0 900 505" role="img" aria-label="Rovnoramenné váhy">
+   <defs>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#c08a12"/></linearGradient>
+    <linearGradient id="gp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b07d0e"/><stop offset=".45" stop-color="#f6d77a"/><stop offset="1" stop-color="#a87810"/></linearGradient>
+   </defs>
+   <ellipse cx="450" cy="496" rx="160" ry="8" class="sh"/>
+   <rect x="441" y="120" width="18" height="345" fill="url(#gp)" stroke="#9b7414"/>
+   <path d="M366,494 H534 L510,460 H390Z" fill="url(#gb)" stroke="#9b7414" stroke-width="2"/>
+   <path class="arc" d="M412.6,36 A92,92 0 0 1 487.4,36"/>
+   <g id="ticks"></g>
+   <g id="beam">
+    <path class="ndl" d="M450,120 L450,40"/>
+    <path d="M444,46 L450,30 L456,46Z" fill="var(--red)"/>
+    <rect x="188" y="112" width="524" height="16" rx="8" fill="url(#gb)" stroke="#9b7414" stroke-width="2"/>
+    <circle cx="200" cy="120" r="8" fill="#9b7414"/><circle cx="700" cy="120" r="8" fill="#9b7414"/>
+   </g>
+   <circle cx="450" cy="120" r="13" fill="url(#gb)" stroke="#9b7414" stroke-width="2"/>
+   <circle cx="450" cy="120" r="4" fill="#9b7414"/>
+   <g id="pL"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cL"></g><text class="pl" y="54">ľavá strana</text></g>
+   <g id="pR"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cR"></g><text class="pl" y="54">pravá strana</text></g>
+  </svg>
+  <div class="tray" id="tray" aria-label="Zásobník predmetov"></div>
+  <p class="help">Potiahni predmet zo zásobníka na misku, alebo ho ťukni – pridá sa na stranu zvolenú vpravo. Ťuknutím na predmet na miske ho odoberieš. Modrá kocka je neznáma x, sivé závažia sú kladné čísla, červené balóny ťahajú misku nahor (záporné čísla), fialové balóny sú −x. Vrecko predstavuje zátvorku.</p>
+ </section>
+ <aside class="panel">
+  <div class="box">
+   <h2>Ekvivalentné úpravy</h2>
+   <div class="seg" role="group" aria-label="Strana váh">
+    <button id="tL" type="button">Ľavá</button><button id="tB" type="button">Obe strany</button><button id="tR" type="button">Pravá</button>
+   </div>
+   <label for="val">Číslo alebo výraz (napr. 3, −2, 0,5, 3/4, x, 2x)</label>
+   <input id="val" value="1" autocomplete="off" spellcheck="false">
+   <div class="quick" id="quick"></div>
+   <div class="ops" id="ops">
+    <button type="button" data-o="+"><b>+</b><small>pridať</small></button>
+    <button type="button" data-o="-"><b>−</b><small>odobrať</small></button>
+    <button type="button" data-o="*"><b>·</b><small>násobiť</small></button>
+    <button type="button" data-o="/"><b>:</b><small>deliť</small></button>
+   </div>
+   <div class="row"><button type="button" id="exp">Roznásobiť zátvorky</button><button type="button" id="hint">Nápoveda</button></div>
+   <div class="row"><button type="button" id="und">Späť</button><button type="button" id="rst">Od začiatku</button><button type="button" id="nxt">Ďalšia rovnica</button></div>
+  </div>
+  <div class="box">
+   <h2>Postup riešenia</h2>
+   <ol id="hist"></ol>
+  </div>
+  <div class="box">
+   <h2>Zobrazenie čísel</h2>
+   <div class="seg two" role="group" aria-label="Zobrazenie čísel">
+    <button id="nD" type="button">Desatinné 0,5</button><button id="nF" type="button">Zlomky 1/2</button>
+   </div>
+  </div>
+ </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- zlomky ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const F=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);n=n/g;return{n:n===0?0:n,d:n===0?1:d/g}};
+const Z=F(0),ONE=F(1);
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>F(-a.n,a.d),sub=(a,b)=>add(a,neg(b));
+const mul=(a,b)=>F(a.n*b.n,a.d*b.d),dvd=(a,b)=>F(a.n*b.d,a.d*b.n);
+const isZ=a=>a.n===0,eqF=(a,b)=>a.n===b.n&&a.d===b.d,abs=a=>F(Math.abs(a.n),a.d),val=a=>a.n/a.d;
+const termin=d=>{while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1};
+const decS=f=>{let d=f.d,a=0,b=0;while(d%2===0){d/=2;a++}while(d%5===0){d/=5;b++}return (f.n/f.d).toFixed(Math.max(a,b)).replace('.',',')};
+const fromDec=s=>{s=s.replace(',','.');const[a,b='']=s.split('.');return F(parseInt((a||'0')+b,10),10**b.length)};
+
+/* ---------- databáza rovníc ---------- */
+const DB={
+ A:{i:['x + 3 = 7','x + 5 = 12','x - 4 = 6','9 = x + 2','x - 7 = 1','15 = x + 6','x + 8 = 20','4 + x = 11'],
+    d:['x + 1.5 = 4','x + 2 = 5.5','x - 0.5 = 3','x + 1/2 = 2','6.2 = x + 4','x - 1.25 = 2','x + 3/4 = 5','x + 0.8 = 1.5']},
+ B:{i:['2x = 10','3x + 1 = 13','4x - 3 = 17','5x + 2 = 27','x/3 = 4','2x + 7 = 15','6x - 4 = 20','3x + 5 = 26'],
+    d:['2x = 7','4x + 1 = 7','3x = 2','5x - 2 = 1','2x + 3 = 8','4x = 3','3x + 1 = 5','10x - 4 = 3']},
+ C:{i:['3x + 2 = x + 10','5x + 1 = 2x + 13','4x + 3 = 2x + 15','6x + 2 = 3x + 17','2x + 9 = 5x','7x + 4 = 4x + 25','x + 12 = 3x + 2','5x + 3 = 3x + 19'],
+    d:['3x + 1 = x + 6','5x + 2 = x + 4','4x + 1 = x + 3','6x + 3 = 2x + 9','2x + 8 = 7x + 1','7x + 2 = 3x + 5','5x + 4 = 2x + 9','8x + 1 = 3x + 13']},
+ D:{i:['5 - 2x = 3x - 10','4x - 7 = 2x + 5','-3x + 8 = x - 4','2x + 9 = -x + 3','7 - x = 2x - 8','-4x - 5 = -2x + 3','3x - 12 = 5x + 4','10 - 3x = -x - 6'],
+    d:['3 - 2x = 2x - 7','-x + 4 = 3x + 1','5x - 3 = -x + 6','-2x - 5 = 3x + 2','4 - 3x = x - 1','2x + 7 = -4x + 3','-5x + 2 = x - 7','6 - x = 2x - 2']},
+ E:{i:['x/2 + 3 = 7','0.5x + 2 = 0.25x + 4','x/3 + 1 = x/2 - 1','1.5x - 2 = 0.5x + 3','2x/3 = 4','0.2x + 1.4 = 0.6x - 1','3x/4 - 2 = x/4 + 3','1.2x + 0.5 = 0.7x + 2'],
+    d:['x/2 + 1 = 2.25','0.4x + 1 = 0.1x + 2.05','x/3 + 1/2 = 1','1.5x - 1 = 0.5x + 0.2','2x/5 + 1 = x/5 + 1.5','0.25x + 3 = 0.75x + 2.25','x/4 - 1/3 = 1/2','0.3x + 0.7 = 1.6 - 0.2x']},
+ F:{i:['3(x + 2) = 2x + 10','2(x - 1) = x + 5','4(x + 1) = 2(x + 5)','5(x - 2) = 3(x + 2)','2(3x + 1) = 4x + 12','3(x + 4) - 2(x + 1) = 15','(x + 3)/2 = x - 1','7 - 2(x - 3) = 3(x - 2) + 4'],
+    d:['2(x + 1) = 7','3(x - 1) = x + 4','4(x + 2) = 2(x + 5) + 1','3(2x - 1) = 2(x + 1)','(x + 1)/3 = x - 2','5(x - 1) - 2(x + 1) = 0','2(x + 0.5) = 4.4','6 - (x + 2) = 2(x - 1) + 1']}
+};
+const MORE={
+ A:{i:['x + 9 = 14','x - 6 = 13','18 = x + 11','x - 3 = -2','x + 4 = 1','12 + x = 30','x - 15 = 5','7 = x - 8'],
+    d:['x + 2.5 = 6','x - 1.5 = 2.7','x + 1/4 = 1','3.6 = x + 1.2','x - 2/3 = 1','x + 0.35 = 1','x - 4.5 = 0.25','1/2 + x = 5/6']},
+ B:{i:['7x = 42','x/4 = 3','2x - 5 = 9','8x + 3 = 35','4x + 9 = 9','x/2 + 3 = 8','9x - 7 = 47','3x + 12 = 3'],
+    d:['2x - 1 = 6','5x = 8','6x + 1 = 4','4x - 3 = 2','3x - 2 = 3','8x = 6','2x + 5 = 4','6x - 1 = 3']},
+ C:{i:['9x + 1 = 4x + 26','3x + 7 = 2x + 9','4x = x + 18','6x + 5 = 2x + 25','x + 20 = 5x','8x + 2 = 5x + 23','2x + 14 = 4x + 2','10x + 3 = 7x + 33'],
+    d:['4x + 3 = 2x + 8','9x + 1 = 5x + 7','3x + 5 = x + 6','6x + 1 = 3x + 2','2x + 9 = 6x + 4','5x + 3 = 2x + 7','10x + 2 = 5x + 9','x + 8 = 3x + 3']},
+ D:{i:['6 - 4x = 2x - 18','-2x + 1 = x + 7','3x + 5 = -2x - 15','8 - 5x = -x - 4','-x - 9 = 2x + 3','4x - 6 = -2x + 18','-7x + 10 = -3x - 2','2 - 6x = -4x + 12'],
+    d:['2 - 3x = x - 4','-4x + 1 = 2x - 2','5 - 2x = -x + 2.5','-3x - 2 = 2x + 5','7 - 4x = 2x - 1','-6x + 5 = 2x - 1','3x + 4 = -x + 9','-x - 3 = 2x + 4']},
+ E:{i:['x/4 + 2 = 5','0.5x - 3 = 2','x/2 + x/3 = 10','0.3x + 2 = 0.1x + 3','3x/5 = 6','2.5x - 4 = x + 5','x/6 + 1 = x/3 - 1','0.8x - 1.2 = 0.2x + 1.2'],
+    d:['x/2 = 1.75','0.2x + 1 = 1.5','x/3 - 1/4 = 1/2','1.4x + 0.3 = 0.4x + 1','x/2 + x/4 = 2','0.6x - 0.5 = 0.1x + 0.25','2x/3 + 1 = 2','0.75x + 1 = 0.25x + 2.2']},
+ F:{i:['2(x + 3) = 14','3(x - 2) = 2x + 1','6(x - 1) = 4(x + 1)','4(2x - 1) = 3(x + 2)','2(x + 5) - (x - 3) = 17','(x - 1)/3 = 2','3(x + 1) + 2(x - 2) = 4x + 5','10 - 3(x - 2) = 2(x + 3)'],
+    d:['4(x - 1) = 6','2(x + 3) = 5x + 1','3(x + 2) = 5(x - 1)','(2x + 1)/4 = 2','5(x - 2) - 3(x - 1) = 2','0.5(x + 3) = 2.25','9 - 2(x + 1) = x','4(x - 0.5) = 2x + 3']}
+};
+for(const l in MORE)for(const r in MORE[l])DB[l][r].push(...MORE[l][r]);
+const LV={A:'A – jedna úprava: x + b = c',B:'B – dve úpravy: ax + b = c',C:'C – neznáma na oboch stranách',D:'D – záporné čísla (balóny)',E:'E – zlomky a desatinné koeficienty',F:'F – rovnice so zátvorkami',U:'Vlastná rovnica – napíš ju a rieš na váhach'};
+
+/* ---------- parser ---------- */
+function tok(s){
+ s=s.replace(/[−–—]/g,'-').replace(/[·×∙⋅]/g,'*').replace(/[:÷]/g,'/').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/X/g,'x').replace(/\s+/g,'');
+ const t=[];let i=0;
+ while(i<s.length){
+  const m=s.slice(i).match(/^(\d+([.,]\d+)?|[.,]\d+)/);
+  if(m){t.push({t:'n',v:fromDec(m[0]),s:m[0]});i+=m[0].length;continue}
+  const ch=s[i];
+  if('x+-*/()'.includes(ch)){t.push({t:ch,s:ch});i++;continue}
+  throw Error('Neznámy znak „'+ch+'“. Používaj čísla, x, + − · : / a zátvorky.');
+ }
+ return t;
+}
+function parseSideStr(str){
+ const T=tok(str);if(!T.length)throw Error('Jedna strana rovnice je prázdna.');
+ let p=0;const pk=()=>T[p];
+ const NL='Rovnica nie je lineárna (x by sa násobilo s x).';
+ function expr(){
+  const side={x:Z,c:Z,g:[]};let sg=1;
+  if(pk()&&(pk().t==='+'||pk().t==='-'))sg=T[p++].t==='-'?-1:1;
+  addT(side,term(),sg);
+  while(pk()&&(pk().t==='+'||pk().t==='-')){sg=T[p++].t==='-'?-1:1;addT(side,term(),sg)}
+  return side;
+ }
+ function atom(){
+  const a=T[p++];if(!a)throw Error('Výraz je neúplný.');
+  if(a.t==='-'){const b=atom();return b.t==='p'?{t:'p',l:{x:neg(b.l.x),c:neg(b.l.c)}}:{t:b.t,v:neg(b.v)}}
+  if(a.t==='+')return atom();
+  if(a.t==='n')return{t:'n',v:a.v};
+  if(a.t==='x')return{t:'x',v:ONE};
+  if(a.t==='('){const s=expr();if(!pk()||T[p++].t!==')')throw Error('Chýba zatváracia zátvorka ).');return{t:'p',l:flat(s)}}
+  throw Error('Nerozumiem zápisu pri „'+a.s+'“.');
+ }
+ function term(){
+  let k=ONE,xs=null,par=null;
+  const use=(a,div)=>{
+   if(div){
+    let v;if(a.t==='n')v=a.v;else if(a.t==='p'&&isZ(a.l.x))v=a.l.c;else throw Error('Deliť výrazom s x nemožno – rovnica by nebola lineárna.');
+    if(isZ(v))throw Error('Nulou deliť nemožno.');k=dvd(k,v);return;
+   }
+   if(a.t==='n')k=mul(k,a.v);
+   else if(a.t==='x'){if(xs||par)throw Error(NL);xs=a.v}
+   else if(isZ(a.l.x))k=mul(k,a.l.c);
+   else{if(xs||par)throw Error(NL);par=a.l}
+  };
+  use(atom());
+  while(pk()&&['*','/','n','x','('].includes(pk().t)){
+   const o=pk().t;if(o==='*'||o==='/')p++;
+   use(atom(),o==='/');
+  }
+  return{k,xs,par};
+ }
+ function addT(side,T,sg){
+  const k=sg<0?neg(T.k):T.k;
+  if(T.xs)side.x=add(side.x,mul(k,T.xs));
+  else if(T.par){
+   const l=T.par;
+   if(isZ(l.c)||eqF(k,ONE)||isZ(l.x)){side.x=add(side.x,mul(k,l.x));side.c=add(side.c,mul(k,l.c))}
+   else side.g.push({k,x:l.x,c:l.c});
+  }else side.c=add(side.c,k);
+ }
+ const r=expr();
+ if(p<T.length)throw Error(T[p].t===')'?'Zátvorka ) je navyše.':'Nerozumiem zápisu pri „'+T[p].s+'“.');
+ return r;
+}
+function parseEq(str){
+ if(!str.trim())throw Error('Napíš rovnicu.');
+ const parts=str.split('=');
+ if(parts.length!==2)throw Error('Rovnica musí obsahovať práve jedno znamienko =.');
+ const L=parseSideStr(parts[0]),R=parseSideStr(parts[1]);
+ if(isZ(flat(L).x)&&isZ(flat(R).x)&&!L.g.length&&!R.g.length)throw Error('V rovnici chýba neznáma x.');
+ return{L,R};
+}
+function flat(s){let x=s.x,c=s.c;for(const g of s.g){x=add(x,mul(g.k,g.x));c=add(c,mul(g.k,g.c))}return{x,c}}
+function solve(L,R){
+ const a=flat(L),b=flat(R),A=sub(a.x,b.x),B=sub(b.c,a.c);
+ if(isZ(A))return{t:isZ(B)?'inf':'none'};
+ return{t:'one',x:dvd(B,A)};
+}
+const evalS=(s,x0)=>{const f=flat(s);return add(mul(f.x,x0),f.c)};
+
+/* ---------- stav ---------- */
+const S={level:'C',rt:'i',idx:0,num:'dec',target:'B',src:'',L:null,R:null,O:null,sol:null,x0:Z,hist:[],undo:[],last:null,msg:null,view:{L:[],R:[]}};
+try{const s=JSON.parse(localStorage.getItem('vahy-rovnice')||'{}');for(const k of['level','rt','idx','num','target'])if(s[k]!=null)S[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem('vahy-rovnice',JSON.stringify({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target}))}catch(e){}};
+
+/* ---------- formátovanie ---------- */
+function numH(f,par){
+ const s=f.n<0?'−':'',m=abs(f);let b;
+ if(m.d===1)b=String(m.n);else if(S.num==='dec'&&termin(m.d))b=decS(m);else b=`<span class="fr"><i>${m.n}</i><i>${m.d}</i></span>`;
+ return par&&s?`(${s}${b})`:s+b;
+}
+function numT(f){
+ const s=f.n<0?'−':'',m=abs(f);
+ if(m.d===1)return s+m.n;
+ if(S.num==='dec'&&termin(m.d))return s+decS(m);
+ return s+m.n+'/'+m.d;
+}
+const coefH=m=>eqF(m,ONE)?'':numH(m);
+function sideH(d){
+ const t=[];
+ d.g.forEach(g=>t.push([g.k.n<0,coefH(abs(g.k))+'('+sideH({x:g.x,c:g.c,g:[]})+')']));
+ if(!isZ(d.x))t.push([d.x.n<0,coefH(abs(d.x))+'<i class="v">x</i>']);
+ if(!isZ(d.c))t.push([d.c.n<0,numH(abs(d.c))]);
+ if(!t.length)return'0';
+ return t.map(([n,h],i)=>i?(n?' − ':' + ')+h:(n?'−':'')+h).join('');
+}
+const eqH=(L,R,bad)=>sideH(L)+` <span class="${bad?'neq':''}">=</span> `+sideH(R);
+function opH(op){
+ if(op.t==='exp')return'roznásobenie';
+ if(op.t==='mul')return op.lab;
+ const{x,c}=op.lin;
+ if(isZ(x)||isZ(c)){const v=isZ(x)?c:x,s=v.n<0?'− ':'+ ';return s+(isZ(x)?numH(abs(v)):coefH(abs(v))+'<i class="v">x</i>')}
+ return'+ ('+sideH({x,c,g:[]})+')';
+}
+
+/* ---------- predmety na miskách ---------- */
+const WS={1:[30,26],2:[34,30],5:[40,34],10:[48,40]};
+function wItem(v,lab,brass){
+ const k=v.d===1&&WS[v.n]&&!brass?WS[v.n]:[Math.max(34,18+lab.length*8.5),32];
+ return{k:'w',lab,w:k[0],h:k[1],brass};
+}
+function xItems(a,st,bl,agg){
+ if(isZ(a))return;
+ const ng=a.n<0,m=abs(a),wh=Math.floor(m.n/m.d),rest=sub(m,F(wh));
+ const push=(v,lab)=>{
+  if(ng)bl.push({k:'xbal',lab:'−'+lab,rm:{x:v,c:Z}});
+  else st.push({k:'xb',lab,w:Math.max(38,14+lab.length*10),h:38,rm:{x:neg(v),c:Z}});
+ };
+ if(agg||wh>(ng?3:10)){push(m,numT(m)+'x');return}
+ for(let i=0;i<wh;i++)push(ONE,'x');
+ if(!isZ(rest))push(rest,numT(rest)+'x');
+}
+function cItems(c,st,bl,agg){
+ if(isZ(c))return;
+ const ng=c.n<0,m=abs(c),wh=Math.floor(m.n/m.d),rest=sub(m,F(wh)),parts=[];
+ let r=wh;for(const p of[10,5,2,1])while(r>=p){parts.push(p);r-=p}
+ const push=(v,lab,brass)=>{
+  if(ng)bl.push({k:'bal',lab:'−'+lab,rm:{x:Z,c:v}});
+  else st.push({...wItem(v,lab,brass),rm:{x:Z,c:neg(v)}});
+ };
+ if(agg||parts.length>(ng?3:8)){push(m,numT(m),m.d!==1);return}
+ parts.forEach(p=>push(F(p),String(p),false));
+ if(!isZ(rest))push(rest,numT(rest),true);
+}
+function bagItems(g,st){
+ const inn=[];
+ if(!isZ(g.x)){
+  const m=abs(g.x),ng=g.x.n<0,n=m.d===1&&m.n<=4?m.n:0;
+  if(n)for(let i=0;i<n;i++)inn.push({k:ng?'xn':'xb',lab:ng?'−x':'x',w:38,h:38});
+  else{const lab=(ng?'−':'')+numT(m)+'x';inn.push({k:ng?'xn':'xb',lab,w:Math.max(38,14+lab.length*10),h:38})}
+ }
+ if(!isZ(g.c)){
+  const m=abs(g.c),lab=numT(m);
+  inn.push(g.c.n<0?{k:'ib',lab:'−'+lab,w:Math.max(36,lab.length*9+22),h:36}:wItem(m,lab,m.d!==1));
+ }
+ const Ly=flow(inn,140),sc=.62,copies=g.k.d===1&&g.k.n>=2&&g.k.n<=4?g.k.n:1;
+ const tag=copies>1?'':numT(g.k)+'×';
+ const it={k:'bag',Ly,sc,tag,neg:g.k.n<0,w:Math.max(Ly.w*sc+18,tag?tag.length*9+20:0),h:Ly.h*sc+16+(tag?20:0),rm:null};
+ for(let i=0;i<copies;i++)st.push(it);
+}
+function items(side,agg){
+ const st=[],bl=[];
+ side.g.forEach(g=>bagItems(g,st));
+ xItems(side.x,st,bl,agg);
+ cItems(side.c,st,bl,agg);
+ return{st,bl};
+}
+function flow(its,maxW){
+ const G=5,rows=[];let r={w:0,h:0,a:[]};
+ its.forEach((it,i)=>{
+  const ad=(r.a.length?G:0)+it.w;
+  if(r.a.length&&r.w+ad>maxW){rows.push(r);r={w:0,h:0,a:[]}}
+  r.w+=(r.a.length?G:0)+it.w;r.a.push([i,it]);r.h=Math.max(r.h,it.h);
+ });
+ if(r.a.length)rows.push(r);
+ let y=0,W=0;const placed=[];
+ for(const row of rows){let x=-row.w/2;for(const[i,it]of row.a){placed.push({i,it,x,y:y-it.h});x+=it.w+G}y-=row.h+G;W=Math.max(W,row.w)}
+ return{placed,h:rows.length?-y-G:0,w:W};
+}
+function draw(it){
+ const{w,h}=it;
+ if(it.k==='xb'||it.k==='xn')return`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="7" class="${it.k}"/><path d="M8,7 H${w-14}" class="hl"/><text x="${w/2}" y="${h/2+7}" class="tx" style="font-size:${it.lab.length>2?15:21}px">${it.lab}</text>`;
+ if(it.k==='w'){
+  const k=Math.round(h*.3);
+  return`<rect x="${w/2-7}" y="0" width="14" height="${k+4}" rx="6" class="hnd"/><path d="M3,${h} L${w-3},${h} L${w-8},${k} L8,${k}Z" class="${it.brass?'wb':'wt'}"/><path d="M11,${k+5} L${w*.45},${k+5}" class="hl"/><text x="${w/2}" y="${(k+h)/2+5}" class="tl${it.brass?' dk':''}" style="font-size:${it.lab.length>3?13:15}px">${it.lab}</text>`;
+ }
+ if(it.k==='ib')return`<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-1}" ry="${h/2-1}" class="bal"/><text x="${w/2}" y="${h/2+5}" class="tl">${it.lab}</text>`;
+ if(it.k==='bag'){
+  const th=it.tag?20:0,tw=it.tag.length*9+14;
+  let s=`<rect x="1" y="${th+1}" width="${w-2}" height="${h-th-2}" rx="12" class="bag${it.neg?' neg':''}"/>`;
+  s+=`<g transform="translate(${w/2},${h-8}) scale(${it.sc})">${it.Ly.placed.map(p=>`<g transform="translate(${p.x},${p.y})">${draw(p.it)}</g>`).join('')}</g>`;
+  if(it.tag)s+=`<rect x="4" y="0" width="${tw}" height="24" rx="12" class="tag${it.neg?' neg':''}"/><text x="${4+tw/2}" y="17" class="tl">${it.tag}</text>`;
+  return s;
+ }
+ return'';
+}
+function balloon(cx,cy,b,noStr){
+ const rx=Math.max(18,b.lab.length*5+6),c=b.k==='xbal'?'xbal':'bal';
+ return(noStr?'':`<path class="str" d="M${cx},${cy+25} Q${cx-10},${(cy+25)/2} ${cx*.4},0"/>`)+
+ `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="22" class="${c}"/><path d="M${cx-5},${cy+27} L${cx+5},${cy+27} L${cx},${cy+20}Z" class="${c}"/><ellipse cx="${cx-rx*.4}" cy="${cy-9}" rx="4" ry="7" fill="rgba(255,255,255,.45)"/>`+
+ `<text x="${cx}" y="${cy+6}" class="${c==='xbal'?'tx':'tl'}" style="font-size:${b.lab.length>3?13:(c==='xbal'?19:16)}px">${b.lab}</text>`;
+}
+function drawPan(s){
+ let{st,bl}=items(S[s]);let Ly=flow(st,240);
+ if(Ly.h>135||bl.length>4){({st,bl}=items(S[s],true));Ly=flow(st,240)}
+ S.view[s]=[...st,...bl];
+ let h=Ly.placed.map(p=>`<g class="it" data-s="${s}" data-i="${p.i}" transform="translate(${p.x},${p.y})">${draw(p.it)}</g>`).join('');
+ const top=-(Ly.h+68),ws=bl.map(b=>Math.max(36,b.lab.length*10+12)+8),tw=ws.reduce((a,b)=>a+b,0);
+ let x=-tw/2;
+ bl.forEach((b,j)=>{const cx=x+ws[j]/2;x+=ws[j];h+=`<g class="it" data-s="${s}" data-i="${st.length+j}">${balloon(cx,top,b)}</g>`});
+ $('#c'+s).innerHTML=h;
+}
+
+/* ---------- animácia váh ---------- */
+const beam=$('#beam'),pL=$('#pL'),pR=$('#pR'),svg=$('#sc');
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let ang=0,vel=0,tgt=0,raf=0;
+function place(){
+ const r=ang*Math.PI/180,c=Math.cos(r)*250,s=Math.sin(r)*250;
+ beam.setAttribute('transform',`rotate(${ang.toFixed(3)} 450 120)`);
+ pL.setAttribute('transform',`translate(${(450-c).toFixed(2)},${(370-s).toFixed(2)})`);
+ pR.setAttribute('transform',`translate(${(450+c).toFixed(2)},${(370+s).toFixed(2)})`);
+}
+function step(){
+ vel=(vel+(tgt-ang)*.05)*.87;ang+=vel;
+ if(Math.abs(vel)<.003&&Math.abs(tgt-ang)<.02){ang=tgt;vel=0;raf=0;place();return}
+ place();raf=requestAnimationFrame(step);
+}
+function setTilt(t,now){tgt=t;if(now||RM.matches){ang=t;vel=0;place();return}if(!raf)raf=requestAnimationFrame(step)}
+$('#ticks').innerHTML=[-20,-15,-10,-5,0,5,10,15,20].map(a=>{const r=a*Math.PI/180,x1=450+86*Math.sin(r),y1=120-86*Math.cos(r),x2=450+(a?100:104)*Math.sin(r),y2=120-(a?100:104)*Math.cos(r);return`<line class="${a?'tick':'mid'}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('');
+
+/* ---------- logika ---------- */
+const balanced=()=>eqF(evalS(S.L,S.x0),evalS(S.R,S.x0));
+const isX=(a,b)=>!a.g.length&&!b.g.length&&eqF(a.x,ONE)&&isZ(a.c)&&isZ(b.x);
+const solved=()=>S.sol.t==='one'&&balanced()&&(isX(S.L,S.R)||isX(S.R,S.L));
+function load(src){
+ const p=parseEq(src);
+ S.src=src;S.L=p.L;S.R=p.R;S.O=clone(p);S.sol=solve(p.L,p.R);
+ S.x0=S.sol.t==='one'?S.sol.x:Z;
+ S.hist=[{L:clone(p.L),R:clone(p.R),op:null,side:null}];S.undo=[];S.last=null;S.msg=null;
+ render(true);
+}
+function loadCur(){
+ if(S.level==='U'){if(S.src)try{load(S.src);return}catch(e){}load('3(x - 2) + 4 = 2x + 7');return}
+ const list=DB[S.level][S.rt];S.idx=Math.min(S.idx,list.length-1);
+ load(list[S.idx]);
+}
+function apply(op,side){
+ S.undo.push(JSON.stringify({L:S.L,R:S.R,hist:S.hist,last:S.last}));
+ if(S.undo.length>200)S.undo.shift();
+ for(const s of side==='B'?['L','R']:[side]){
+  const d=S[s];
+  if(op.t==='add'){d.x=add(d.x,op.lin.x);d.c=add(d.c,op.lin.c)}
+  else if(op.t==='mul'){
+   d.x=mul(d.x,op.m);d.c=mul(d.c,op.m);d.g.forEach(g=>g.k=mul(g.k,op.m));
+   d.g=d.g.filter(g=>{if(eqF(g.k,ONE)){d.x=add(d.x,g.x);d.c=add(d.c,g.c);return false}return true});
+  }else if(op.t==='exp'){d.g.forEach(g=>{d.x=add(d.x,mul(g.k,g.x));d.c=add(d.c,mul(g.k,g.c))});d.g=[]}
+ }
+ const last=S.hist[S.hist.length-1];last.op=op;last.side=side;
+ S.hist.push({L:clone(S.L),R:clone(S.R),op:null,side:null});
+ S.last={op,side};S.msg=null;
+ render();
+}
+function undo(){
+ if(!S.undo.length)return;
+ Object.assign(S,JSON.parse(S.undo.pop()));S.msg=null;render();
+}
+function say(c,h){S.msg={c,h};renderMsg()}
+function hint(){
+ if(!balanced())return say('warn','Najprv vráť váhy do rovnováhy: urob tú istú úpravu aj na druhej strane alebo krok vráť.');
+ if(solved())return say('ok','Rovnica je už vyriešená.');
+ if(S.sol.t!=='one')return say('info',S.sol.t==='none'?'Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná.':'Táto rovnica platí pre každé x – váhy sú v rovnováhe vždy.');
+ const L=S.L,R=S.R;
+ const ng=[...L.g,...R.g];
+ if(ng.length){
+  const fk=ng.find(g=>g.k.d!==1);
+  if(fk)return say('info',`Pred zátvorkou je zlomok. Vynásob obe strany číslom ${fk.k.d}, aby zmizol.`);
+  return say('info','Na miskách sú vrecká (zátvorky). Ťukni na „Roznásobiť zátvorky“ – každé vrecko sa vysype.');
+ }
+ const ds=[L.x,L.c,R.x,R.c].map(f=>f.d);let l=1;ds.forEach(d=>l=l*d/gcd(l,d));
+ if(l>1)return say('info',`Na miskách sú zlomky alebo desatinné čísla. Vynásob obe strany číslom ${l} – dostaneš celé čísla.`);
+ if(!isZ(L.x)&&!isZ(R.x)){
+  const s=val(L.x)<=val(R.x)?L.x:R.x;
+  return say('info',s.n>0?`Kocky x sú na oboch miskách. Odober z oboch strán ${coefH(s)}<i class="v">x</i>.`:`Na jednej miske sú fialové balóny −x. Pridaj na obe strany ${coefH(abs(s))}<i class="v">x</i>, balóny zmiznú.`);
+ }
+ const xs=isZ(L.x)?R:L;
+ if(!isZ(xs.c))return say('info',xs.c.n>0?`Pri kockách x sú závažia ${numH(xs.c)}. Odober ich z oboch strán.`:`Pri kockách x sú balóny ${numH(xs.c)}. Pridaj na obe strany závažie ${numH(abs(xs.c))}.`);
+ if(!eqF(xs.x,ONE))return say('info',`Na miske je ${numH(xs.x)} krát x. Vydeľ obe strany číslom ${numH(xs.x,true)}.`);
+ return say('info','Si tesne pri cieli.');
+}
+
+/* ---------- vykresľovanie ---------- */
+function renderMsg(){
+ const m=$('#msg');let c='info',h;
+ if(S.msg){c=S.msg.c;h=S.msg.h}
+ else if(S.sol.t==='none'){c='warn';h='Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná. Keď z oboch strán odoberieš kocky x, ostanú rôzne závažia.'}
+ else if(!balanced()){
+  const hv=val(evalS(S.L,S.x0))>val(evalS(S.R,S.x0))?'ľavá':'pravá';
+  c='warn';h=`<span>Váhy sú v nerovnováhe – ${hv} miska je ťažšia. Úprava len na jednej strane nie je ekvivalentná.</span>`;
+  if(S.last&&S.last.side!=='B')h+=`<button type="button" data-a="mir">Urobiť to isté ${S.last.side==='L'?'vpravo':'vľavo'}</button>`;
+  h+=`<button type="button" data-a="und">Vrátiť krok</button>`;
+ }else if(solved()){
+  const x=S.x0,sg=x.n<0?'−':'',alt=x.d!==1&&termin(x.d)?' = '+sg+(S.num==='dec'?`<span class="fr"><i>${abs(x).n}</i><i>${x.d}</i></span>`:decS(abs(x))):'';
+  c='ok';h=`<span>Výborne, vyriešené! <i class="v">x</i> = ${numH(x)}${alt}. Počet krokov: ${S.hist.length-1}. Skúška: ľavá strana = ${numH(evalS(S.O.L,x))}, pravá strana = ${numH(evalS(S.O.R,x))}.</span>`;
+  if(S.level!=='U')h+=`<button type="button" data-a="nxt">Ďalšia rovnica</button>`;
+ }else if(S.sol.t==='inf'){h='Táto rovnica má nekonečne veľa riešení – platí pre každé x.'}
+ else h='Cieľ: nechaj na jednej miske jedinú kocku x a na druhej len závažia. Váhy musia ostať v rovnováhe.';
+ m.className='msg '+c;m.innerHTML=h;
+}
+function render(now){
+ const bal=balanced();
+ $('#eq').innerHTML=eqH(S.L,S.R,!bal);
+ drawPan('L');drawPan('R');
+ svg.classList.toggle('ok',bal);
+ let t=0;
+ if(!bal){const vl=val(evalS(S.L,S.x0)),vr=val(evalS(S.R,S.x0)),d=vl-vr,s=Math.max(2,(Math.abs(vl)+Math.abs(vr))/4);t=-Math.sign(d)*(5+9*Math.tanh(Math.abs(d)/s))}
+ setTilt(t,now);
+ $('#hist').innerHTML=S.hist.map(r=>{
+  const b=!eqF(evalS(r.L,S.x0),evalS(r.R,S.x0));
+  const op=r.op?`<span class="o${r.side!=='B'&&r.op.t!=='exp'?' w':''}">/ ${opH(r.op)}${r.side==='L'&&r.op.t!=='exp'?' <small>(len ľavá)</small>':r.side==='R'&&r.op.t!=='exp'?' <small>(len pravá)</small>':''}</span>`:'';
+  return`<li class="${b?'bad':''}"><span class="e">${sideH(r.L)} = ${sideH(r.R)}</span>${op}</li>`;
+ }).join('');
+ const hl=$('#hist');hl.scrollTop=hl.scrollHeight;
+ $('#exp').disabled=!S.L.g.length&&!S.R.g.length;
+ $('#und').disabled=!S.undo.length;
+ renderMsg();renderUI();
+}
+function renderUI(){
+ $('#lv').innerHTML=[...'ABCDEF','U'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${S.level===l}">${l==='U'?'Vlastná':l}</button>`).join('');
+ $('#ldesc').textContent=LV[S.level];
+ const cu=S.level==='U';
+ $('#rtw').hidden=cu;$('#nums').hidden=cu;$('#cf').hidden=!cu;$('#nxt').hidden=cu;
+ $('#rtI').setAttribute('aria-pressed',S.rt==='i');$('#rtD').setAttribute('aria-pressed',S.rt==='d');
+ if(!cu)$('#nums').innerHTML='<span>Rovnica:</span>'+DB[S.level][S.rt].map((_,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===S.idx}">${i+1}</button>`).join('');
+ for(const k of['L','B','R'])$('#t'+k).setAttribute('aria-pressed',S.target===k);
+ $('#nD').setAttribute('aria-pressed',S.num==='dec');$('#nF').setAttribute('aria-pressed',S.num==='frac');
+}
+
+/* ---------- zásobník ---------- */
+const TRAY=[
+ {t:'pridať kocku x',lin:{x:ONE,c:Z},it:{k:'xb',lab:'x',w:38,h:38}},
+ ...[1,2,5,10].map(v=>({t:'pridať závažie '+v,lin:{x:Z,c:F(v)},it:wItem(F(v),String(v))})),
+ {t:'pridať závažie 0,5',lin:{x:Z,c:F(1,2)},it:wItem(F(1,2),'0,5',true)},
+ {t:'pridať závažie 0,1',lin:{x:Z,c:F(1,10)},it:wItem(F(1,10),'0,1',true)},
+ {t:'pridať balón −1',lin:{x:Z,c:F(-1)},b:{k:'bal',lab:'−1'}},
+ {t:'pridať balón −5',lin:{x:Z,c:F(-5)},b:{k:'bal',lab:'−5'}},
+ {t:'pridať balón −x',lin:{x:F(-1),c:Z},b:{k:'xbal',lab:'−x'}}
+];
+const icon=e=>e.b?`<svg viewBox="-24 -25 48 56">${balloon(0,0,e.b,true)}</svg>`:`<svg viewBox="-6 -6 ${Math.max(e.it.w,e.it.h)+12} ${Math.max(e.it.w,e.it.h)+12}"><g transform="translate(${(Math.max(e.it.w,e.it.h)-e.it.w)/2},${Math.max(e.it.w,e.it.h)-e.it.h})">${draw(e.it)}</g></svg>`;
+const tray=$('#tray');
+tray.innerHTML=TRAY.map((e,i)=>`<button type="button" data-t="${i}" title="${e.t}" aria-label="${e.t}">${icon(e)}</button>`).join('');
+let drag=null,ghost=null;
+const sideAt=e=>{const r=svg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return null;return e.clientX<r.left+r.width/2?'L':'R'};
+const endDrag=()=>{drag=null;if(ghost){ghost.remove();ghost=null}svg.classList.remove('dl','dr')};
+tray.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-t]');if(!b||e.button>0)return;drag={b,x:e.clientX,y:e.clientY,on:false};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+tray.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.on=true;ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=icon(TRAY[drag.b.dataset.t]);document.body.append(ghost)}
+ if(drag.on){ghost.style.transform=`translate(${e.clientX-28}px,${e.clientY-28}px)`;const s=sideAt(e);svg.classList.toggle('dl',s==='L');svg.classList.toggle('dr',s==='R')}
+});
+tray.addEventListener('pointerup',e=>{
+ if(!drag)return;const d=drag,s=sideAt(e);endDrag();
+ const t=TRAY[d.b.dataset.t];
+ if(!d.on)apply({t:'add',lin:t.lin},S.target);else if(s)apply({t:'add',lin:t.lin},s);
+});
+tray.addEventListener('pointercancel',endDrag);
+tray.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('button[data-t]');if(b)apply({t:'add',lin:TRAY[b.dataset.t].lin},S.target)});
+
+/* ---------- udalosti ---------- */
+svg.addEventListener('click',e=>{
+ const g=e.target.closest('.it');if(!g)return;
+ const it=S.view[g.dataset.s][+g.dataset.i];if(!it)return;
+ if(!it.rm)return say('info','Vrecko je zátvorka – nedá sa rozbaliť po kúsku. Ťukni na „Roznásobiť zátvorky“, alebo násob či deľ obe strany.');
+ apply({t:'add',lin:it.rm},S.target==='B'?'B':g.dataset.s);
+});
+$('#ops').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-o]');if(!b)return;const o=b.dataset.o;
+ let l;try{l=flat(parseSideStr($('#val').value))}catch(er){return say('warn',esc(er.message))}
+ if(o==='*'||o==='/'){
+  if(!isZ(l.x))return say('warn','Násobiť a deliť môžeš iba číslom, nie výrazom s x.');
+  if(isZ(l.c))return say('warn',o==='*'?'Násobenie nulou nie je ekvivalentná úprava – z misiek by všetko zmizlo.':'Nulou deliť nemožno.');
+  apply({t:'mul',m:o==='*'?l.c:dvd(ONE,l.c),lab:(o==='*'?'· ':': ')+numH(l.c,true)},S.target);
+ }else apply({t:'add',lin:o==='-'?{x:neg(l.x),c:neg(l.c)}:l},S.target);
+});
+$('#quick').innerHTML=['1','2','3','4','5','10','0,5','1/2','x','2x'].map(v=>`<button type="button">${v}</button>`).join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#val').value=b.textContent});
+$('#val').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+$('#exp').addEventListener('click',()=>apply({t:'exp'},'B'));
+$('#hint').addEventListener('click',hint);
+$('#und').addEventListener('click',undo);
+$('#rst').addEventListener('click',()=>load(S.src));
+const next=()=>{S.idx=(S.idx+1)%DB[S.level][S.rt].length;save();loadCur()};
+$('#nxt').addEventListener('click',next);
+$('#msg').addEventListener('click',e=>{
+ const a=e.target.closest('button[data-a]')?.dataset.a;
+ if(a==='und')undo();
+ if(a==='nxt')next();
+ if(a==='mir'&&S.last)apply(S.last.op,S.last.side==='L'?'R':'L');
+});
+for(const k of['L','B','R'])$('#t'+k).addEventListener('click',()=>{S.target=k;save();renderUI()});
+$('#nD').addEventListener('click',()=>{S.num='dec';save();render()});
+$('#nF').addEventListener('click',()=>{S.num='frac';save();render()});
+$('#rtI').addEventListener('click',()=>{S.rt='i';S.idx=0;save();loadCur()});
+$('#rtD').addEventListener('click',()=>{S.rt='d';S.idx=0;save();loadCur()});
+$('#lv').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;S.level=b.dataset.l;S.idx=0;save();
+ if(S.level==='U'){$('#cin').value=S.src;renderUI();$('#cin').focus();return}loadCur()});
+$('#nums').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;S.idx=+b.dataset.n;save();loadCur()});
+$('#cf').addEventListener('submit',e=>{
+ e.preventDefault();$('#cerr').textContent='';
+ try{load($('#cin').value)}catch(er){$('#cerr').textContent=er.message}
+});
+window.vahyKontrola=()=>Object.entries(DB).flatMap(([l,o])=>Object.entries(o).flatMap(([rt,a])=>a.map(src=>{const p=parseEq(src),r=solve(p.L,p.R);return{l,rt,src,x:r.t==='one'?r.x.n+'/'+r.x.d:r.t,ok:r.t==='one'&&(rt==='i')===(r.x.d===1)}})));
+
+/* ---------- štart ---------- */
+function start(d){
+ try{
+  if(d&&d.L&&d.R&&d.O){Object.assign(S,d,{view:{L:[],R:[]},msg:null});render(true);return}
+ }catch(e){}
+ if(!['A','B','C','D','E','F','U'].includes(S.level))S.level='C';
+ if(!['i','d'].includes(S.rt))S.rt='i';
+ loadCur();
+}
+try{window.claude?.hot?.snapshot?.(()=>({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target,src:S.src,L:S.L,R:S.R,O:S.O,sol:S.sol,x0:S.x0,hist:S.hist,undo:S.undo,last:S.last}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
