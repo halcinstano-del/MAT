@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Písomné násobenie</title>
+<meta name="claude:search" content="Interaktívna aplikácia na písomné násobenie pre žiakov základnej školy v dvoch sekciách: násobenie prirodzených čísel a násobenie desatinných čísel. Pri prirodzených číslach si žiak vyberie typ príkladu (dvojciferné až štvorciferné číslo krát jednociferné až trojciferné), pri desatinných číslach napíše vlastný príklad, a potom vypĺňa políčka v štvorčekovom zošite krok za krokom: násobenie jednotkami, desiatkami, stovkami, súčet a pri desatinných číslach umiestnenie desatinnej čiarky. Aplikácia kontroluje každú číslicu a ponúka pomôcku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1424);--ink:light-dark(#14213d,#e6ecff);--mut:light-dark(#4b5876,#a9b4d0);
+--blue:light-dark(#1d4ed8,#7ea6ff);--top:light-dark(#1d4ed8,#162252);--red:light-dark(#d92d27,#ff6b62);
+--grid:light-dark(#d3e1f6,#24325a);--paper:light-dark(#ffffff,#111a33);--soft:light-dark(#eef3ff,#18223f);
+--ok:light-dark(#15803d,#4ade80);--hl:light-dark(#ffe27a,#6b5714);--bad:light-dark(#fde2e1,#5a1e1c);
+--c:clamp(34px,9.4vw,58px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--top);color:#fff}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:900}
+header p{margin:0 0 16px;max-width:62ch;opacity:.92}
+#tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:16px;border-bottom:2px solid rgb(255 255 255/.3)}
+#tabs a{min-height:48px;display:flex;align-items:center;padding:8px 18px;color:#fff;text-decoration:none;font-weight:900;font-size:18px;border-bottom:4px solid transparent;margin-bottom:-2px;opacity:.75}
+#tabs a[aria-current=page]{opacity:1;border-bottom-color:#ffd84a}
+#tabs a:focus-visible{outline:3px solid #ffb400;outline-offset:-3px}
+#models{display:flex;flex-wrap:wrap;gap:8px}
+#models button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:9px 12px;border-radius:12px;border:1.5px solid rgb(255 255 255/.4);background:rgb(255 255 255/.1);color:#fff;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+#models button[aria-pressed=true]{background:#fff;color:#1d3fae;border-color:#fff}
+#models button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.sq{display:flex;gap:3px;align-items:center;font-weight:900;font-size:15px}
+.sq i{width:11px;height:11px;border:2px solid currentColor;border-radius:2px}
+.sq u{text-decoration:none;margin:0 -1px;align-self:flex-end;line-height:.6}
+main .in{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){main .in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.paper{background:var(--paper);border:1.5px solid var(--grid);border-left:4px solid var(--red);border-radius:6px 16px 16px 6px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#board{display:grid;grid-template-columns:repeat(var(--n),var(--c));grid-auto-rows:var(--c);padding:calc(var(--c)*.5);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--c) var(--c);background-position:calc(var(--c)*.5) calc(var(--c)*.5);
+font-size:calc(var(--c)*.62);font-weight:800;line-height:1;max-width:100%;overflow-x:auto}
+.d{display:grid;place-items:center;border-radius:8px;position:relative}
+.op{color:var(--mut)}
+.hl{background:var(--hl)}
+.box{display:grid;place-items:center;margin:3px;border:2px solid var(--blue);border-radius:9px;background:var(--paper);color:var(--blue);position:relative}
+.box.on{border-color:var(--red);border-width:3px;box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.box.ok{border-color:transparent;background:transparent}
+.box.ok.hl{background:var(--hl)}
+.box.bad{background:var(--bad);animation:shake .4s}
+.box .w{color:var(--red);text-decoration:line-through}
+.box small{position:absolute;top:1px;right:3px;font-size:max(13px,calc(var(--c)*.27));color:var(--red);font-weight:900}
+.cm::after{content:",";position:absolute;z-index:2;right:-.17em;bottom:-.08em;font-size:1.1em;font-weight:900;line-height:1}
+.box.cm::after{right:calc(-.17em - 5px);bottom:-.14em;color:var(--red);font-size:1.25em}
+.line{grid-column:1/-1;align-self:center;height:3px;background:var(--ink);border-radius:2px}
+.new{animation:pop .35s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.new,.box.bad{animation:none}}
+#keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
+button{font:inherit;cursor:pointer}
+#keys button{min-height:52px;border-radius:12px;border:2px solid var(--grid);background:var(--soft);color:var(--ink);font-size:24px;font-weight:900}
+#keys button:active{background:var(--blue);color:#fff}
+aside{background:var(--soft);border-radius:16px;padding:clamp(16px,2.5vw,24px);display:flex;flex-direction:column;gap:16px}
+h2{font-size:15px;margin:0;color:var(--mut);font-weight:800}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#steps li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;color:var(--mut)}
+#steps li::before{content:"";grid-row:span 2;width:24px;height:24px;border-radius:50%;border:3px solid var(--grid)}
+#steps li b{color:var(--ink);font-weight:800}
+#steps li span{font-size:14px}
+#steps li.cur::before{border-color:var(--red);background:var(--paper)}
+#steps li.done::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#now,#fin{background:var(--paper);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+#intro{margin:0;color:var(--mut)}
+#q{margin:0;font-size:clamp(28px,4.5vw,44px);font-weight:900;line-height:1.1;color:var(--blue)}
+#mem{align-self:flex-start;margin:0;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-weight:800}
+#hint{margin:0;padding:10px 12px;border-left:4px solid var(--hl);background:var(--soft);border-radius:4px 10px 10px 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:800}
+.btn.p{background:var(--blue);color:light-dark(#fff,#0f1424)}
+#fin h3{margin:0;font-size:28px;color:var(--ok);font-weight:900}
+#res{margin:0;font-size:clamp(26px,4vw,40px);font-weight:900;overflow-wrap:anywhere}
+#fmsg,#fz{margin:0}
+#stats{margin:0;color:var(--mut);font-size:14px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form input{width:6.5em;min-height:44px;font:inherit;font-size:18px;font-weight:800;padding:6px 10px;border:2px solid var(--grid);border-radius:10px;background:var(--paper);color:var(--ink)}
+#omsg{margin:0;font-size:14px;color:var(--red);min-height:1.2em}
+#hf{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#hf label{font-weight:900;font-size:18px}
+#hf .hr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:28px;font-weight:900}
+#hf input{width:5.2em;min-height:52px;font:inherit;font-size:26px;font-weight:900;padding:4px 12px;border:2px solid #fff;border-radius:12px;background:#fff;color:#14213d}
+#hf .btn{min-height:52px;font-size:17px;border-color:#fff;color:#fff}
+#hf .btn.p{background:#fff;color:#1d3fae}
+#hmsg{margin:0;min-height:1.2em;font-size:15px;color:#ffd84a;opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Písomné násobenie</h1>
+<nav id="tabs" aria-label="Sekcie"><a href="#prirodzene" id="tn">Prirodzené čísla</a><a href="#desatinne" id="td">Desatinné čísla</a></nav>
+<p id="pn">Vyber typ príkladu a počítaj v zošite krok za krokom: najprv jednotkami, potom desiatkami, stovkami — a nakoniec súčet.</p>
+<p id="pd" hidden>Násobíš, akoby čiarka nebola — krok za krokom ako pri prirodzených číslach. Nakoniec spočítaš desatinné miesta oboch činiteľov a vo výsledku dáš čiarku.</p>
+<div id="models" role="group" aria-label="Typ príkladu"></div>
+<form id="hf" hidden><label for="ha">Napíš príklad</label><div class="hr"><input id="ha" inputmode="decimal" autocomplete="off" placeholder="3,47"><b>·</b><input id="hb" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" placeholder="2,6"><button class="btn p" type="submit">Počítať</button><button class="btn" id="hr" type="button">Náhodný príklad</button></div><p id="hmsg"></p></form>
+</div></header>
+<main class="band"><div class="in">
+<section class="paper" aria-label="Zošit">
+<div id="board" aria-hidden="true"></div>
+<div id="keys" aria-label="Číslice"></div>
+</section>
+<aside>
+<div><h2>Postup</h2></div>
+<ol id="steps"></ol>
+<div id="now" aria-live="polite">
+<p id="intro"></p>
+<p id="q"></p>
+<p id="mem"></p>
+<p id="hint" hidden></p>
+<div class="row"><button class="btn" id="bh" type="button">Pomôcka</button><button class="btn" id="bs" type="button">Ukáž číslicu</button></div>
+</div>
+<div id="fin" hidden aria-live="polite">
+<h3>Hotovo!</h3>
+<p id="res"></p>
+<p id="fz"></p>
+<p id="fmsg"></p>
+<div class="row"><button class="btn p" id="bn" type="button">Ďalší príklad</button></div>
+</div>
+<div class="row"><button class="btn" id="bn2" type="button">Nový príklad</button></div>
+<p id="stats"></p>
+<div id="ownbox">
+<h2>Vlastný príklad</h2>
+<form id="own"><input id="oa" inputmode="decimal" autocomplete="off" aria-label="Prvé číslo" placeholder="347"><b>·</b><input id="ob" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" placeholder="26"><button class="btn" type="submit">Počítať</button></form>
+<p id="omsg"></p>
+</div>
+</aside>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const M=[[2,1],[2,2],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3]];
+const NA={2:'dvojciferné',3:'trojciferné',4:'štvorciferné'};
+const NB={1:'jednociferným',2:'dvojciferným',3:'trojciferným'};
+const PL=['jednotkami','desiatkami','stovkami','tisíckami'];
+const fmt=n=>n.toLocaleString('sk-SK');
+const fmtD=(x,d)=>{if(!d)return fmt(x);const s=String(x);return fmt(+s.slice(0,-d))+','+s.slice(-d)};
+const dm=k=>k==1?'desatinné miesto':k>=2&&k<=4?'desatinné miesta':'desatinných miest';
+const cif=k=>k==1?'cifru':k>=2&&k<=4?'cifry':'cifier';
+let S={},D=null,seen=new Set(),solved=0,mode='n',model={n:0,d:0};
+try{model.n=+localStorage.getItem('nasob-model')||0;model.d=+localStorage.getItem('nasob-model-d')||0;solved=+localStorage.getItem('nasob-solved')||0}catch(e){}
+for(const k in model)if(!(model[k]>=0&&model[k]<M.length))model[k]=0;
+const save=()=>{try{localStorage.setItem('nasob-model',model.n);localStorage.setItem('nasob-model-d',model.d);localStorage.setItem('nasob-solved',solved)}catch(e){}};
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const genA=n=>rnd(10**(n-1)+1,10**n-1);
+const genB=m=>{if(m==1)return rnd(2,9);let s=''+rnd(1,9);while(s.length<m)s+=rnd(1,9);return +s};
+
+function build(a,b,da,db){
+  const A=''+a,B=''+b,W=A.length+B.length,T=[],ph=[],intro=[],dec=da+db;
+  for(let k=0;k<B.length;k++){
+    const d=+B[B.length-1-k];let c=0;
+    ph.push({t:'Násobenie '+PL[k],s:'číslom '+d+(B.length==1&&!dec?' — to je výsledok':'')});
+    intro.push(k==0?`Násobíš číslom ${d} na mieste jednotiek. Začni vpravo a postupuj doľava.`
+      :`Násobíš číslom ${d} na mieste ${['','desiatok','stoviek','tisícok'][k]}. Prvú číslicu píšeš pod ${['','desiatky','stovky','tisícky'][k]} — o ${k} ${k==1?'políčko':'políčka'} doľava.`);
+    if(dec&&k==0)intro[0]=`Na čiarku teraz zabudni a násob ako prirodzené čísla. `+intro[0];
+    for(let j=0;j<A.length;j++){
+      const ad=+A[A.length-1-j],m=ad*d,p=m+c,v=p%10,nc=Math.floor(p/10);
+      let ex=c?`${d} · ${ad} = ${m}, pripočítaš ${c}, čo si pamätáš: ${m} + ${c} = ${p}.`:`${d} · ${ad} = ${p}.`;
+      ex+=nc?` Píšeš ${v} a ${nc} si pamätáš.`:` Píšeš ${v}.`;
+      T.push({r:k,c:W-1-k-j,v,cin:c,mem:c,q:`${d} · ${ad}${c?' + '+c:''} = ?`,ex,ha:[A.length-1-j],hb:[B.length-1-k],ph:k});
+      c=nc;
+    }
+    if(c)T.push({r:k,c:W-1-k-A.length,v:c,cin:0,mem:c,q:'Zapíš, čo si pamätáš',ex:`Všetky číslice sú vynásobené. Zapíšeš ${c}, ktoré si pamätáš.`,ha:[],hb:[B.length-1-k],ph:k});
+  }
+  if(B.length>1){
+    ph.push({t:'Súčet',s:'sčítanie riadkov pod čiarou'});
+    intro.push('Teraz sčítaš riadky pod čiarou. Sčítavaj po stĺpcoch sprava doľava.');
+    let c=0;
+    for(let col=W-1;col>=0;col--){
+      const xs=T.filter(t=>t.r!=='s'&&t.c==col);
+      if(!xs.length&&!c)break;
+      const ds=xs.map(t=>t.v),tot=ds.reduce((x,y)=>x+y,0)+c,v=tot%10,nc=Math.floor(tot/10);
+      let q,ex;
+      if(!xs.length){q='Zapíš, čo si pamätáš';ex=`V stĺpci už nič nie je. Zapíšeš ${c}, ktoré si pamätáš.`}
+      else if(xs.length==1&&!c){q=`${ds[0]} = ?`;ex=`V tomto stĺpci je len jedna číslica — prepíšeš ju: ${v}.`}
+      else{q=`${ds.join(' + ')}${c?' + '+c:''} = ?`;ex=`${ds.join(' + ')}${c?' + '+c+' (čo si pamätáš)':''} = ${tot}.`+(nc?` Píšeš ${v} a ${nc} si pamätáš.`:` Píšeš ${v}.`)}
+      T.push({r:'s',c:col,v,cin:xs.length?c:0,mem:c,q,ex,hs:xs.map(t=>t.r+'-'+t.c),ph:B.length});
+      c=nc;
+    }
+  }
+  const last=B.length>1?'s':0,res=T.filter(t=>t.r===last).sort((x,y)=>x.c-y.c).map(t=>t.v).join('');
+  console.assert(res===String(a*b),'kontrola súčinu',res,a*b);
+  if(dec){
+    ph.push({t:'Desatinná čiarka',s:'spočítaj desatinné miesta'});
+    intro.push('Výsledok má rovnaké cifry ako pri násobení bez čiarky. Spočítaj desatinné miesta oboch činiteľov.');
+    T.push({r:'k',v:dec,mem:0,q:'Koľko desatinných miest bude mať výsledok?',
+      ex:`${fmtD(a,da)} má ${da} ${dm(da)}, ${fmtD(b,db)} má ${db} ${dm(db)}. Spolu ${da} + ${db} = ${dec}. Vo výsledku odpočítaš ${dec} ${cif(dec)} sprava a dáš čiarku.`,
+      ha:[...Array(da)].map((_,i)=>A.length-1-i),hb:[...Array(db)].map((_,i)=>B.length-1-i),hs:T.filter(t=>t.r===last&&t.c>W-1-dec).map(t=>t.r+'-'+t.c),ph:ph.length-1});
+  }
+  return {A,B,W,T,n:B.length,ph,intro,da,db,dec,last};
+}
+
+function newEx(a,b,da=0,db=0){S={a,b,da,db,ti:0,wrong:0,helps:0,show:false};D=build(a,b,da,db);seen=new Set();render()}
+function randEx(){
+  if(mode=='n'){const [n,m]=M[model.n];return newEx(genA(n),genB(m))}
+  const [n,m]=M[rnd(0,M.length-1)];
+  let a;do a=genA(n);while(a%10==0);
+  newEx(a,genB(m),rnd(1,n-1),m==1?0:rnd(0,m-1));
+}
+
+function box(x,row,isNew,t){
+  const i=D.T.indexOf(x),fin=S.ti>=D.T.length;
+  const comma=D.dec&&fin&&x.r===D.last&&x.c==D.W-1-D.dec;
+  let cls='box'+(i<S.ti?' ok':i==S.ti?' on':'')+(isNew?' new':'')+(t&&t.hs&&t.hs.includes(x.r+'-'+x.c)?' hl':'')+(comma?' cm':'');
+  const corner=x.cin&&i<=S.ti?`<small>${x.cin}</small>`:'';
+  return `<div class="${cls}"${i==S.ti?' id="on"':''} style="grid-row:${row};grid-column:${x.c+2};animation-delay:${(D.W-x.c)*35}ms">${i<S.ti?x.v:''}${corner}</div>`;
+}
+
+function render(){
+  const t=D.T[S.ti],done=!t,phase=done?D.ph.length:t.ph,g=c=>`grid-column:${c+2}`;
+  const rows=3+D.n+(D.n>1?2:0);
+  const fac=(s,d,r,hl)=>[...s].map((ch,i)=>`<div class="d${t&&t[hl]&&t[hl].includes(i)?' hl':''}${d&&i==s.length-1-d?' cm':''}" style="grid-row:${r};${g(D.W-s.length+i)}">${ch}</div>`).join('');
+  let h=fac(D.A,D.da,1,'ha');
+  h+=`<div class="d op" style="grid-row:2;grid-column:1">·</div>`+fac(D.B,D.db,2,'hb');
+  h+=`<div class="line" style="grid-row:3"></div>`;
+  let row=4;
+  for(let k=0;k<D.n;k++,row++){
+    if(k>phase)continue;
+    const isNew=!seen.has(k);seen.add(k);
+    h+=D.T.filter(x=>x.r===k).map(x=>box(x,row,isNew,t)).join('');
+  }
+  if(D.n>1&&phase>=D.n){
+    const isNew=!seen.has('s');seen.add('s');
+    h+=`<div class="line${isNew?' new':''}" style="grid-row:${row}"></div>`;
+    h+=D.T.filter(x=>x.r==='s').map(x=>box(x,row+1,isNew,t)).join('');
+  }
+  const bd=$('#board');bd.style.setProperty('--n',D.W+1);bd.style.gridTemplateRows=`repeat(${rows},var(--c))`;bd.innerHTML=h;
+
+  $('#steps').innerHTML=D.ph.map((p,i)=>`<li class="${done||i<phase?'done':i==phase?'cur':''}"><b>${p.t}</b><span>${p.s}</span></li>`).join('');
+  $('#models').innerHTML=M.map(([n,m],i)=>{
+    const sq=(k,d)=>[...Array(k)].map((_,j)=>'<i></i>'+(d&&j==k-1-d?'<u>,</u>':'')).join('');
+    return `<button type="button" data-i="${i}" aria-pressed="${i==model[mode]}"><span class="sq">${sq(n,mode=='d'?1:0)}&nbsp;·&nbsp;${sq(m,mode=='d'&&m>1?1:0)}</span><span>${NA[n]} ${NB[m]}</span></button>`}).join('');
+  $('#tn').setAttribute('aria-current',mode=='n'?'page':'false');$('#td').setAttribute('aria-current',mode=='d'?'page':'false');
+  $('#pn').hidden=mode!='n';$('#pd').hidden=mode!='d';
+  $('#models').hidden=mode=='d';$('#hf').hidden=mode!='d';$('#ownbox').hidden=mode=='d';
+  $('#oa').placeholder=mode=='n'?'347':'3,47';$('#ob').placeholder=mode=='n'?'26':'2,6';
+  $('#now').hidden=done;$('#fin').hidden=!done;
+  if(done){
+    const p=S.a*S.b;
+    $('#res').textContent=`${fmtD(S.a,S.da)} · ${fmtD(S.b,S.db)} = ${fmtD(p,D.dec)}`;
+    let z='';
+    if(D.dec&&String(p).endsWith('0')){
+      const s=String(p),ip=s.slice(0,-D.dec),fr=s.slice(-D.dec).replace(/0+$/,'');
+      z=`Nuly na konci za desatinnou čiarkou môžeš vynechať: ${fmt(+ip)}${fr?','+fr:''}.`;
+    }
+    $('#fz').hidden=!z;$('#fz').textContent=z;
+    $('#fmsg').textContent=S.wrong||S.helps?`Chyby: ${S.wrong}, pomôcky: ${S.helps}. Skús ďalší príklad.`:'Bez jedinej chyby. Výborne!';
+  }else{
+    $('#intro').textContent=D.intro[phase];
+    $('#q').textContent=t.q;
+    $('#mem').hidden=!t.mem;$('#mem').textContent='Pamätáš si '+t.mem;
+    $('#hint').hidden=!S.show;$('#hint').textContent=t.ex;
+  }
+  $('#stats').textContent=`Vyriešené príklady: ${solved} · V tomto príklade chyby: ${S.wrong}, pomôcky: ${S.helps}`;
+}
+
+function answer(v,help){
+  const t=D.T[S.ti];if(!t)return;
+  if(v===t.v){
+    S.ti++;S.show=false;
+    if(S.ti==D.T.length){solved++;save()}
+    render();
+    if(S.ti==D.T.length&&!help)$('#bn').focus();
+  }else{
+    S.wrong++;S.show=true;render();
+    const el=$('#on')||$('#q');
+    el.classList.add('bad');const w=document.createElement('span');w.className='w';w.textContent=v;
+    if(el.id=='on')el.prepend(w);
+    setTimeout(()=>{el.classList.remove('bad');w.remove()},600);
+  }
+}
+
+function setMode(m,keep){
+  if(m!='n'&&m!='d')m='n';
+  const changed=m!=mode;mode=m;$('#omsg').textContent='';
+  if(changed||!D){if(!keep)randEx()}
+}
+window.addEventListener('hashchange',()=>setMode(location.hash=='#desatinne'?'d':'n'));
+
+$('#models').onclick=e=>{const b=e.target.closest('button');if(b){model[mode]=+b.dataset.i;save();randEx()}};
+$('#keys').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
+$('#keys').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.k)};
+$('#bh').onclick=()=>{if(!S.show){S.show=true;S.helps++;render()}};
+$('#bs').onclick=()=>{const t=D.T[S.ti];if(t){S.helps++;answer(t.v,true)}};
+$('#bn').onclick=randEx;$('#bn2').onclick=randEx;
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();answer(+e.key)}
+});
+$('#own').onsubmit=e=>{
+  e.preventDefault();
+  const sa=$('#oa').value.trim().replace('.',','),sb=$('#ob').value.trim().replace('.',','),msg=$('#omsg');
+  const re=mode=='n'?/^[1-9]\d*$/:/^[1-9]\d*(,\d+)?$/;
+  if(!re.test(sa)||!re.test(sb)){msg.textContent=mode=='n'?'Zadaj dve prirodzené čísla (bez núl na začiatku).':'Zadaj dve desatinné čísla s čiarkou, napríklad 3,47 a 2,6. Číslo nesmie začínať nulou.';return}
+  const pa=sa.split(','),pb=sb.split(','),a=pa.join(''),b=pb.join('');
+  const i=M.findIndex(([n,m])=>n==a.length&&m==b.length);
+  if(i<0){msg.textContent='Prvé číslo môže mať 2 až 4 cifry, druhé 1 až 3 cifry a nesmie mať viac cifier ako prvé (najviac trojciferné).';return}
+  msg.textContent='';model[mode]=i;save();newEx(+a,+b,(pa[1]||'').length,(pb[1]||'').length);
+};
+
+$('#hf').onsubmit=e=>{
+  e.preventDefault();
+  const sa=$('#ha').value.trim().replace('.',','),sb=$('#hb').value.trim().replace('.',','),msg=$('#hmsg'),re=/^[1-9]\d*(,\d+)?$/;
+  if(!re.test(sa)||!re.test(sb)){msg.textContent='Napíš dve čísla, napríklad 3,47 a 2,6 (s čiarkou alebo bez nej). Číslo nesmie začínať nulou.';return}
+  const pa=sa.split(','),pb=sb.split(','),a=pa.join(''),b=pb.join('');
+  if(a.length>5||b.length>4||a.length+b.length>8){msg.textContent='Príklad je príliš dlhý: prvé číslo môže mať najviac 5 cifier, druhé najviac 4 (spolu najviac 8).';return}
+  msg.textContent='';newEx(+a,+b,(pa[1]||'').length,(pb[1]||'').length);
+};
+$('#hr').onclick=()=>{$('#hmsg').textContent='';$('#ha').value='';$('#hb').value='';randEx()};
+
+const start=data=>{
+  mode=location.hash=='#desatinne'?'d':'n';
+  if(data&&data.a&&data.b){
+    if(data.mode=='n'||data.mode=='d')mode=data.mode;
+    if(data.model&&typeof data.model=='object')Object.assign(model,data.model);
+    newEx(data.a,data.b,data.da||0,data.db||0);S.ti=Math.min(data.ti||0,D.T.length);S.wrong=data.wrong||0;S.helps=data.helps||0;render();
+  }else randEx();
+};
+window.claude?.hot?.snapshot?.(()=>({a:S.a,b:S.b,da:S.da,db:S.db,ti:S.ti,wrong:S.wrong,helps:S.helps,model,mode}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
