@@ -117,7 +117,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:28px}
 <body>
 <header class="band">
  <div class="wrap">
-  <a class="home" href="index.html">← Všetky aplikácie</a>
+  <div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
   <h1>Písomné delenie</h1>
   <p>Vyber si, čo budeš deliť, a potom model príkladu. Delíme krok za krokom od najvyššieho rádu: odhad cifry podielu, násobenie, odčítanie, pripísanie ďalšej cifry – a nakoniec skúška.</p>
   <div class="branch" id="branch" role="group" aria-label="Druh delenia">
@@ -168,6 +168,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:28px}
  </div>
 </main>
 <footer class="band"><div class="wrap">Príklady v modeloch sa generujú náhodne. Cifry zapísané v zošite modrým perom sú už vypočítané, červený rámček ukazuje, čo práve dopĺňaš, žltý zvýrazňovač čísla, s ktorými pracuješ.</div></footer>
+<script src="preskusanie.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -243,7 +244,7 @@ function build(sp){
  P.push({t:'result'},{t:'cmul'});if(r)P.push({t:'cadd'});P.push({t:'end'});
  return {sp,dec,k,d,ip,fp,Ds,D,cp,Ld,L,n,n0,M,Q,r,st,commaQ,
   Qdisp:n?qd.slice(0,ic)+','+qd.slice(ic):qd,Nd:ip+(fp?','+fp:''),Norig:fmt(Nsc,jo),dorig:fmt(dsc,kd),
-  P,pi:0,err:0,shown:0,hint:false};
+  P,pi:0,err:0,shown:0,hints:0,hint:false,logged:false};
 }
 
 const SC=()=>S.n+S.k;
@@ -462,7 +463,7 @@ function submit(v){
  if(v===answer(ph)){fb(praise(ph),'good');next();return}
  bad(wrong(ph,Number(v)));
 }
-function next(){S.pi=Math.min(S.pi+1,S.P.length-1);S.hint=false;render();focusIn()}
+function next(){S.pi=Math.min(S.pi+1,S.P.length-1);S.hint=false;render();focusIn();if(S.P[S.pi].t==='end'&&!S.logged){S.logged=true;window.MAT?.practice('delenie',{err:S.err,help:S.shown+S.hints})}}
 
 function start(sp){S=build(sp);fb('');render();focusIn()}
 function newEx(){
@@ -541,10 +542,10 @@ paper.addEventListener('click',e=>{
  if(S.P[S.pi].t==='first')paper.querySelectorAll('.pk').forEach(x=>x.classList.remove('sel'));
 });
 $('#cont').addEventListener('click',()=>{if(S.P[S.pi].t==='end')newEx();else{fb('');next()}});
-$('#hb').addEventListener('click',()=>{S.hint=true;render();focusIn()});
+$('#hb').addEventListener('click',()=>{if(!S.hint)S.hints++;S.hint=true;render();focusIn()});
 $('#sb').addEventListener('click',()=>{const ph=S.P[S.pi];S.shown++;const t=praise(ph).replace(/^Správne[,.]? ?/,'');fb(`Odpoveď: ${disp(ph)}. ${t[0].toUpperCase()+t.slice(1)}`,'');next()});
 $('#ub').addEventListener('click',()=>{if(S.pi>0){S.pi--;S.hint=false;fb('');render();focusIn()}});
-$('#ab').addEventListener('click',()=>{S.pi=S.P.length-1;S.hint=false;fb('Celý postup je zapísaný v zošite.','');render()});
+$('#ab').addEventListener('click',()=>{S.logged=true;S.pi=S.P.length-1;S.hint=false;fb('Celý postup je zapísaný v zošite.','');render()});
 
 window.claude?.hot?.snapshot?.(()=>S&&{branch,model,sp:S.sp,pi:S.pi,err:S.err,shown:S.shown,rem:$('#rem').value,dp:$('#dp').value});
 function boot(data){
@@ -557,6 +558,42 @@ function boot(data){
  else newEx();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+/* ---------- preskúšanie ---------- */
+const NAT=MODELS[1].filter(x=>x[2]),DEC=MODELS[2].filter(x=>x[0]!=='own');
+window.MAT?.app({
+ id:'delenie',name:'Delenie',levels:['Ľahká','Stredná','Ťažká'],
+ types:[...NAT,...DEC].map(([id,name])=>({id,name})),
+ grad:[['2-1',0],['3-1',0],['3-1',1],['4-1',1],['3-2',0],['4-2',0],['4-2',1],['pp',0],['dp',1],['dd',1]],
+ /* prirodzené: ľahká bez zvyšku a s malým deliteľom, stredná so zvyškom, ťažká so zvyškom a veľkým deliteľom;
+    desatinné: podiel vyjde presne na 1, 2 alebo 3 desatinné miesta a čísla sú postupne dlhšie */
+ gen(t,l){
+  const nat=NAT.find(x=>x[0]===t);
+  for(let i=0;i<20000;i++){
+   if(nat){
+    const sp=genNat(nat[2],nat[3],l?'yes':'none'),d=sp.dsc;
+    if(nat[3]===1?(l===0&&d>5||l===2&&d<6):(l===0&&d>25||l===2&&d<26))continue;
+    return sp;
+   }
+   const sp=genDec(t,l+1),{M,j}=scaled(sp),n=Math.max(sp.n,j);
+   if(n!==l+1||M%sp.dsc||(M/sp.dsc)%10===0)continue;
+   if(l<2&&(sp.Nsc>[999,9999][l]||sp.dsc>[9,25][l]))continue;
+   return sp;
+  }
+  return nat?genNat(nat[2],nat[3],l?'yes':'none'):{Nsc:25,jo:0,dsc:4,kd:0,n:2,dec:true};
+ },
+ ask(t,sp){
+  const b=build(sp),q=`${b.Norig} : ${b.dorig}`,zv=!sp.dec&&b.r>0,sol=sp.dec?fmt(b.Q,b.n):b.Q+(zv?` zv. ${b.r}`:'');
+  return{task:sp.dec?'Vypočítaj podiel. Delenie vyjde bez zvyšku.':zv?'Vypočítaj podiel a zvyšok.':'Vypočítaj podiel. Delenie vyjde bez zvyšku.',
+   q:q+' =',f:zv?[{kind:'num',a:'Podiel'},{kind:'num',l:'zv.',a:'Zvyšok'}]:[{kind:'num',a:'Podiel'}],sol,full:`${q} = ${sol}`};
+ },
+ check(t,sp,v){
+  const b=build(sp),x=v.map(s=>MAT.num(s));
+  if(x.some(y=>!y))return null;
+  return MAT.same(x[0],b.Q,10**b.n)&&(x.length<2||MAT.same(x[1],b.r));
+ },
+ open(t,sp){branch=sp.dec?2:1;if(sp.dec)$('#dp').value=sp.n;setModel(t);start(sp)}
+});
 }
 </script>
 </body>

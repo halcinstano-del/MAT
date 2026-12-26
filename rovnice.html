@@ -114,7 +114,7 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
 <body>
 <header>
  <div class="hd">
-  <a class="home" href="index.html">← Všetky aplikácie</a>
+  <div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
   <h1>Rovnice na váhach</h1>
   <div class="row" id="lv" role="group" aria-label="Náročnosť"></div>
   <div class="row sub">
@@ -190,6 +190,7 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
   </div>
  </aside>
 </main>
+<script src="preskusanie.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -321,7 +322,7 @@ function solve(L,R){
 const evalS=(s,x0)=>{const f=flat(s);return add(mul(f.x,x0),f.c)};
 
 /* ---------- stav ---------- */
-const S={level:'C',rt:'i',idx:0,num:'dec',target:'B',src:'',L:null,R:null,O:null,sol:null,x0:Z,hist:[],undo:[],last:null,msg:null,view:{L:[],R:[]}};
+const S={level:'C',rt:'i',idx:0,num:'dec',target:'B',src:'',L:null,R:null,O:null,sol:null,x0:Z,hist:[],undo:[],last:null,msg:null,hints:0,logged:false,view:{L:[],R:[]}};
 try{const s=JSON.parse(localStorage.getItem('vahy-rovnice')||'{}');for(const k of['level','rt','idx','num','target'])if(s[k]!=null)S[k]=s[k]}catch(e){}
 const save=()=>{try{localStorage.setItem('vahy-rovnice',JSON.stringify({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target}))}catch(e){}};
 
@@ -479,7 +480,7 @@ function load(src){
  const p=parseEq(src);
  S.src=src;S.L=p.L;S.R=p.R;S.O=clone(p);S.sol=solve(p.L,p.R);
  S.x0=S.sol.t==='one'?S.sol.x:Z;
- S.hist=[{L:clone(p.L),R:clone(p.R),op:null,side:null}];S.undo=[];S.last=null;S.msg=null;
+ S.hist=[{L:clone(p.L),R:clone(p.R),op:null,side:null}];S.undo=[];S.last=null;S.msg=null;S.hints=0;S.logged=false;
  render(true);
 }
 function loadCur(){
@@ -502,6 +503,7 @@ function apply(op,side){
  S.hist.push({L:clone(S.L),R:clone(S.R),op:null,side:null});
  S.last={op,side};S.msg=null;
  render();
+ if(!S.logged&&solved()){S.logged=true;window.MAT?.practice('rovnice',{help:S.hints})}
 }
 function undo(){
  if(!S.undo.length)return;
@@ -628,7 +630,7 @@ $('#quick').innerHTML=['1','2','3','4','5','10','0,5','1/2','x','2x'].map(v=>`<b
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#val').value=b.textContent});
 $('#val').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
 $('#exp').addEventListener('click',()=>apply({t:'exp'},'B'));
-$('#hint').addEventListener('click',hint);
+$('#hint').addEventListener('click',()=>{if(!solved())S.hints++;hint()});
 $('#und').addEventListener('click',undo);
 $('#rst').addEventListener('click',()=>load(S.src));
 const next=()=>{S.idx=(S.idx+1)%DB[S.level][S.rt].length;save();loadCur()};
@@ -664,6 +666,24 @@ function start(d){
 }
 try{window.claude?.hot?.snapshot?.(()=>({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target,src:S.src,L:S.L,R:S.R,O:S.O,sol:S.sol,x0:S.x0,hist:S.hist,undo:S.undo,last:S.last}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+/* ---------- preskúšanie ---------- */
+const srcH=s=>s.replace(/(\([^)]*\)|\d*x|\d+)\/(\d+)/g,(_,a,b)=>MAT.fr(a.replace(/^\(|\)$/g,''),b)).replace(/ - /g,' − ').replace(/(^|[ (>])-/g,'$1−').replace(/(\d)\.(\d)/g,'$1,$2').replace(/x/g,'<i class="v">x</i>');
+const eqSrc=({l,r,i})=>DB[l][r][i],koren=p=>{const e=parseEq(eqSrc(p));return solve(e.L,e.R).x};
+window.MAT?.app({
+ id:'rovnice',name:'Rovnice na váhach',levels:['Celočíselný koreň','Desatinný koreň alebo zlomok'],
+ types:[...'ABCDEF'].map(l=>({id:l,name:LV[l]})),
+ grad:[['A',0],['B',0],['B',1],['C',0],['C',1],['D',0],['D',1],['E',0],['F',0],['F',1]],
+ gen(l,n){const r=n?'d':'i';return{l,r,i:MAT.rnd(0,DB[l][r].length-1)}},
+ ask(t,p){
+  const x=koren(p),m=abs(x),sg=x.n<0?'−':'',z=sg+MAT.fr(m.n,m.d);
+  const h=srcH(eqSrc(p)),sol=`<i class="v">x</i> = ${m.d===1?sg+m.n:termin(m.d)?sg+decS(m)+' = '+z:z}`;
+  return{task:p.r==='d'?'Vyrieš rovnicu. Koreň napíš presne, ako desatinné číslo alebo zlomok (napr. 2/3).':'Vyrieš rovnicu.',
+   q:h,f:[{kind:'x',l:'<i class="v">x</i> =',a:'Koreň rovnice x'}],sol,full:`${h} <span style="font-weight:400">→</span> ${sol}`};
+ },
+ check(t,p,[v]){const x=MAT.num(v,true),k=koren(p);return x&&MAT.same(x,k.n,k.d)},
+ open(t,p){S.level=p.l;S.rt=p.r;S.idx=p.i;save();loadCur()}
+});
 }
 </script>
 </body>
