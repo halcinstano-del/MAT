@@ -112,7 +112,7 @@ footer{color:var(--mut);font-size:14px}
 <rect width="8" height="8" class="bg"/><rect width="3" height="8" style="fill:var(--ac)"/></pattern></defs></svg>
 
 <header class="band"><div class="in">
-<a class="home" href="index.html">← Všetky aplikácie</a>
+<div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
 <h1>Zlomky</h1>
 <p>Celok je obdĺžnik. Zvoľ čísla a sleduj, čo sa deje s dielmi pri každej úprave zlomku.</p>
 <nav class="tabs scroll" id="nav" aria-label="Témy"></nav>
@@ -131,6 +131,7 @@ footer{color:var(--mut);font-size:14px}
 
 <footer class="band"><div class="in">Modrá a žltá: vyfarbené diely zlomkov · červená: výsledok alebo prekryv · prečiarknuté: odobrané diely.</div></footer>
 
+<script src="preskusanie.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -439,6 +440,7 @@ document.addEventListener('click',e=>{
   else if(b.id=='go-x')s.x=$('#i-x').value;
   else return;
   save();render(b.id);
+  if(b.dataset.ex!==undefined||b.id=='rnd'||b.id=='go-x')window.MAT?.seen('zlomky',mk+m.keys.map(q=>st.v[mk][q]).join('/'));
 });
 document.addEventListener('change',e=>{
   const i=e.target;if(!i.dataset||!i.dataset.k)return;
@@ -447,6 +449,63 @@ document.addEventListener('change',e=>{
 const fromHash=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]==h))st.tab=h;save();render()};
 addEventListener('hashchange',fromHash);
 fromHash();
+
+/* ---------- preskúšanie ---------- */
+const R=(lo,hi)=>MAT.rnd(lo,hi);
+const until=(f,ok)=>{let p,n=0;do p=f();while(!ok(p)&&n++<5000);return p};
+const frac=(lo,hi)=>{const b=R(lo,hi);return[R(1,b-1),b]};
+const base=(lo,hi)=>until(()=>frac(lo,hi),([a,b])=>gcd(a,b)==1);
+const two=(lo,hi,ok)=>until(()=>{const[a,b]=base(lo,hi),[c,d]=base(lo,hi);return{a,b,c,d}},ok);
+/* súčet a rozdiel – ľahká: rovnaké menovatele, stredná: jeden je násobkom druhého, ťažká: rôzne */
+const pair=(l,ok)=>l==0?until(()=>{const b=R(4,12);return{a:R(1,b-1),b,c:R(1,b-1),d:b}},ok)
+  :two(2,l==1?10:12,p=>p.b!=p.d&&(l==1)==(p.b%p.d==0||p.d%p.b==0)&&ok(p));
+const G={
+  roz:l=>{const[a,b]=base(2,[5,9,12][l]);return{a,b,k:l==2?R(6,10):R(2,[4,7][l])}},
+  kra:l=>until(()=>{const[p,q]=base(2,[4,7,9][l]),d=R(2,[4,6,9][l]);return{a:p*d,b:q*d,d}},s=>s.b<=24&&(l<2||s.d>3)),
+  sci:l=>pair(l,()=>true),
+  odc:l=>pair(l,p=>p.a*p.d>p.c*p.b),
+  nasc:l=>{const[a,b]=base(3,[6,9,12][l]);return{a,b,k:l==2?R(6,10):R(2,[4,7][l])}},
+  nasz:l=>two(2,[5,8,10][l],p=>l<2||p.b>5&&p.d>5),
+  delc:l=>{const[a,b]=base(2,[6,9,12][l]);return{a,b,k:l==2?R(5,8):R(2,[4,6][l])}},
+  delz:l=>two(2,[5,8,12][l],p=>l<2||p.b>5&&p.d>5),
+  zd:l=>until(()=>{const b=MAT.pick([[2,4,5,10],[8,20,25],[4,5,8,20,25,40]][l]);return{a:l==2?R(b+1,3*b-1):R(1,b-1),b}},s=>gcd(s.a,s.b)==1),
+  dz:l=>{const m=l+1,N=until(()=>l==0?R(1,19):l==1?R(1,99):R(1,2999),n=>n%10);return{x:Math.floor(N/10**m)+','+String(N%10**m).padStart(m,'0')}}
+};
+const vys=(p,q)=>{const g=gcd(p,q);return q==g?String(p/g):MAT.fr(p/g,q/g)};
+const desat=p=>{const[i,f]=p.x.split(',');return[+(i+f),10**f.length]};
+/* správny výsledok [čitateľ, menovateľ] */
+const SOL={roz:p=>[p.a*p.k,p.b*p.k],kra:p=>[p.a,p.b],sci:p=>[p.a*p.d+p.c*p.b,p.b*p.d],odc:p=>[p.a*p.d-p.c*p.b,p.b*p.d],
+  nasc:p=>[p.a*p.k,p.b],nasz:p=>[p.a*p.c,p.b*p.d],delc:p=>[p.a,p.b*p.k],delz:p=>[p.a*p.d,p.b*p.c],zd:p=>[p.a,p.b],dz:desat};
+const ZN={sci:'+',odc:'−',nasc:'·',nasz:'·',delc:':',delz:':'};
+window.MAT?.app({
+  id:'zlomky',name:'Zlomky',levels:['Ľahká','Stredná','Ťažká'],
+  types:Object.keys(M).map(id=>({id,name:M[id].t})),
+  grad:[['roz',0],['kra',0],['sci',0],['odc',1],['nasc',1],['nasz',1],['delc',1],['delz',1],['zd',1],['dz',2]],
+  gen:(t,l)=>G[t](l),
+  ask(t,p){
+    const[n,d]=SOL[t](p),f=MAT.fr;
+    let q=p.b?f(p.a,p.b):p.x,sol=vys(n,d);
+    let task='Vypočítaj. Výsledok nemusíš krátiť, zmiešané číslo zapíš ako nepravý zlomok. Pri celom čísle nechaj menovateľa prázdneho.';
+    if(ZN[t])q+=` ${ZN[t]} ${p.c?f(p.c,p.d):p.k}`;
+    if(t=='roz'){task=`Rozšír zlomok číslom ${p.k}.`;sol=f(n,d)}
+    if(t=='kra')task='Skráť zlomok na základný tvar.';
+    if(t=='zd'){task='Zapíš zlomok ako desatinné číslo.';sol=String(n/d).replace('.',',')}
+    if(t=='dz')task='Zapíš desatinné číslo ako zlomok v základnom tvare. Číslo väčšie ako 1 zapíš ako nepravý zlomok.';
+    return{task,q:q+' =',f:[{kind:t=='zd'?'num':'frac'}],sol,full:`${q} = ${sol}`};
+  },
+  check(t,p,[v]){
+    const[n,d]=SOL[t](p);
+    if(t=='zd'){const x=MAT.num(v);return x&&MAT.same(x,n,d)}
+    const cele=/^\d{1,6}$/,[a,b]=[v[0],v[1]||(t in ZN?'1':'')];
+    if(!cele.test(a)||!cele.test(b)||!+b)return null;
+    if(t=='roz')return +a==n&&+b==d;
+    return a*d==n*b&&(t in ZN||gcd(+a,+b)==1);
+  },
+  open(t,p){
+    const T=TABS.find(x=>x[2].includes(t));st.tab=T[0];st.sub[T[0]]=t;st.v[t]={...p};
+    history.replaceState(null,'','#'+T[0]);save();render();
+  }
+});
 }
 </script>
 </body>

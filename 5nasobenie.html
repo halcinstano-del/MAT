@@ -101,7 +101,7 @@ form input{width:6.5em;min-height:44px;font:inherit;font-size:18px;font-weight:8
 </head>
 <body>
 <header class="band"><div class="in">
-<a class="home" href="index.html">← Všetky aplikácie</a>
+<div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
 <h1>Písomné násobenie</h1>
 <nav id="tabs" aria-label="Sekcie"><a href="#prirodzene" id="tn">Prirodzené čísla</a><a href="#desatinne" id="td">Desatinné čísla</a></nav>
 <p id="pn">Vyber typ príkladu a počítaj v zošite krok za krokom: najprv jednotkami, potom desiatkami, stovkami — a nakoniec súčet.</p>
@@ -140,6 +140,7 @@ form input{width:6.5em;min-height:44px;font:inherit;font-size:18px;font-weight:8
 </div>
 </aside>
 </div></main>
+<script src="preskusanie.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -281,7 +282,7 @@ function answer(v,help){
   const t=D.T[S.ti];if(!t)return;
   if(v===t.v){
     S.ti++;S.show=false;
-    if(S.ti==D.T.length){solved++;save()}
+    if(S.ti==D.T.length){solved++;save();window.MAT?.practice('nasobenie',{err:S.wrong,help:S.helps})}
     render();
     if(S.ti==D.T.length&&!help)$('#bn').focus();
   }else{
@@ -342,6 +343,37 @@ const start=data=>{
 };
 window.claude?.hot?.snapshot?.(()=>({a:S.a,b:S.b,da:S.da,db:S.db,ti:S.ti,wrong:S.wrong,helps:S.helps,model,mode}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+/* ---------- preskúšanie ---------- */
+const dig=(k,lo,hi)=>{let s='';while(s.length<k)s+=rnd(lo,hi);return s};
+const QT=[[2,1],[3,1],[4,1],[2,2],[3,2],[4,2],[3,3],[4,3]];
+window.MAT?.app({
+  id:'nasobenie',name:'Násobenie',levels:['Ľahká','Stredná','Ťažká'],
+  types:[...QT.map(([n,m])=>({id:n+'-'+m,name:`${NA[n][0].toUpperCase()+NA[n].slice(1)} číslo ${NB[m]}`})),{id:'dp',name:'Desatinné číslo prirodzeným'},{id:'dd',name:'Desatinné číslo desatinným'}],
+  grad:[['2-1',0],['3-1',0],['4-1',1],['2-2',0],['3-2',1],['4-2',1],['3-3',1],['4-3',1],['dp',1],['dd',1]],
+  /* ľahká: malé cifry, stredná: ľubovoľné, ťažká: veľké cifry s prenosom a nuly vnútri čísla */
+  gen(t,l){
+    const [lo,hi]=[[1,5],[1,9],[5,9]][l],one=()=>rnd(l==2?6:2,l?9:5);
+    if(t=='dp'||t=='dd'){
+      const n=l==0?2:3,a=+dig(n,lo,hi),b=t=='dp'?(l==2?+dig(2,lo,hi):one()):l==0?one():+dig(2,lo,hi);
+      return{a,b,da:l==0?1:rnd(1,2),db:t=='dp'?0:l==2?rnd(1,2):1};
+    }
+    const [n,m]=t.split('-').map(Number);let a=dig(n,lo,hi);
+    if(l==2&&n>2&&Math.random()<.4){const i=rnd(1,n-2);a=a.slice(0,i)+'0'+a.slice(i+1)}
+    return{a:+a,b:m==1?one():+dig(m,lo,hi),da:0,db:0};
+  },
+  ask(t,{a,b,da,db}){
+    const q=`${fmtD(a,da)} · ${fmtD(b,db)}`;let sol=fmtD(a*b,da+db);
+    if(da+db)sol=sol.replace(/0+$/,'').replace(/,$/,'');
+    return{task:'Vypočítaj súčin.',q:q+' =',f:[{kind:'num'}],sol,full:`${q} = ${sol}`};
+  },
+  check(t,p,[v]){const x=MAT.num(v);return x&&MAT.same(x,p.a*p.b,10**(p.da+p.db))},
+  open(t,p){
+    mode=p.da||p.db?'d':'n';history.replaceState(null,'',mode=='d'?'#desatinne':'#prirodzene');
+    const i=M.findIndex(([n,m])=>t==n+'-'+m);if(i>=0){model.n=i;save()}
+    newEx(p.a,p.b,p.da,p.db);
+  }
+});
 }
 </script>
 </body>
