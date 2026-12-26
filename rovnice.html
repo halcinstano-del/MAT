@@ -106,11 +106,15 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
 .ndl{stroke:var(--red);stroke-width:3;stroke-linecap:round}
 .sh{fill:light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.home{display:inline-flex;align-items:center;justify-self:start;min-height:44px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.home:hover{text-decoration:underline}
+.home:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
 </style>
 </head>
 <body>
 <header>
  <div class="hd">
+  <a class="home" href="index.html">← Všetky aplikácie</a>
   <h1>Rovnice na váhach</h1>
   <div class="row" id="lv" role="group" aria-label="Náročnosť"></div>
   <div class="row sub">

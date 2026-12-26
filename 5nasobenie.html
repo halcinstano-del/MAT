@@ -94,10 +94,14 @@ form input{width:6.5em;min-height:44px;font:inherit;font-size:18px;font-weight:8
 #hf .btn.p{background:#fff;color:#1d3fae}
 #hmsg{margin:0;min-height:1.2em;font-size:15px;color:#ffd84a;opacity:1}
 [hidden]{display:none!important}
+.home{display:inline-flex;align-items:center;justify-self:start;min-height:44px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.home:hover{text-decoration:underline}
+.home:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
+<a class="home" href="index.html">← Všetky aplikácie</a>
 <h1>Písomné násobenie</h1>
 <nav id="tabs" aria-label="Sekcie"><a href="#prirodzene" id="tn">Prirodzené čísla</a><a href="#desatinne" id="td">Desatinné čísla</a></nav>
 <p id="pn">Vyber typ príkladu a počítaj v zošite krok za krokom: najprv jednotkami, potom desiatkami, stovkami — a nakoniec súčet.</p>
@@ -144,7 +148,8 @@ const NA={2:'dvojciferné',3:'trojciferné',4:'štvorciferné'};
 const NB={1:'jednociferným',2:'dvojciferným',3:'trojciferným'};
 const PL=['jednotkami','desiatkami','stovkami','tisíckami'];
 const fmt=n=>n.toLocaleString('sk-SK');
-const fmtD=(x,d)=>{if(!d)return fmt(x);const s=String(x);return fmt(+s.slice(0,-d))+','+s.slice(-d)};
+const pad=(x,d)=>String(x).padStart(d+1,'0');
+const fmtD=(x,d)=>{if(!d)return fmt(x);const s=pad(x,d);return fmt(+s.slice(0,-d))+','+s.slice(-d)};
 const dm=k=>k==1?'desatinné miesto':k>=2&&k<=4?'desatinné miesta':'desatinných miest';
 const cif=k=>k==1?'cifru':k>=2&&k<=4?'cifry':'cifier';
 let S={},D=null,seen=new Set(),solved=0,mode='n',model={n:0,d:0};
@@ -156,7 +161,7 @@ const genA=n=>rnd(10**(n-1)+1,10**n-1);
 const genB=m=>{if(m==1)return rnd(2,9);let s=''+rnd(1,9);while(s.length<m)s+=rnd(1,9);return +s};
 
 function build(a,b,da,db){
-  const A=''+a,B=''+b,W=A.length+B.length,T=[],ph=[],intro=[],dec=da+db;
+  const A=''+a,B=''+b,FA=pad(a,da),FB=pad(b,db),dec=da+db,W=Math.max(A.length+B.length,FA.length,FB.length,dec+1),T=[],ph=[],intro=[];
   for(let k=0;k<B.length;k++){
     const d=+B[B.length-1-k];let c=0;
     ph.push({t:'Násobenie '+PL[k],s:'číslom '+d+(B.length==1&&!dec?' — to je výsledok':'')});
@@ -167,10 +172,10 @@ function build(a,b,da,db){
       const ad=+A[A.length-1-j],m=ad*d,p=m+c,v=p%10,nc=Math.floor(p/10);
       let ex=c?`${d} · ${ad} = ${m}, pripočítaš ${c}, čo si pamätáš: ${m} + ${c} = ${p}.`:`${d} · ${ad} = ${p}.`;
       ex+=nc?` Píšeš ${v} a ${nc} si pamätáš.`:` Píšeš ${v}.`;
-      T.push({r:k,c:W-1-k-j,v,cin:c,mem:c,q:`${d} · ${ad}${c?' + '+c:''} = ?`,ex,ha:[A.length-1-j],hb:[B.length-1-k],ph:k});
+      T.push({r:k,c:W-1-k-j,v,cin:c,mem:c,q:`${d} · ${ad}${c?' + '+c:''} = ?`,ex,ha:[FA.length-1-j],hb:[FB.length-1-k],ph:k});
       c=nc;
     }
-    if(c)T.push({r:k,c:W-1-k-A.length,v:c,cin:0,mem:c,q:'Zapíš, čo si pamätáš',ex:`Všetky číslice sú vynásobené. Zapíšeš ${c}, ktoré si pamätáš.`,ha:[],hb:[B.length-1-k],ph:k});
+    if(c)T.push({r:k,c:W-1-k-A.length,v:c,cin:0,mem:c,q:'Zapíš, čo si pamätáš',ex:`Všetky číslice sú vynásobené. Zapíšeš ${c}, ktoré si pamätáš.`,ha:[],hb:[FB.length-1-k],ph:k});
   }
   if(B.length>1){
     ph.push({t:'Súčet',s:'sčítanie riadkov pod čiarou'});
@@ -194,10 +199,10 @@ function build(a,b,da,db){
     ph.push({t:'Desatinná čiarka',s:'spočítaj desatinné miesta'});
     intro.push('Výsledok má rovnaké cifry ako pri násobení bez čiarky. Spočítaj desatinné miesta oboch činiteľov.');
     T.push({r:'k',v:dec,mem:0,q:'Koľko desatinných miest bude mať výsledok?',
-      ex:`${fmtD(a,da)} má ${da} ${dm(da)}, ${fmtD(b,db)} má ${db} ${dm(db)}. Spolu ${da} + ${db} = ${dec}. Vo výsledku odpočítaš ${dec} ${cif(dec)} sprava a dáš čiarku.`,
-      ha:[...Array(da)].map((_,i)=>A.length-1-i),hb:[...Array(db)].map((_,i)=>B.length-1-i),hs:T.filter(t=>t.r===last&&t.c>W-1-dec).map(t=>t.r+'-'+t.c),ph:ph.length-1});
+      ex:`${fmtD(a,da)} má ${da} ${dm(da)}, ${fmtD(b,db)} má ${db} ${dm(db)}. Spolu ${da} + ${db} = ${dec}. Vo výsledku odpočítaš ${dec} ${cif(dec)} sprava a dáš čiarku.${res.length<=dec?' Chýbajúce miesta vľavo doplníš nulami.':''}`,
+      ha:[...Array(da)].map((_,i)=>FA.length-1-i),hb:[...Array(db)].map((_,i)=>FB.length-1-i),hs:T.filter(t=>t.r===last&&t.c>W-1-dec).map(t=>t.r+'-'+t.c),ph:ph.length-1});
   }
-  return {A,B,W,T,n:B.length,ph,intro,da,db,dec,last};
+  return {A:FA,B:FB,W,T,n:B.length,ph,intro,da,db,dec,last,len:res.length};
 }
 
 function newEx(a,b,da=0,db=0){S={a,b,da,db,ti:0,wrong:0,helps:0,show:false};D=build(a,b,da,db);seen=new Set();render()}
@@ -216,6 +221,13 @@ function box(x,row,isNew,t){
   return `<div class="${cls}"${i==S.ti?' id="on"':''} style="grid-row:${row};grid-column:${x.c+2};animation-delay:${(D.W-x.c)*35}ms">${i<S.ti?x.v:''}${corner}</div>`;
 }
 
+/* nuly pred výsledkom, napr. 0,5 · 0,3 = 0,15 */
+function zeros(row){
+  let h='';
+  if(D.dec&&S.ti>=D.T.length)for(let c=D.W-1-D.dec;c<D.W-D.len;c++)h+=`<div class="box ok new${c==D.W-1-D.dec?' cm':''}" style="grid-row:${row};grid-column:${c+2}">0</div>`;
+  return h;
+}
+
 function render(){
   const t=D.T[S.ti],done=!t,phase=done?D.ph.length:t.ph,g=c=>`grid-column:${c+2}`;
   const rows=3+D.n+(D.n>1?2:0);
@@ -228,11 +240,12 @@ function render(){
     if(k>phase)continue;
     const isNew=!seen.has(k);seen.add(k);
     h+=D.T.filter(x=>x.r===k).map(x=>box(x,row,isNew,t)).join('');
+    if(k===D.last)h+=zeros(row);
   }
   if(D.n>1&&phase>=D.n){
     const isNew=!seen.has('s');seen.add('s');
     h+=`<div class="line${isNew?' new':''}" style="grid-row:${row}"></div>`;
-    h+=D.T.filter(x=>x.r==='s').map(x=>box(x,row+1,isNew,t)).join('');
+    h+=D.T.filter(x=>x.r==='s').map(x=>box(x,row+1,isNew,t)).join('')+zeros(row+1);
   }
   const bd=$('#board');bd.style.setProperty('--n',D.W+1);bd.style.gridTemplateRows=`repeat(${rows},var(--c))`;bd.innerHTML=h;
 
@@ -250,7 +263,7 @@ function render(){
     $('#res').textContent=`${fmtD(S.a,S.da)} · ${fmtD(S.b,S.db)} = ${fmtD(p,D.dec)}`;
     let z='';
     if(D.dec&&String(p).endsWith('0')){
-      const s=String(p),ip=s.slice(0,-D.dec),fr=s.slice(-D.dec).replace(/0+$/,'');
+      const s=pad(p,D.dec),ip=s.slice(0,-D.dec),fr=s.slice(-D.dec).replace(/0+$/,'');
       z=`Nuly na konci za desatinnou čiarkou môžeš vynechať: ${fmt(+ip)}${fr?','+fr:''}.`;
     }
     $('#fz').hidden=!z;$('#fz').textContent=z;
@@ -310,8 +323,9 @@ $('#own').onsubmit=e=>{
 
 $('#hf').onsubmit=e=>{
   e.preventDefault();
-  const sa=$('#ha').value.trim().replace('.',','),sb=$('#hb').value.trim().replace('.',','),msg=$('#hmsg'),re=/^[1-9]\d*(,\d+)?$/;
-  if(!re.test(sa)||!re.test(sb)){msg.textContent='Napíš dve čísla, napríklad 3,47 a 2,6 (s čiarkou alebo bez nej). Číslo nesmie začínať nulou.';return}
+  const sa=$('#ha').value.trim().replace('.',','),sb=$('#hb').value.trim().replace('.',','),msg=$('#hmsg'),re=/^(0|[1-9]\d*)(,\d+)?$/;
+  if(!re.test(sa)||!re.test(sb)){msg.textContent='Napíš dve čísla, napríklad 3,47 a 2,6 alebo 0,5 a 3 (s čiarkou alebo bez nej).';return}
+  if(!/[1-9]/.test(sa)||!/[1-9]/.test(sb)){msg.textContent='Zadaj čísla väčšie ako 0.';return}
   const pa=sa.split(','),pb=sb.split(','),a=pa.join(''),b=pb.join('');
   if(a.length>5||b.length>4||a.length+b.length>8){msg.textContent='Príklad je príliš dlhý: prvé číslo môže mať najviac 5 cifier, druhé najviac 4 (spolu najviac 8).';return}
   msg.textContent='';newEx(+a,+b,(pa[1]||'').length,(pb[1]||'').length);
