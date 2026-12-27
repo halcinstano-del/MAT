@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Písomné násobenie</title>
+<title data-en="Long multiplication">Písomné násobenie</title>
 <meta name="claude:search" content="Interaktívna aplikácia na písomné násobenie pre žiakov základnej školy v dvoch sekciách: násobenie prirodzených čísel a násobenie desatinných čísel. Pri prirodzených číslach si žiak vyberie typ príkladu (dvojciferné až štvorciferné číslo krát jednociferné až trojciferné), pri desatinných číslach napíše vlastný príklad, a potom vypĺňa políčka v štvorčekovom zošite krok za krokom: násobenie jednotkami, desiatkami, stovkami, súčet a pri desatinných číslach umiestnenie desatinnej čiarky. Aplikácia kontroluje každú číslicu a ponúka pomôcku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@ font-size:calc(var(--c)*.62);font-weight:800;line-height:1;max-width:100%;overfl
 .box small{position:absolute;top:1px;right:3px;font-size:max(13px,calc(var(--c)*.27));color:var(--red);font-weight:900}
 .cm::after{content:",";position:absolute;z-index:2;right:-.17em;bottom:-.08em;font-size:1.1em;font-weight:900;line-height:1}
 .box.cm::after{right:calc(-.17em - 5px);bottom:-.14em;color:var(--red);font-size:1.25em}
-.line{grid-column:1/-1;align-self:center;height:3px;background:var(--ink);border-radius:2px}
+:root[lang=en] .cm::after{content:"."}.line{grid-column:1/-1;align-self:center;height:3px;background:var(--ink);border-radius:2px}
 .new{animation:pop .35s both}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -101,58 +101,58 @@ form input{width:6.5em;min-height:44px;font:inherit;font-size:18px;font-weight:8
 </head>
 <body>
 <header class="band"><div class="in">
-<div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
-<h1>Písomné násobenie</h1>
-<nav id="tabs" aria-label="Sekcie"><a href="#prirodzene" id="tn">Prirodzené čísla</a><a href="#desatinne" id="td">Desatinné čísla</a></nav>
-<p id="pn">Vyber typ príkladu a počítaj v zošite krok za krokom: najprv jednotkami, potom desiatkami, stovkami — a nakoniec súčet.</p>
-<p id="pd" hidden>Násobíš, akoby čiarka nebola — krok za krokom ako pri prirodzených číslach. Nakoniec spočítaš desatinné miesta oboch činiteľov a vo výsledku dáš čiarku.</p>
-<div id="models" role="group" aria-label="Typ príkladu"></div>
-<form id="hf" hidden><label for="ha">Napíš príklad</label><div class="hr"><input id="ha" inputmode="decimal" autocomplete="off" placeholder="3,47"><b>·</b><input id="hb" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" placeholder="2,6"><button class="btn p" type="submit">Počítať</button><button class="btn" id="hr" type="button">Náhodný príklad</button></div><p id="hmsg"></p></form>
+<div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+<h1 data-en="Long multiplication">Písomné násobenie</h1>
+<nav id="tabs" aria-label="Sekcie" data-en-aria-label="Sections"><a href="#prirodzene" id="tn" data-en="Whole numbers">Prirodzené čísla</a><a href="#desatinne" id="td" data-en="Decimals">Desatinné čísla</a></nav>
+<p id="pn" data-en="Choose a type of problem and work through it step by step: first multiply by the ones, then by the tens and hundreds, and finally add.">Vyber typ príkladu a počítaj v zošite krok za krokom: najprv jednotkami, potom desiatkami, stovkami — a nakoniec súčet.</p>
+<p id="pd" hidden data-en="Multiply as if there were no decimal point, step by step, just like whole numbers. At the end, count the decimal places in both factors and put the decimal point in the result.">Násobíš, akoby čiarka nebola — krok za krokom ako pri prirodzených číslach. Nakoniec spočítaš desatinné miesta oboch činiteľov a vo výsledku dáš čiarku.</p>
+<div id="models" role="group" aria-label="Typ príkladu" data-en-aria-label="Type of problem"></div>
+<form id="hf" hidden><label for="ha" data-en="Enter a problem">Napíš príklad</label><div class="hr"><input id="ha" inputmode="decimal" autocomplete="off" placeholder="3,47" data-en-placeholder="3.47"><b data-en="×">·</b><input id="hb" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" data-en-aria-label="Second number" placeholder="2,6" data-en-placeholder="2.6"><button class="btn p" type="submit" data-en="Calculate">Počítať</button><button class="btn" id="hr" type="button" data-en="Random problem">Náhodný príklad</button></div><p id="hmsg"></p></form>
 </div></header>
 <main class="band"><div class="in">
-<section class="paper" aria-label="Zošit">
+<section class="paper" aria-label="Zošit" data-en-aria-label="Exercise book">
 <div id="board" aria-hidden="true"></div>
-<div id="keys" aria-label="Číslice"></div>
+<div id="keys" aria-label="Číslice" data-en-aria-label="Digits"></div>
 </section>
 <aside>
-<div><h2>Postup</h2></div>
+<div><h2 data-en="Steps">Postup</h2></div>
 <ol id="steps"></ol>
 <div id="now" aria-live="polite">
 <p id="intro"></p>
 <p id="q"></p>
 <p id="mem"></p>
 <p id="hint" hidden></p>
-<div class="row"><button class="btn" id="bh" type="button">Pomôcka</button><button class="btn" id="bs" type="button">Ukáž číslicu</button></div>
+<div class="row"><button class="btn" id="bh" type="button" data-en="Hint">Pomôcka</button><button class="btn" id="bs" type="button" data-en="Show the digit">Ukáž číslicu</button></div>
 </div>
 <div id="fin" hidden aria-live="polite">
-<h3>Hotovo!</h3>
+<h3 data-en="Done!">Hotovo!</h3>
 <p id="res"></p>
 <p id="fz"></p>
 <p id="fmsg"></p>
-<div class="row"><button class="btn p" id="bn" type="button">Ďalší príklad</button></div>
+<div class="row"><button class="btn p" id="bn" type="button" data-en="Next problem">Ďalší príklad</button></div>
 </div>
-<div class="row"><button class="btn" id="bn2" type="button">Nový príklad</button></div>
+<div class="row"><button class="btn" id="bn2" type="button" data-en="New problem">Nový príklad</button></div>
 <p id="stats"></p>
 <div id="ownbox">
-<h2>Vlastný príklad</h2>
-<form id="own"><input id="oa" inputmode="decimal" autocomplete="off" aria-label="Prvé číslo" placeholder="347"><b>·</b><input id="ob" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" placeholder="26"><button class="btn" type="submit">Počítať</button></form>
+<h2 data-en="Your own problem">Vlastný príklad</h2>
+<form id="own"><input id="oa" inputmode="decimal" autocomplete="off" aria-label="Prvé číslo" data-en-aria-label="First number" placeholder="347"><b data-en="×">·</b><input id="ob" inputmode="decimal" autocomplete="off" aria-label="Druhé číslo" data-en-aria-label="Second number" placeholder="26"><button class="btn" type="submit" data-en="Calculate">Počítať</button></form>
 <p id="omsg"></p>
 </div>
 </aside>
 </div></main>
-<script src="preskusanie.js"></script>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),{tr,zn}=JAZYK;
 const M=[[2,1],[2,2],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3]];
 const NA={2:'dvojciferné',3:'trojciferné',4:'štvorciferné'};
 const NB={1:'jednociferným',2:'dvojciferným',3:'trojciferným'};
-const PL=['jednotkami','desiatkami','stovkami','tisíckami'];
+const PL=tr(['jednotkami','desiatkami','stovkami','tisíckami'],['ones','tens','hundreds','thousands']);
 const fmt=n=>n.toLocaleString('sk-SK');
 const pad=(x,d)=>String(x).padStart(d+1,'0');
-const fmtD=(x,d)=>{if(!d)return fmt(x);const s=pad(x,d);return fmt(+s.slice(0,-d))+','+s.slice(-d)};
-const dm=k=>k==1?'desatinné miesto':k>=2&&k<=4?'desatinné miesta':'desatinných miest';
-const cif=k=>k==1?'cifru':k>=2&&k<=4?'cifry':'cifier';
+const fmtD=(x,d)=>{if(!d)return fmt(x);const s=pad(x,d);return fmt(+s.slice(0,-d))+tr(',','.')+s.slice(-d)};
+const dm=k=>tr(k==1?'desatinné miesto':k>=2&&k<=4?'desatinné miesta':'desatinných miest',k==1?'decimal place':'decimal places');
+const cif=k=>tr(k==1?'cifru':k>=2&&k<=4?'cifry':'cifier',k==1?'digit':'digits');
 let S={},D=null,seen=new Set(),solved=0,mode='n',model={n:0,d:0};
 try{model.n=+localStorage.getItem('nasob-model')||0;model.d=+localStorage.getItem('nasob-model-d')||0;solved=+localStorage.getItem('nasob-solved')||0}catch(e){}
 for(const k in model)if(!(model[k]>=0&&model[k]<M.length))model[k]=0;
@@ -165,31 +165,31 @@ function build(a,b,da,db){
   const A=''+a,B=''+b,FA=pad(a,da),FB=pad(b,db),dec=da+db,W=Math.max(A.length+B.length,FA.length,FB.length,dec+1),T=[],ph=[],intro=[];
   for(let k=0;k<B.length;k++){
     const d=+B[B.length-1-k];let c=0;
-    ph.push({t:'Násobenie '+PL[k],s:'číslom '+d+(B.length==1&&!dec?' — to je výsledok':'')});
-    intro.push(k==0?`Násobíš číslom ${d} na mieste jednotiek. Začni vpravo a postupuj doľava.`
-      :`Násobíš číslom ${d} na mieste ${['','desiatok','stoviek','tisícok'][k]}. Prvú číslicu píšeš pod ${['','desiatky','stovky','tisícky'][k]} — o ${k} ${k==1?'políčko':'políčka'} doľava.`);
-    if(dec&&k==0)intro[0]=`Na čiarku teraz zabudni a násob ako prirodzené čísla. `+intro[0];
+    ph.push({t:tr('Násobenie '+PL[k],'Multiply by the '+PL[k]),s:tr('číslom ','by ')+d+(B.length==1&&!dec?tr(' — to je výsledok',' — this is the result'):'')});
+    intro.push(k==0?tr(`Násobíš číslom ${d} na mieste jednotiek. Začni vpravo a postupuj doľava.`,`Multiply by ${d}, the ones digit. Start on the right and work to the left.`)
+      :tr(`Násobíš číslom ${d} na mieste ${['','desiatok','stoviek','tisícok'][k]}. Prvú číslicu píšeš pod ${['','desiatky','stovky','tisícky'][k]} — o ${k} ${k==1?'políčko':'políčka'} doľava.`,`Multiply by ${d}, the ${PL[k]} digit. Write the first digit under the ${PL[k]}, ${k} ${k==1?'square':'squares'} to the left.`));
+    if(dec&&k==0)intro[0]=tr(`Na čiarku teraz zabudni a násob ako prirodzené čísla. `,`Forget about the decimal point for now and multiply as if these were whole numbers. `)+intro[0];
     for(let j=0;j<A.length;j++){
       const ad=+A[A.length-1-j],m=ad*d,p=m+c,v=p%10,nc=Math.floor(p/10);
-      let ex=c?`${d} · ${ad} = ${m}, pripočítaš ${c}, čo si pamätáš: ${m} + ${c} = ${p}.`:`${d} · ${ad} = ${p}.`;
-      ex+=nc?` Píšeš ${v} a ${nc} si pamätáš.`:` Píšeš ${v}.`;
+      let ex=c?tr(`${d} · ${ad} = ${m}, pripočítaš ${c}, čo si pamätáš: ${m} + ${c} = ${p}.`,`${d} · ${ad} = ${m}, add the ${c} you carried: ${m} + ${c} = ${p}.`):`${d} · ${ad} = ${p}.`;
+      ex+=nc?tr(` Píšeš ${v} a ${nc} si pamätáš.`,` Write ${v} and carry ${nc}.`):tr(` Píšeš ${v}.`,` Write ${v}.`);
       T.push({r:k,c:W-1-k-j,v,cin:c,mem:c,q:`${d} · ${ad}${c?' + '+c:''} = ?`,ex,ha:[FA.length-1-j],hb:[FB.length-1-k],ph:k});
       c=nc;
     }
-    if(c)T.push({r:k,c:W-1-k-A.length,v:c,cin:0,mem:c,q:'Zapíš, čo si pamätáš',ex:`Všetky číslice sú vynásobené. Zapíšeš ${c}, ktoré si pamätáš.`,ha:[],hb:[FB.length-1-k],ph:k});
+    if(c)T.push({r:k,c:W-1-k-A.length,v:c,cin:0,mem:c,q:tr('Zapíš, čo si pamätáš','Write the digit you carried'),ex:tr(`Všetky číslice sú vynásobené. Zapíšeš ${c}, ktoré si pamätáš.`,`All the digits have been multiplied. Write the ${c} you carried.`),ha:[],hb:[FB.length-1-k],ph:k});
   }
   if(B.length>1){
-    ph.push({t:'Súčet',s:'sčítanie riadkov pod čiarou'});
-    intro.push('Teraz sčítaš riadky pod čiarou. Sčítavaj po stĺpcoch sprava doľava.');
+    ph.push({t:tr('Súčet','Add'),s:tr('sčítanie riadkov pod čiarou','add up the rows below the line')});
+    intro.push(tr('Teraz sčítaš riadky pod čiarou. Sčítavaj po stĺpcoch sprava doľava.','Now add up the rows below the line. Add column by column from right to left.'));
     let c=0;
     for(let col=W-1;col>=0;col--){
       const xs=T.filter(t=>t.r!=='s'&&t.c==col);
       if(!xs.length&&!c)break;
       const ds=xs.map(t=>t.v),tot=ds.reduce((x,y)=>x+y,0)+c,v=tot%10,nc=Math.floor(tot/10);
       let q,ex;
-      if(!xs.length){q='Zapíš, čo si pamätáš';ex=`V stĺpci už nič nie je. Zapíšeš ${c}, ktoré si pamätáš.`}
-      else if(xs.length==1&&!c){q=`${ds[0]} = ?`;ex=`V tomto stĺpci je len jedna číslica — prepíšeš ju: ${v}.`}
-      else{q=`${ds.join(' + ')}${c?' + '+c:''} = ?`;ex=`${ds.join(' + ')}${c?' + '+c+' (čo si pamätáš)':''} = ${tot}.`+(nc?` Píšeš ${v} a ${nc} si pamätáš.`:` Píšeš ${v}.`)}
+      if(!xs.length){q=tr('Zapíš, čo si pamätáš','Write the digit you carried');ex=tr(`V stĺpci už nič nie je. Zapíšeš ${c}, ktoré si pamätáš.`,`There is nothing left in this column. Write the ${c} you carried.`)}
+      else if(xs.length==1&&!c){q=`${ds[0]} = ?`;ex=tr(`V tomto stĺpci je len jedna číslica — prepíšeš ju: ${v}.`,`There is only one digit in this column, so copy it: ${v}.`)}
+      else{q=`${ds.join(' + ')}${c?' + '+c:''} = ?`;ex=`${ds.join(' + ')}${c?' + '+c+tr(' (čo si pamätáš)',' (carried)'):''} = ${tot}.`+(nc?tr(` Píšeš ${v} a ${nc} si pamätáš.`,` Write ${v} and carry ${nc}.`):tr(` Píšeš ${v}.`,` Write ${v}.`))}
       T.push({r:'s',c:col,v,cin:xs.length?c:0,mem:c,q,ex,hs:xs.map(t=>t.r+'-'+t.c),ph:B.length});
       c=nc;
     }
@@ -197,10 +197,10 @@ function build(a,b,da,db){
   const last=B.length>1?'s':0,res=T.filter(t=>t.r===last).sort((x,y)=>x.c-y.c).map(t=>t.v).join('');
   console.assert(res===String(a*b),'kontrola súčinu',res,a*b);
   if(dec){
-    ph.push({t:'Desatinná čiarka',s:'spočítaj desatinné miesta'});
-    intro.push('Výsledok má rovnaké cifry ako pri násobení bez čiarky. Spočítaj desatinné miesta oboch činiteľov.');
-    T.push({r:'k',v:dec,mem:0,q:'Koľko desatinných miest bude mať výsledok?',
-      ex:`${fmtD(a,da)} má ${da} ${dm(da)}, ${fmtD(b,db)} má ${db} ${dm(db)}. Spolu ${da} + ${db} = ${dec}. Vo výsledku odpočítaš ${dec} ${cif(dec)} sprava a dáš čiarku.${res.length<=dec?' Chýbajúce miesta vľavo doplníš nulami.':''}`,
+    ph.push({t:tr('Desatinná čiarka','Decimal point'),s:tr('spočítaj desatinné miesta','count the decimal places')});
+    intro.push(tr('Výsledok má rovnaké cifry ako pri násobení bez čiarky. Spočítaj desatinné miesta oboch činiteľov.','The result has the same digits as when you multiply without the decimal point. Count the decimal places in both factors.'));
+    T.push({r:'k',v:dec,mem:0,q:tr('Koľko desatinných miest bude mať výsledok?','How many decimal places will the result have?'),
+      ex:tr(`${fmtD(a,da)} má ${da} ${dm(da)}, ${fmtD(b,db)} má ${db} ${dm(db)}. Spolu ${da} + ${db} = ${dec}. Vo výsledku odpočítaš ${dec} ${cif(dec)} sprava a dáš čiarku.${res.length<=dec?' Chýbajúce miesta vľavo doplníš nulami.':''}`,`${fmtD(a,da)} has ${da} ${dm(da)}, ${fmtD(b,db)} has ${db} ${dm(db)}. Together ${da} + ${db} = ${dec}. Count ${dec} ${cif(dec)} from the right in the result and put the decimal point there.${res.length<=dec?' Fill the missing places on the left with zeros.':''}`),
       ha:[...Array(da)].map((_,i)=>FA.length-1-i),hb:[...Array(db)].map((_,i)=>FB.length-1-i),hs:T.filter(t=>t.r===last&&t.c>W-1-dec).map(t=>t.r+'-'+t.c),ph:ph.length-1});
   }
   return {A:FA,B:FB,W,T,n:B.length,ph,intro,da,db,dec,last,len:res.length};
@@ -234,7 +234,7 @@ function render(){
   const rows=3+D.n+(D.n>1?2:0);
   const fac=(s,d,r,hl)=>[...s].map((ch,i)=>`<div class="d${t&&t[hl]&&t[hl].includes(i)?' hl':''}${d&&i==s.length-1-d?' cm':''}" style="grid-row:${r};${g(D.W-s.length+i)}">${ch}</div>`).join('');
   let h=fac(D.A,D.da,1,'ha');
-  h+=`<div class="d op" style="grid-row:2;grid-column:1">·</div>`+fac(D.B,D.db,2,'hb');
+  h+=`<div class="d op" style="grid-row:2;grid-column:1">${zn('·')}</div>`+fac(D.B,D.db,2,'hb');
   h+=`<div class="line" style="grid-row:3"></div>`;
   let row=4;
   for(let k=0;k<D.n;k++,row++){
@@ -252,30 +252,30 @@ function render(){
 
   $('#steps').innerHTML=D.ph.map((p,i)=>`<li class="${done||i<phase?'done':i==phase?'cur':''}"><b>${p.t}</b><span>${p.s}</span></li>`).join('');
   $('#models').innerHTML=M.map(([n,m],i)=>{
-    const sq=(k,d)=>[...Array(k)].map((_,j)=>'<i></i>'+(d&&j==k-1-d?'<u>,</u>':'')).join('');
-    return `<button type="button" data-i="${i}" aria-pressed="${i==model[mode]}"><span class="sq">${sq(n,mode=='d'?1:0)}&nbsp;·&nbsp;${sq(m,mode=='d'&&m>1?1:0)}</span><span>${NA[n]} ${NB[m]}</span></button>`}).join('');
+    const sq=(k,d)=>[...Array(k)].map((_,j)=>'<i></i>'+(d&&j==k-1-d?`<u>${tr(',','.')}</u>`:'')).join('');
+    return `<button type="button" data-i="${i}" aria-pressed="${i==model[mode]}"><span class="sq">${sq(n,mode=='d'?1:0)}&nbsp;${zn('·')}&nbsp;${sq(m,mode=='d'&&m>1?1:0)}</span><span>${tr(`${NA[n]} ${NB[m]}`,`${n}-digit × ${m}-digit`)}</span></button>`}).join('');
   $('#tn').setAttribute('aria-current',mode=='n'?'page':'false');$('#td').setAttribute('aria-current',mode=='d'?'page':'false');
   $('#pn').hidden=mode!='n';$('#pd').hidden=mode!='d';
   $('#models').hidden=mode=='d';$('#hf').hidden=mode!='d';$('#ownbox').hidden=mode=='d';
-  $('#oa').placeholder=mode=='n'?'347':'3,47';$('#ob').placeholder=mode=='n'?'26':'2,6';
+  $('#oa').placeholder=mode=='n'?'347':zn('3,47');$('#ob').placeholder=mode=='n'?'26':zn('2,6');
   $('#now').hidden=done;$('#fin').hidden=!done;
   if(done){
     const p=S.a*S.b;
-    $('#res').textContent=`${fmtD(S.a,S.da)} · ${fmtD(S.b,S.db)} = ${fmtD(p,D.dec)}`;
+    $('#res').textContent=zn(`${fmtD(S.a,S.da)} · ${fmtD(S.b,S.db)} = ${fmtD(p,D.dec)}`);
     let z='';
     if(D.dec&&String(p).endsWith('0')){
       const s=pad(p,D.dec),ip=s.slice(0,-D.dec),fr=s.slice(-D.dec).replace(/0+$/,'');
-      z=`Nuly na konci za desatinnou čiarkou môžeš vynechať: ${fmt(+ip)}${fr?','+fr:''}.`;
+      z=tr(`Nuly na konci za desatinnou čiarkou môžeš vynechať: ${fmt(+ip)}${fr?','+fr:''}.`,`You can leave out the zeros at the end after the decimal point: ${fmt(+ip)}${fr?'.'+fr:''}.`);
     }
     $('#fz').hidden=!z;$('#fz').textContent=z;
-    $('#fmsg').textContent=S.wrong||S.helps?`Chyby: ${S.wrong}, pomôcky: ${S.helps}. Skús ďalší príklad.`:'Bez jedinej chyby. Výborne!';
+    $('#fmsg').textContent=S.wrong||S.helps?tr(`Chyby: ${S.wrong}, pomôcky: ${S.helps}. Skús ďalší príklad.`,`Mistakes: ${S.wrong}, hints: ${S.helps}. Try another problem.`):tr('Bez jedinej chyby. Výborne!','Not a single mistake. Excellent!');
   }else{
-    $('#intro').textContent=D.intro[phase];
-    $('#q').textContent=t.q;
-    $('#mem').hidden=!t.mem;$('#mem').textContent='Pamätáš si '+t.mem;
-    $('#hint').hidden=!S.show;$('#hint').textContent=t.ex;
+    $('#intro').textContent=zn(D.intro[phase]);
+    $('#q').textContent=zn(t.q);
+    $('#mem').hidden=!t.mem;$('#mem').textContent=tr('Pamätáš si ','Carry ')+t.mem;
+    $('#hint').hidden=!S.show;$('#hint').textContent=zn(t.ex);
   }
-  $('#stats').textContent=`Vyriešené príklady: ${solved} · V tomto príklade chyby: ${S.wrong}, pomôcky: ${S.helps}`;
+  $('#stats').textContent=tr(`Vyriešené príklady: ${solved} · V tomto príklade chyby: ${S.wrong}, pomôcky: ${S.helps}`,`Problems solved: ${solved} | In this problem: mistakes ${S.wrong}, hints ${S.helps}`);
 }
 
 function answer(v,help){
@@ -315,20 +315,20 @@ $('#own').onsubmit=e=>{
   e.preventDefault();
   const sa=$('#oa').value.trim().replace('.',','),sb=$('#ob').value.trim().replace('.',','),msg=$('#omsg');
   const re=mode=='n'?/^[1-9]\d*$/:/^[1-9]\d*(,\d+)?$/;
-  if(!re.test(sa)||!re.test(sb)){msg.textContent=mode=='n'?'Zadaj dve prirodzené čísla (bez núl na začiatku).':'Zadaj dve desatinné čísla s čiarkou, napríklad 3,47 a 2,6. Číslo nesmie začínať nulou.';return}
+  if(!re.test(sa)||!re.test(sb)){msg.textContent=mode=='n'?tr('Zadaj dve prirodzené čísla (bez núl na začiatku).','Enter two whole numbers (no leading zeros).'):tr('Zadaj dve desatinné čísla s čiarkou, napríklad 3,47 a 2,6. Číslo nesmie začínať nulou.','Enter two decimals, for example 3.47 and 2.6. A number must not start with zero.');return}
   const pa=sa.split(','),pb=sb.split(','),a=pa.join(''),b=pb.join('');
   const i=M.findIndex(([n,m])=>n==a.length&&m==b.length);
-  if(i<0){msg.textContent='Prvé číslo môže mať 2 až 4 cifry, druhé 1 až 3 cifry a nesmie mať viac cifier ako prvé (najviac trojciferné).';return}
+  if(i<0){msg.textContent=tr('Prvé číslo môže mať 2 až 4 cifry, druhé 1 až 3 cifry a nesmie mať viac cifier ako prvé (najviac trojciferné).','The first number can have 2 to 4 digits, the second 1 to 3 digits and no more digits than the first.');return}
   msg.textContent='';model[mode]=i;save();newEx(+a,+b,(pa[1]||'').length,(pb[1]||'').length);
 };
 
 $('#hf').onsubmit=e=>{
   e.preventDefault();
   const sa=$('#ha').value.trim().replace('.',','),sb=$('#hb').value.trim().replace('.',','),msg=$('#hmsg'),re=/^(0|[1-9]\d*)(,\d+)?$/;
-  if(!re.test(sa)||!re.test(sb)){msg.textContent='Napíš dve čísla, napríklad 3,47 a 2,6 alebo 0,5 a 3 (s čiarkou alebo bez nej).';return}
-  if(!/[1-9]/.test(sa)||!/[1-9]/.test(sb)){msg.textContent='Zadaj čísla väčšie ako 0.';return}
+  if(!re.test(sa)||!re.test(sb)){msg.textContent=tr('Napíš dve čísla, napríklad 3,47 a 2,6 alebo 0,5 a 3 (s čiarkou alebo bez nej).','Enter two numbers, for example 3.47 and 2.6 or 0.5 and 3 (with or without a decimal point).');return}
+  if(!/[1-9]/.test(sa)||!/[1-9]/.test(sb)){msg.textContent=tr('Zadaj čísla väčšie ako 0.','Enter numbers greater than 0.');return}
   const pa=sa.split(','),pb=sb.split(','),a=pa.join(''),b=pb.join('');
-  if(a.length>5||b.length>4||a.length+b.length>8){msg.textContent='Príklad je príliš dlhý: prvé číslo môže mať najviac 5 cifier, druhé najviac 4 (spolu najviac 8).';return}
+  if(a.length>5||b.length>4||a.length+b.length>8){msg.textContent=tr('Príklad je príliš dlhý: prvé číslo môže mať najviac 5 cifier, druhé najviac 4 (spolu najviac 8).','The problem is too long: the first number can have at most 5 digits, the second at most 4 (8 in total).');return}
   msg.textContent='';newEx(+a,+b,(pa[1]||'').length,(pb[1]||'').length);
 };
 $('#hr').onclick=()=>{$('#hmsg').textContent='';$('#ha').value='';$('#hb').value='';randEx()};
@@ -341,15 +341,15 @@ const start=data=>{
     newEx(data.a,data.b,data.da||0,data.db||0);S.ti=Math.min(data.ti||0,D.T.length);S.wrong=data.wrong||0;S.helps=data.helps||0;render();
   }else randEx();
 };
-window.claude?.hot?.snapshot?.(()=>({a:S.a,b:S.b,da:S.da,db:S.db,ti:S.ti,wrong:S.wrong,helps:S.helps,model,mode}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+const snimka=()=>({a:S.a,b:S.b,da:S.da,db:S.db,ti:S.ti,wrong:S.wrong,helps:S.helps,model,mode});window.claude?.hot?.snapshot?.(snimka);JAZYK.drz('app',snimka);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(JAZYK.stav('app')??window.claude?.hot?.data??{});
 
 /* ---------- preskúšanie ---------- */
 const dig=(k,lo,hi)=>{let s='';while(s.length<k)s+=rnd(lo,hi);return s};
 const QT=[[2,1],[3,1],[4,1],[2,2],[3,2],[4,2],[3,3],[4,3]];
 window.MAT?.app({
-  id:'nasobenie',name:'Násobenie',levels:['Ľahká','Stredná','Ťažká'],
-  types:[...QT.map(([n,m])=>({id:n+'-'+m,name:`${NA[n][0].toUpperCase()+NA[n].slice(1)} číslo ${NB[m]}`})),{id:'dp',name:'Desatinné číslo prirodzeným'},{id:'dd',name:'Desatinné číslo desatinným'}],
+  id:'nasobenie',name:['Násobenie','Multiplication'],levels:[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],
+  types:[...QT.map(([n,m])=>({id:n+'-'+m,name:[`${NA[n][0].toUpperCase()+NA[n].slice(1)} číslo ${NB[m]}`,`${n}-digit number by a ${m}-digit number`]})),{id:'dp',name:['Desatinné číslo prirodzeným','Decimal by a whole number']},{id:'dd',name:['Desatinné číslo desatinným','Decimal by a decimal']}],
   grad:[['2-1',0],['3-1',0],['4-1',1],['2-2',0],['3-2',1],['4-2',1],['3-3',1],['4-3',1],['dp',1],['dd',1]],
   /* ľahká: malé cifry, stredná: ľubovoľné, ťažká: veľké cifry s prenosom a nuly vnútri čísla */
   gen(t,l){
@@ -363,9 +363,9 @@ window.MAT?.app({
     return{a:+a,b:m==1?one():+dig(m,lo,hi),da:0,db:0};
   },
   ask(t,{a,b,da,db}){
-    const q=`${fmtD(a,da)} · ${fmtD(b,db)}`;let sol=fmtD(a*b,da+db);
-    if(da+db)sol=sol.replace(/0+$/,'').replace(/,$/,'');
-    return{task:'Vypočítaj súčin.',q:q+' =',f:[{kind:'num'}],sol,full:`${q} = ${sol}`};
+    const q=zn(`${fmtD(a,da)} · ${fmtD(b,db)}`);let sol=fmtD(a*b,da+db);
+    if(da+db)sol=sol.replace(/0+$/,'').replace(/[,.]$/,'');
+    return{task:tr('Vypočítaj súčin.','Find the product.'),q:q+' =',f:[{kind:'num'}],sol,full:`${q} = ${sol}`};
   },
   check(t,p,[v]){const x=MAT.num(v);return x&&MAT.same(x,p.a*p.b,10**(p.da+p.db))},
   open(t,p){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Písomné delenie</title>
+<title data-en="Long division">Písomné delenie</title>
 <meta name="claude:search" content="Interaktívny trenažér písomného delenia prirodzených a desatinných čísel krok za krokom. Žiak si vyberie delenie prirodzených čísel (dvojciferné až štvorciferné číslo jednociferným alebo dvojciferným) alebo delenie desatinných čísel na zvolený počet desatinných miest (prirodzené : prirodzené, desatinné : prirodzené, desatinné : desatinné s posunom čiarky) alebo zadá vlastný príklad a postupne dopĺňa čiastočný delenec, cifru podielu, súčin, čiastočný zvyšok a pripísanú cifru v štvorčekovom zošite, potom robí skúšku násobením. Pripomína školský zošit z matematiky a pracovný list na delenie so zvyškom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@ main{padding-block:24px 40px}
 .sheet .tick::after{content:"";position:absolute;bottom:5px;left:34%;width:32%;height:2px;background:var(--red);border-radius:2px}
 .sheet .arr::before{content:"↓";position:absolute;top:calc(var(--c)*.62);font-size:calc(var(--c)*.5);color:var(--red);z-index:2}
 .sheet .cm::after{content:",";position:absolute;right:-3px;bottom:calc(var(--c)*.02);color:var(--pen);font-size:calc(var(--c)*.7);line-height:1;z-index:2}
-.sheet .sh{color:var(--red)}
+:root[lang=en] .sheet .cm::after{content:"."}.sheet .sh{color:var(--red)}
 .sheet .vl{display:block;border-right:3px solid var(--red);margin-right:-2px;z-index:3;pointer-events:none}
 .sheet .ok{color:var(--ok);font-weight:700}
 .sheet .note{justify-content:flex-start;font-size:calc(var(--c)*.45);color:var(--ok);white-space:nowrap;padding-left:4px}
@@ -117,36 +117,36 @@ footer{color:var(--muted);font-size:14px;padding-bottom:28px}
 <body>
 <header class="band">
  <div class="wrap">
-  <div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
-  <h1>Písomné delenie</h1>
-  <p>Vyber si, čo budeš deliť, a potom model príkladu. Delíme krok za krokom od najvyššieho rádu: odhad cifry podielu, násobenie, odčítanie, pripísanie ďalšej cifry – a nakoniec skúška.</p>
-  <div class="branch" id="branch" role="group" aria-label="Druh delenia">
-   <button type="button" data-b="1">1 · Delenie prirodzených čísel</button>
-   <button type="button" data-b="2">2 · Delenie desatinných čísel</button>
+  <div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+  <h1 data-en="Long division">Písomné delenie</h1>
+  <p data-en="Choose what you want to divide and then the type of problem. We divide step by step from the highest place value: estimate a digit of the quotient, multiply, subtract, bring down the next digit – and check at the end.">Vyber si, čo budeš deliť, a potom model príkladu. Delíme krok za krokom od najvyššieho rádu: odhad cifry podielu, násobenie, odčítanie, pripísanie ďalšej cifry – a nakoniec skúška.</p>
+  <div class="branch" id="branch" role="group" aria-label="Druh delenia" data-en-aria-label="Kind of division">
+   <button type="button" data-b="1" data-en="1. Dividing whole numbers">1 · Delenie prirodzených čísel</button>
+   <button type="button" data-b="2" data-en="2. Dividing decimals">2 · Delenie desatinných čísel</button>
   </div>
-  <div class="models" id="models" role="group" aria-label="Model príkladu"></div>
+  <div class="models" id="models" role="group" aria-label="Model príkladu" data-en-aria-label="Type of problem"></div>
   <div class="opts" id="gopts">
-   <span class="opt" id="remw"><label for="rem">Zvyšok</label>
-   <select id="rem"><option value="any">náhodne</option><option value="none">bez zvyšku</option><option value="yes">so zvyškom</option></select></span>
-   <span class="opt" id="dpw"><label for="dp">Deliť na</label>
-   <select id="dp"><option value="1">1 desatinné miesto</option><option value="2" selected>2 desatinné miesta</option><option value="3">3 desatinné miesta</option></select></span>
-   <button class="lt" id="newb" type="button">Nový príklad</button>
+   <span class="opt" id="remw"><label for="rem" data-en="Remainder">Zvyšok</label>
+   <select id="rem"><option value="any" data-en="random">náhodne</option><option value="none" data-en="no remainder">bez zvyšku</option><option value="yes" data-en="with remainder">so zvyškom</option></select></span>
+   <span class="opt" id="dpw"><label for="dp" data-en="Divide to">Deliť na</label>
+   <select id="dp"><option value="1" data-en="1 decimal place">1 desatinné miesto</option><option value="2" selected data-en="2 decimal places">2 desatinné miesta</option><option value="3" data-en="3 decimal places">3 desatinné miesta</option></select></span>
+   <button class="lt" id="newb" type="button" data-en="New problem">Nový príklad</button>
   </div>
   <form id="own" autocomplete="off">
-   <label>Delenec<input id="cn" inputmode="decimal" placeholder="napr. 7385 alebo 45,6"></label>
-   <label>Deliteľ<input id="cd" inputmode="decimal" placeholder="napr. 23 alebo 1,2"></label>
-   <button class="lt" type="submit">Počítať</button>
+   <label><span data-en="Dividend">Delenec</span><input id="cn" inputmode="decimal" placeholder="napr. 7385 alebo 45,6"></label>
+   <label><span data-en="Divisor">Deliteľ</span><input id="cd" inputmode="decimal" placeholder="napr. 23 alebo 1,2"></label>
+   <button class="lt" type="submit" data-en="Calculate">Počítať</button>
    <p id="cerr" role="alert"></p>
   </form>
  </div>
 </header>
 <main class="band">
  <div class="wrap cols">
-  <section class="paper" aria-label="Zošit">
+  <section class="paper" aria-label="Zošit" data-en-aria-label="Exercise book">
    <p class="lbl" id="ttl"></p>
    <div class="sheet" id="sheet"></div>
    <div class="gap"></div>
-   <p class="lbl" id="ckl">Skúška</p>
+   <p class="lbl" id="ckl" data-en="Check">Skúška</p>
    <div class="sheet" id="check"></div>
   </section>
   <aside aria-live="polite">
@@ -158,31 +158,31 @@ footer{color:var(--muted);font-size:14px;padding-bottom:28px}
    <p id="fb"></p>
    <div id="hint"></div>
    <div class="tools">
-    <button class="ghost" type="button" id="hb">Nápoveda</button>
-    <button class="ghost" type="button" id="sb">Ukáž odpoveď</button>
-    <button class="ghost" type="button" id="ub">Krok späť</button>
-    <button class="ghost" type="button" id="ab">Ukáž celý postup</button>
+    <button class="ghost" type="button" id="hb" data-en="Hint">Nápoveda</button>
+    <button class="ghost" type="button" id="sb" data-en="Show the answer">Ukáž odpoveď</button>
+    <button class="ghost" type="button" id="ub" data-en="Step back">Krok späť</button>
+    <button class="ghost" type="button" id="ab" data-en="Show the whole solution">Ukáž celý postup</button>
    </div>
    <p class="stat" id="stat"></p>
   </aside>
  </div>
 </main>
-<footer class="band"><div class="wrap">Príklady v modeloch sa generujú náhodne. Cifry zapísané v zošite modrým perom sú už vypočítané, červený rámček ukazuje, čo práve dopĺňaš, žltý zvýrazňovač čísla, s ktorými pracuješ.</div></footer>
-<script src="preskusanie.js"></script>
+<footer class="band"><div class="wrap" data-en="The problems are generated at random. Digits written in blue pen in the exercise book have already been worked out, the red frame shows what you are filling in now, and the yellow highlighter marks the numbers you are working with.">Príklady v modeloch sa generujú náhodne. Cifry zapísané v zošite modrým perom sú už vypočítané, červený rámček ukazuje, čo práve dopĺňaš, žltý zvýrazňovač čísla, s ktorými pracuješ.</div></footer>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),{tr,zn}=JAZYK;
 const MODELS={
- 1:[['2-1','Dvojciferné : jednociferné',2,1],['3-1','Trojciferné : jednociferné',3,1],['4-1','Štvorciferné : jednociferné',4,1],['3-2','Trojciferné : dvojciferné',3,2],['4-2','Štvorciferné : dvojciferné',4,2],['own','Vlastný príklad']],
- 2:[['pp','Prirodzené : prirodzené'],['dp','Desatinné : prirodzené'],['dd','Desatinné : desatinné'],['own','Vlastný príklad']]};
-const RADY=['jednotiek','desiatok','stoviek','tisícok','desaťtisícok','stotisícok','miliónov','desaťmiliónov','stomiliónov'];
-const DRADY=['desatín','stotín','tisícin','desaťtisícin','stotisícin','miliónt'];
-const CHIPS=[['Posun čiarky',['shiftD','shiftN']],['Čiastočný delenec',['first']],['Koľkokrát?',['q']],['Násobenie',['prod']],['Odčítanie',['rem']],['Pripíš cifru',['bring','result']],['Čiarka v podiele',['comma']],['Skúška',['cmul','cadd','end']]];
-const CI='<input class="ci" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="cifra">';
+ 1:[['2-1',['Dvojciferné : jednociferné','2-digit ÷ 1-digit'],2,1],['3-1',['Trojciferné : jednociferné','3-digit ÷ 1-digit'],3,1],['4-1',['Štvorciferné : jednociferné','4-digit ÷ 1-digit'],4,1],['3-2',['Trojciferné : dvojciferné','3-digit ÷ 2-digit'],3,2],['4-2',['Štvorciferné : dvojciferné','4-digit ÷ 2-digit'],4,2],['own',['Vlastný príklad','Your own problem']]],
+ 2:[['pp',['Prirodzené : prirodzené','Whole ÷ whole']],['dp',['Desatinné : prirodzené','Decimal ÷ whole']],['dd',['Desatinné : desatinné','Decimal ÷ decimal']],['own',['Vlastný príklad','Your own problem']]]};
+const RADY=tr(['jednotiek','desiatok','stoviek','tisícok','desaťtisícok','stotisícok','miliónov','desaťmiliónov','stomiliónov'],['ones','tens','hundreds','thousands','ten-thousands','hundred-thousands','millions','ten-millions','hundred-millions']);
+const DRADY=tr(['desatín','stotín','tisícin','desaťtisícin','stotisícin','miliónt'],['tenths','hundredths','thousandths','ten-thousandths','hundred-thousandths','millionths']);
+const CHIPS=[[tr('Posun čiarky','Move the point'),['shiftD','shiftN']],[tr('Čiastočný delenec','Partial dividend'),['first']],[tr('Koľkokrát?','How many times?'),['q']],[tr('Násobenie','Multiply'),['prod']],[tr('Odčítanie','Subtract'),['rem']],[tr('Pripíš cifru','Bring down'),['bring','result']],[tr('Čiarka v podiele','Point in the quotient'),['comma']],[tr('Skúška','Check'),['cmul','cadd','end']]];
+const CI=`<input class="ci" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${tr('cifra','digit')}">`;
 const fmt=(x,k)=>{if(!k)return String(x);const s=String(x).padStart(k+1,'0'),f=s.slice(-k).replace(/0+$/,'');return s.slice(0,-k)+(f?','+f:'')};
-const digs=s=>s.replace(',','');
-const miest=k=>k===1?'1 miesto':k<5?k+' miesta':k+' miest';
-const dm=k=>k===1?'1 desatinné miesto':k<5?k+' desatinné miesta':k+' desatinných miest';
+const ZV=()=>tr('zv.','r'),krat=n=>n===1?'once':n+' times';const digs=s=>s.replace(',','');
+const miest=k=>tr(k===1?'1 miesto':k<5?k+' miesta':k+' miest',k===1?'1 place':k+' places');
+const dm=k=>tr(k===1?'1 desatinné miesto':k<5?k+' desatinné miesta':k+' desatinných miest',k===1?'1 decimal place':k+' decimal places');
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 let S=null,branch=1,model='3-1';
 
@@ -251,98 +251,98 @@ const SC=()=>S.n+S.k;
 function disp(ph){
  const s=S.st[ph.k]||{};
  return String({shiftD:()=>S.d,shiftN:()=>S.Nd,first:()=>S.st[0].ps,q:()=>s.q,prod:()=>s.prod,rem:()=>s.rem,bring:()=>S.D[s.i],
-  comma:()=>`čiarka za cifrou ${S.st[S.commaQ].q}`,cmul:()=>fmt(S.Q*S.d,SC()),cadd:()=>fmt(S.M,SC())}[ph.t]());
+  comma:()=>tr(`čiarka za cifrou ${S.st[S.commaQ].q}`,`decimal point after the digit ${S.st[S.commaQ].q}`),cmul:()=>fmt(S.Q*S.d,SC()),cadd:()=>fmt(S.M,SC())}[ph.t]());
 }
 const answer=ph=>ph.t==='comma'?String(S.commaQ):ph.t==='first'?String(S.st[0].part):digs(disp(ph));
-const rad=i=>{const p=S.cp-1-i;return p>=0?RADY[p]:DRADY[-p-1]||'desatinného miesta'};
+const rad=i=>{const p=S.cp-1-i;return p>=0?RADY[p]:DRADY[-p-1]||tr('desatinného miesta','decimal')};
 
 function multTable(d){return '<div class="mult">'+Array.from({length:10},(_,j)=>`<span>${d}·${j} = ${d*j}</span>`).join('')+'</div>'}
-const SH='Posunúť desatinnú čiarku o 1 miesto doprava znamená vynásobiť číslo 10, o 2 miesta – vynásobiť 100. Ak za čiarkou chýbajú cifry, doplníme nuly. Nuly na začiatku čísla nepíšeme (napr. 0,4 · 10 = 4).';
+const SH=tr('Posunúť desatinnú čiarku o 1 miesto doprava znamená vynásobiť číslo 10, o 2 miesta – vynásobiť 100. Ak za čiarkou chýbajú cifry, doplníme nuly. Nuly na začiatku čísla nepíšeme (napr. 0,4 · 10 = 4).','Moving the decimal point 1 place to the right means multiplying the number by 10, 2 places means multiplying by 100. If there are not enough digits after the point, fill in zeros. We do not write zeros at the start of a number (e.g. 0,4 · 10 = 4).');
 
 function question(ph){
  const {d,D,Q,r,cp,n,k,dec,st}=S,s=st[ph.k]||{},T=Math.floor(d/10),U=d%10,f=10**k,sc=n+k;
  const NN=S.Norig,dd=S.dorig,Nd=S.Nd,rr=fmt(r,sc),sP=fmt(Q*d,sc),QD=S.Qdisp;
  switch(ph.t){
  case 'shiftD':
-  return {h:'Posunieme desatinnú čiarku',p:`Písomne vieme deliť iba prirodzeným číslom, preto príklad <b>${NN} : ${dd}</b> upravíme. Desatinnú čiarku v deliteli posunieme o <b>${miest(k)}</b> doprava, aby bol deliteľ prirodzené číslo – vynásobíme ho <b>${f}</b>. O rovnaký počet miest posunieme čiarku aj v delenci. Podiel sa tým nezmení.<br>Najprv napíš nový deliteľ <b>${dd} · ${f}</b> do červených políčok.`,hint:SH};
+  return {h:tr('Posunieme desatinnú čiarku','Move the decimal point'),p:tr(`Písomne vieme deliť iba prirodzeným číslom, preto príklad <b>${NN} : ${dd}</b> upravíme. Desatinnú čiarku v deliteli posunieme o <b>${miest(k)}</b> doprava, aby bol deliteľ prirodzené číslo – vynásobíme ho <b>${f}</b>. O rovnaký počet miest posunieme čiarku aj v delenci. Podiel sa tým nezmení.<br>Najprv napíš nový deliteľ <b>${dd} · ${f}</b> do červených políčok.`,`In long division we can only divide by a whole number, so we rewrite <b>${NN} : ${dd}</b>. Move the decimal point in the divisor <b>${miest(k)}</b> to the right to make the divisor a whole number – that is, multiply it by <b>${f}</b>. Move the point in the dividend by the same number of places. The quotient does not change.<br>First write the new divisor <b>${dd} · ${f}</b> in the red boxes.`),hint:SH};
  case 'shiftN':
-  return {h:'Posuň čiarku aj v delenci',p:`Teraz posuň desatinnú čiarku o ${miest(k)} doprava aj v delenci: <b>${NN} · ${f} = ?</b><br>Nový delenec napíš do červených políčok.${S.fp?' Desatinná čiarka je v nich už vyznačená.':''}`,hint:SH};
+  return {h:tr('Posuň čiarku aj v delenci','Move the point in the dividend too'),p:tr(`Teraz posuň desatinnú čiarku o ${miest(k)} doprava aj v delenci: <b>${NN} · ${f} = ?</b><br>Nový delenec napíš do červených políčok.${S.fp?' Desatinná čiarka je v nich už vyznačená.':''}`,`Now move the decimal point ${miest(k)} to the right in the dividend too: <b>${NN} · ${f} = ?</b><br>Write the new dividend in the red boxes.${S.fp?' The decimal point is already marked in them.':''}`),hint:SH};
  case 'first':
-  if(!dec&&S.M<d)return {h:'Prvý čiastočný delenec',p:`Delenec <b>${Nd}</b> je menší ako deliteľ <b>${d}</b>, preto vezmeme celý delenec. Klikni v zošite na jeho poslednú cifru.`,hint:`Je to celé číslo ${Nd}. Deliteľ sa doň nezmestí ani raz, podiel bude 0.`};
-  if(dec&&Number(S.ip)<d)return {h:'Prvý čiastočný delenec',p:`Celá časť delenca <b>${S.ip}</b> je menšia ako deliteľ <b>${d}</b>. Vezmeme preto celú časť – v podiele bude <b>0 celých</b>. Klikni v zošite na poslednú cifru pred desatinnou čiarkou.`,hint:`Čiastočný delenec je ${S.ip}. Deliteľ sa doň nezmestí ani raz, preto prvá cifra podielu je 0.`};
-  return {h:'Prvý čiastočný delenec',p:`Delíme od najvyššieho rádu, teda zľava. Vezmi toľko prvých cifier ${dec&&S.fp?'celej časti ':''}delenca <b>${Nd}</b>, aby vzniknuté číslo bolo väčšie alebo rovné deliteľu <b>${d}</b>. V zošite klikni na poslednú cifru prvého čiastočného delenca.`,
-   hint:D[0]>=d?`Prvá cifra ${D[0]} je väčšia alebo rovná ${d}, takže stačí jedna cifra.`:`Prvá cifra ${D[0]} je menšia ako ${d} – deliteľ sa do nej nezmestí. Pridaj ďalšiu cifru a porovnávaj znova.`};
+  if(!dec&&S.M<d)return {h:tr('Prvý čiastočný delenec','First partial dividend'),p:tr(`Delenec <b>${Nd}</b> je menší ako deliteľ <b>${d}</b>, preto vezmeme celý delenec. Klikni v zošite na jeho poslednú cifru.`,`The dividend <b>${Nd}</b> is smaller than the divisor <b>${d}</b>, so we take the whole dividend. In the exercise book, click its last digit.`),hint:tr(`Je to celé číslo ${Nd}. Deliteľ sa doň nezmestí ani raz, podiel bude 0.`,`It is the whole number ${Nd}. The divisor does not fit into it even once, so the quotient will be 0.`)};
+  if(dec&&Number(S.ip)<d)return {h:tr('Prvý čiastočný delenec','First partial dividend'),p:tr(`Celá časť delenca <b>${S.ip}</b> je menšia ako deliteľ <b>${d}</b>. Vezmeme preto celú časť – v podiele bude <b>0 celých</b>. Klikni v zošite na poslednú cifru pred desatinnou čiarkou.`,`The whole part of the dividend, <b>${S.ip}</b>, is smaller than the divisor <b>${d}</b>. So we take the entire whole part – the quotient will start with <b>0</b>. In the exercise book, click the last digit before the decimal point.`),hint:tr(`Čiastočný delenec je ${S.ip}. Deliteľ sa doň nezmestí ani raz, preto prvá cifra podielu je 0.`,`The partial dividend is ${S.ip}. The divisor does not fit into it even once, so the first digit of the quotient is 0.`)};
+  return {h:tr('Prvý čiastočný delenec','First partial dividend'),p:tr(`Delíme od najvyššieho rádu, teda zľava. Vezmi toľko prvých cifier ${dec&&S.fp?'celej časti ':''}delenca <b>${Nd}</b>, aby vzniknuté číslo bolo väčšie alebo rovné deliteľu <b>${d}</b>. V zošite klikni na poslednú cifru prvého čiastočného delenca.`,`We divide from the highest place value, that is, from the left. Take just enough of the first digits of ${dec&&S.fp?'the whole part of ':''}the dividend <b>${Nd}</b> to make a number greater than or equal to the divisor <b>${d}</b>. In the exercise book, click the last digit of the first partial dividend.`),
+   hint:D[0]>=d?tr(`Prvá cifra ${D[0]} je väčšia alebo rovná ${d}, takže stačí jedna cifra.`,`The first digit ${D[0]} is greater than or equal to ${d}, so one digit is enough.`):tr(`Prvá cifra ${D[0]} je menšia ako ${d} – deliteľ sa do nej nezmestí. Pridaj ďalšiu cifru a porovnávaj znova.`,`The first digit ${D[0]} is smaller than ${d} – the divisor does not fit into it. Add the next digit and compare again.`)};
  case 'q':
-  return {h:`Koľkokrát sa ${d} zmestí do ${s.part}?`,p:`Čiastočný delenec <b>${s.ps}</b> je zvýraznený. Zisti, koľkokrát sa deliteľ <b>${d}</b> celý zmestí do <b>${s.part}</b>. Číslo napíš do červeného políčka v podiele.`,
-   hint:(s.part<d?`${s.part} je menšie ako ${d}, deliteľ sa doň nezmestí ani raz – do podielu píšeme <b>0</b>.`:d>9?`Odhad: zakry jednotky. Koľkokrát sa ${T} zmestí do ${Math.floor(s.part/10)}? Potom over násobením – ak je súčin väčší ako ${s.part}, zmenši číslo o 1.`:`Hľadaj v násobilke čísla ${d} najväčší násobok, ktorý nie je väčší ako ${s.part}.`)+(d<100?multTable(d):'')};
+  return {h:tr(`Koľkokrát sa ${d} zmestí do ${s.part}?`,`How many times does ${d} go into ${s.part}?`),p:tr(`Čiastočný delenec <b>${s.ps}</b> je zvýraznený. Zisti, koľkokrát sa deliteľ <b>${d}</b> celý zmestí do <b>${s.part}</b>. Číslo napíš do červeného políčka v podiele.`,`The partial dividend <b>${s.ps}</b> is highlighted. Find how many whole times the divisor <b>${d}</b> goes into <b>${s.part}</b>. Write the number in the red box in the quotient.`),
+   hint:(s.part<d?tr(`${s.part} je menšie ako ${d}, deliteľ sa doň nezmestí ani raz – do podielu píšeme <b>0</b>.`,`${s.part} is smaller than ${d}, the divisor does not fit into it even once – write <b>0</b> in the quotient.`):d>9?tr(`Odhad: zakry jednotky. Koľkokrát sa ${T} zmestí do ${Math.floor(s.part/10)}? Potom over násobením – ak je súčin väčší ako ${s.part}, zmenši číslo o 1.`,`Estimate: cover the ones. How many times does ${T} go into ${Math.floor(s.part/10)}? Then check by multiplying – if the product is greater than ${s.part}, make the number 1 smaller.`):tr(`Hľadaj v násobilke čísla ${d} najväčší násobok, ktorý nie je väčší ako ${s.part}.`,`In the ${d} times table, find the largest multiple that is not greater than ${s.part}.`))+(d<100?multTable(d):'')};
  case 'prod':
-  return {h:'Prenásob cifrou podielu',p:`Vynásob cifru podielu deliteľom: <b>${s.q} · ${d} = ?</b><br>Súčin napíš do červených políčok pod čiastočný delenec ${s.ps}, jednotky pod jednotky.`,
-   hint:d>9&&d<100?`Rozlož deliteľ: ${s.q} · ${T*10} + ${s.q} · ${U}. Najprv vynásob jednotky, potom desiatky.`:`Vynásob ${s.q} · ${d}.`};
+  return {h:tr('Prenásob cifrou podielu','Multiply by the digit of the quotient'),p:tr(`Vynásob cifru podielu deliteľom: <b>${s.q} · ${d} = ?</b><br>Súčin napíš do červených políčok pod čiastočný delenec ${s.ps}, jednotky pod jednotky.`,`Multiply the digit of the quotient by the divisor: <b>${s.q} · ${d} = ?</b><br>Write the product in the red boxes under the partial dividend ${s.ps}, ones under ones.`),
+   hint:d>9&&d<100?tr(`Rozlož deliteľ: ${s.q} · ${T*10} + ${s.q} · ${U}. Najprv vynásob jednotky, potom desiatky.`,`Split the divisor: ${s.q} · ${T*10} + ${s.q} · ${U}. Multiply the ones first, then the tens.`):tr(`Vynásob ${s.q} · ${d}.`,`Multiply ${s.q} · ${d}.`)};
  case 'rem':
-  return {h:'Čiastočný zvyšok',p:`Odčítaj súčin od čiastočného delenca: <b>${s.part} − ${s.prod} = ?</b><br>Zvyšok napíš do červených políčok pod čiaru. Musí byť menší ako deliteľ ${d}.`,
-   hint:`Odčítaj odzadu: najprv jednotky, potom desiatky. Ak by zvyšok vyšiel ${d} alebo viac, cifra podielu bola príliš malá.`};
+  return {h:tr('Čiastočný zvyšok','Partial remainder'),p:tr(`Odčítaj súčin od čiastočného delenca: <b>${s.part} − ${s.prod} = ?</b><br>Zvyšok napíš do červených políčok pod čiaru. Musí byť menší ako deliteľ ${d}.`,`Subtract the product from the partial dividend: <b>${s.part} − ${s.prod} = ?</b><br>Write the remainder in the red boxes under the line. It must be smaller than the divisor ${d}.`),
+   hint:tr(`Odčítaj odzadu: najprv jednotky, potom desiatky. Ak by zvyšok vyšiel ${d} alebo viac, cifra podielu bola príliš malá.`,`Subtract from the right: first the ones, then the tens. If the remainder came out as ${d} or more, the digit of the quotient was too small.`)};
  case 'bring':{
   const t=st[ph.k],prev=st[ph.k-1],real=t.i<S.Ld;
-  if(real)return {h:'Pripíš ďalšiu cifru',p:`K zvyšku <b>${prev.rem}</b> pripíšeme nasledujúcu cifru delenca ${Nd}${t.i===cp?' – prvú cifru za desatinnou čiarkou':''}. Napíš ju do červeného políčka vedľa zvyšku.`,
-   hint:`Je to cifra na mieste ${rad(t.i)} – v delenci ju ukazuje šípka. Už použité cifry sú podčiarknuté červenou čiarkou.`};
-  return {h:'Cifry delenca sa minuli',p:`Všetky cifry delenca ${Nd} sú použité, no deliť máme na ${dm(S.n0)} a zvyšok <b>${prev.rem}</b> nie je nula. Čo pripíšeme k zvyšku? Napíš to do červeného políčka.`,
-   hint:`Za desatinnú čiarku môžeme pripísať ľubovoľne veľa núl – hodnota čísla sa nezmení (${Nd} = ${S.ip},${S.fp.padEnd(S.n0,'0')}). Preto k zvyšku pripíšeme <b>0</b>.`};}
+  if(real)return {h:tr('Pripíš ďalšiu cifru','Bring down the next digit'),p:tr(`K zvyšku <b>${prev.rem}</b> pripíšeme nasledujúcu cifru delenca ${Nd}${t.i===cp?' – prvú cifru za desatinnou čiarkou':''}. Napíš ju do červeného políčka vedľa zvyšku.`,`Next to the remainder <b>${prev.rem}</b> we bring down the next digit of the dividend ${Nd}${t.i===cp?' – the first digit after the decimal point':''}. Write it in the red box beside the remainder.`),
+   hint:tr(`Je to cifra na mieste ${rad(t.i)} – v delenci ju ukazuje šípka. Už použité cifry sú podčiarknuté červenou čiarkou.`,`It is the ${rad(t.i)} digit – the arrow points to it in the dividend. Digits already used are underlined with a short red line.`)};
+  return {h:tr('Cifry delenca sa minuli','No digits left in the dividend'),p:tr(`Všetky cifry delenca ${Nd} sú použité, no deliť máme na ${dm(S.n0)} a zvyšok <b>${prev.rem}</b> nie je nula. Čo pripíšeme k zvyšku? Napíš to do červeného políčka.`,`All the digits of the dividend ${Nd} have been used, but we are dividing to ${dm(S.n0)} and the remainder <b>${prev.rem}</b> is not zero. What do we bring down next to the remainder? Write it in the red box.`),
+   hint:tr(`Za desatinnú čiarku môžeme pripísať ľubovoľne veľa núl – hodnota čísla sa nezmení (${Nd} = ${S.ip},${S.fp.padEnd(S.n0,'0')}). Preto k zvyšku pripíšeme <b>0</b>.`,`We can add as many zeros as we like after the decimal point – the value of the number does not change (${Nd} = ${S.ip},${S.fp.padEnd(S.n0,'0')}). So we bring down <b>0</b>.`)};}
  case 'comma':{
   const t=st[ph.k];
-  return {h:'Desatinná čiarka v podiele',p:`Práve sme pripísali ${t.i<S.Ld?'prvú cifru za desatinnou čiarkou':'nulu za desatinnou čiarkou'} – sú to desatiny. Preto do podielu teraz napíšeme <b>desatinnú čiarku</b>: ďalšie cifry podielu budú desatiny, stotiny… Klikni v podiele na cifru, za ktorú patrí čiarka.`,
-   hint:'Čiarku píšeme za cifru podielu, ktorú sme vypočítali ako poslednú – za celé.'};}
+  return {h:tr('Desatinná čiarka v podiele','Decimal point in the quotient'),p:tr(`Práve sme pripísali ${t.i<S.Ld?'prvú cifru za desatinnou čiarkou':'nulu za desatinnou čiarkou'} – sú to desatiny. Preto do podielu teraz napíšeme <b>desatinnú čiarku</b>: ďalšie cifry podielu budú desatiny, stotiny… Klikni v podiele na cifru, za ktorú patrí čiarka.`,`We have just brought down ${t.i<S.Ld?'the first digit after the decimal point':'a zero after the decimal point'} – these are tenths. So now we write the <b>decimal point</b> in the quotient: the next digits of the quotient will be tenths, hundredths… In the quotient, click the digit the point belongs after.`),
+   hint:tr('Čiarku píšeme za cifru podielu, ktorú sme vypočítali ako poslednú – za celé.','The point goes after the digit of the quotient we worked out last – after the ones.')};}
  case 'result':{
   let p;
-  if(!dec)p=`Všetky cifry delenca sú použité. Posledný zvyšok <b>${r}</b> je menší ako deliteľ ${d}${r?', je to zvyšok celého delenia':' – delenie vyšlo bez zvyšku'}.<div class="big">${Nd} : ${d} = ${QD}${r?` zv. ${r}`:''}</div>`;
+  if(!dec)p=tr(`Všetky cifry delenca sú použité. Posledný zvyšok <b>${r}</b> je menší ako deliteľ ${d}${r?', je to zvyšok celého delenia':' – delenie vyšlo bez zvyšku'}.<div class="big">${Nd} : ${d} = ${QD}${r?` ${ZV()} ${r}`:''}</div>`,`All the digits of the dividend have been used. The last remainder <b>${r}</b> is smaller than the divisor ${d}${r?', so it is the remainder of the whole division':' – there is no remainder'}.<div class="big">${Nd} : ${d} = ${QD}${r?` ${ZV()} ${r}`:''}</div>`);
   else{
-   p=`<div class="big">${Nd} : ${d} = ${QD}${r?` zv. ${fmt(r,n)}`:''}</div>`;
-   if(k)p+=`Upravený príklad má rovnaký podiel ako pôvodný:<div class="big">${NN} : ${dd} = ${QD}${r?` zv. ${rr}`:''}</div>`;
-   p+=r?`Delili sme na ${dm(n)} a delenie sme zastavili. Zvyšok ${r} vznikol pri ${DRADY[n-1]||'posledných miestach'}, preto má hodnotu <b>${fmt(r,n)}</b>${k?`; pôvodné čísla sú ${f}-krát menšie, takže v pôvodnom príklade je zvyšok <b>${rr}</b>`:''}. `:'Zvyšok je 0 – delenie skončilo bez zvyšku. ';
+   p=`<div class="big">${Nd} : ${d} = ${QD}${r?` ${ZV()} ${fmt(r,n)}`:''}</div>`;
+   if(k)p+=tr(`Upravený príklad má rovnaký podiel ako pôvodný:<div class="big">${NN} : ${dd} = ${QD}${r?` ${ZV()} ${rr}`:''}</div>`,`The rewritten problem has the same quotient as the original one:<div class="big">${NN} : ${dd} = ${QD}${r?` ${ZV()} ${rr}`:''}</div>`);
+   p+=r?tr(`Delili sme na ${dm(n)} a delenie sme zastavili. Zvyšok ${r} vznikol pri ${DRADY[n-1]||'posledných miestach'}, preto má hodnotu <b>${fmt(r,n)}</b>${k?`; pôvodné čísla sú ${f}-krát menšie, takže v pôvodnom príklade je zvyšok <b>${rr}</b>`:''}. `,`We divided to ${dm(n)} and stopped. The remainder ${r} was left at the ${DRADY[n-1]||'last places'}, so its value is <b>${fmt(r,n)}</b>${k?`; the original numbers are ${f} times smaller, so the remainder in the original problem is <b>${rr}</b>`:''}. `):tr('Zvyšok je 0 – delenie skončilo bez zvyšku. ','The remainder is 0 – the division ended exactly. ');
   }
-  p+=`${k?'Skúšku urobíme s pôvodnými číslami: ':'Teraz urobíme skúšku: '}podiel vynásobíme deliteľom ${dd}${r?' a pripočítame zvyšok':''}. Musí vyjsť delenec ${NN}.`;
-  return {h:'Delenie je hotové',p,btn:'Urobiť skúšku'};}
+  p+=tr(`${k?'Skúšku urobíme s pôvodnými číslami: ':'Teraz urobíme skúšku: '}podiel vynásobíme deliteľom ${dd}${r?' a pripočítame zvyšok':''}. Musí vyjsť delenec ${NN}.`,`${k?'We check with the original numbers: ':'Now let us check: '}multiply the quotient by the divisor ${dd}${r?' and add the remainder':''}. The result must be the dividend ${NN}.`);
+  return {h:tr('Delenie je hotové','The division is done'),p,btn:tr('Urobiť skúšku','Check the result')};}
  case 'cmul':
-  return {h:'Skúška: násobenie',p:`Vynásob podiel deliteľom: <b>${QD} · ${dd} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.${sP.includes(',')?' Desatinná čiarka je v políčkach už vyznačená.':''}`,
-   hint:sc?`Násob ako prirodzené čísla a potom oddeľ sprava toľko desatinných miest, koľko majú oba činitele spolu (${n} + ${k} = ${sc}). Nuly na konci desatinnej časti nepíšeme.`:d>9&&d<100?`Rozlož: ${Q} · ${T*10} + ${Q} · ${U}.`:`Násob písomne odzadu, desiatky prenášaj do vyššieho rádu.`};
+  return {h:tr('Skúška: násobenie','Check: multiply'),p:tr(`Vynásob podiel deliteľom: <b>${QD} · ${dd} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.${sP.includes(',')?' Desatinná čiarka je v políčkach už vyznačená.':''}`,`Multiply the quotient by the divisor: <b>${QD} · ${dd} = ?</b><br>Write the result in the red boxes under the line.${sP.includes(',')?' The decimal point is already marked in the boxes.':''}`),
+   hint:sc?tr(`Násob ako prirodzené čísla a potom oddeľ sprava toľko desatinných miest, koľko majú oba činitele spolu (${n} + ${k} = ${sc}). Nuly na konci desatinnej časti nepíšeme.`,`Multiply as whole numbers and then mark off from the right as many decimal places as both factors have together (${n} + ${k} = ${sc}). We do not write zeros at the end of the decimal part.`):d>9&&d<100?tr(`Rozlož: ${Q} · ${T*10} + ${Q} · ${U}.`,`Split: ${Q} · ${T*10} + ${Q} · ${U}.`):tr(`Násob písomne odzadu, desiatky prenášaj do vyššieho rádu.`,`Use long multiplication from the right and carry the tens to the next place.`)};
  case 'cadd':
-  return {h:'Skúška: pripočítaj zvyšok',p:`K súčinu pripočítaj zvyšok: <b>${sP} + ${rr} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.`,hint:sc?'Sčítavaj desatinné čísla tak, aby bola čiarka pod čiarkou.':`Sčítaj ${sP} a ${rr}.`};
+  return {h:tr('Skúška: pripočítaj zvyšok','Check: add the remainder'),p:tr(`K súčinu pripočítaj zvyšok: <b>${sP} + ${rr} = ?</b><br>Výsledok napíš do červených políčok pod čiaru.`,`Add the remainder to the product: <b>${sP} + ${rr} = ?</b><br>Write the result in the red boxes under the line.`),hint:sc?tr('Sčítavaj desatinné čísla tak, aby bola čiarka pod čiarkou.','Add the decimals so that the points are lined up.'):tr(`Sčítaj ${sP} a ${rr}.`,`Add ${sP} and ${rr}.`)};
  case 'end':
-  return {h:'Skúška vyšla',p:`<div class="big">${QD} · ${dd}${r?` + ${rr}`:''} = ${NN} ✓</div>Výsledok skúšky sa rovná delencu, príklad je vypočítaný správne.`,btn:model==='own'?'Zadať iný príklad':'Nový príklad'};
+  return {h:tr('Skúška vyšla','The check works'),p:tr(`<div class="big">${QD} · ${dd}${r?` + ${rr}`:''} = ${NN} ✓</div>Výsledok skúšky sa rovná delencu, príklad je vypočítaný správne.`,`<div class="big">${QD} · ${dd}${r?` + ${rr}`:''} = ${NN} ✓</div>The result of the check equals the dividend, so the problem is solved correctly.`),btn:model==='own'?tr('Zadať iný príklad','Enter another problem'):tr('Nový príklad','New problem')};
  }
 }
 
 function praise(ph){
  const s=S.st[ph.k]||{},d=S.d,k=S.k,sc=SC();
- return {shiftD:()=>`Správne, ${S.dorig} · ${10**k} = ${d}.`,
-  shiftN:()=>`Správne, ${S.Norig} · ${10**k} = ${S.Nd}. Teraz delíme ${S.Nd} : ${d}.`,
-  first:()=>`Správne. Prvý čiastočný delenec je ${S.st[0].ps}.`,
-  q:()=>`Správne, ${d} sa do ${s.part} zmestí ${s.q}-krát. Cifru ${s.q} píšeme do podielu.`,
-  prod:()=>`Správne, ${s.q} · ${d} = ${s.prod}.`,
-  rem:()=>`Správne, zvyšok je ${s.rem} a je menší ako ${d}.`,
-  bring:()=>`Správne, nový čiastočný delenec je ${s.ps}.`,
-  comma:()=>'Správne, v podiele je desatinná čiarka. Ďalej počítame desatiny, stotiny…',
-  cmul:()=>`Správne, ${S.Qdisp} · ${S.dorig} = ${fmt(S.Q*d,sc)}.`,
-  cadd:()=>`Správne, ${fmt(S.Q*d,sc)} + ${fmt(S.r,sc)} = ${S.Norig}.`}[ph.t]();
+ return {shiftD:()=>tr(`Správne, ${S.dorig} · ${10**k} = ${d}.`,`Correct, ${S.dorig} · ${10**k} = ${d}.`),
+  shiftN:()=>tr(`Správne, ${S.Norig} · ${10**k} = ${S.Nd}. Teraz delíme ${S.Nd} : ${d}.`,`Correct, ${S.Norig} · ${10**k} = ${S.Nd}. Now we divide ${S.Nd} : ${d}.`),
+  first:()=>tr(`Správne. Prvý čiastočný delenec je ${S.st[0].ps}.`,`Correct. The first partial dividend is ${S.st[0].ps}.`),
+  q:()=>tr(`Správne, ${d} sa do ${s.part} zmestí ${s.q}-krát. Cifru ${s.q} píšeme do podielu.`,`Correct, ${d} goes into ${s.part} ${krat(s.q)}. Write the digit ${s.q} in the quotient.`),
+  prod:()=>tr(`Správne, ${s.q} · ${d} = ${s.prod}.`,`Correct, ${s.q} · ${d} = ${s.prod}.`),
+  rem:()=>tr(`Správne, zvyšok je ${s.rem} a je menší ako ${d}.`,`Correct, the remainder is ${s.rem}, which is smaller than ${d}.`),
+  bring:()=>tr(`Správne, nový čiastočný delenec je ${s.ps}.`,`Correct, the new partial dividend is ${s.ps}.`),
+  comma:()=>tr('Správne, v podiele je desatinná čiarka. Ďalej počítame desatiny, stotiny…','Correct, the decimal point is in the quotient. Next we work out the tenths, hundredths…'),
+  cmul:()=>tr(`Správne, ${S.Qdisp} · ${S.dorig} = ${fmt(S.Q*d,sc)}.`,`Correct, ${S.Qdisp} · ${S.dorig} = ${fmt(S.Q*d,sc)}.`),
+  cadd:()=>tr(`Správne, ${fmt(S.Q*d,sc)} + ${fmt(S.r,sc)} = ${S.Norig}.`,`Correct, ${fmt(S.Q*d,sc)} + ${fmt(S.r,sc)} = ${S.Norig}.`)}[ph.t]();
 }
 
 function wrong(ph,v){
  const s=S.st[ph.k]||{},{d,k}=S,sc=SC();
  switch(ph.t){
- case 'shiftD':return `${S.dorig} · ${10**k} nie je ${v}. Posuň čiarku o ${miest(k)} doprava.`;
- case 'shiftN':return `${S.Norig} · ${10**k} nie je ${fmt(v,S.fp.length)}. Posuň čiarku o ${miest(k)} doprava, chýbajúce miesta doplň nulami.`;
+ case 'shiftD':return tr(`${S.dorig} · ${10**k} nie je ${v}. Posuň čiarku o ${miest(k)} doprava.`,`${S.dorig} · ${10**k} is not ${v}. Move the point ${miest(k)} to the right.`);
+ case 'shiftN':return tr(`${S.Norig} · ${10**k} nie je ${fmt(v,S.fp.length)}. Posuň čiarku o ${miest(k)} doprava, chýbajúce miesta doplň nulami.`,`${S.Norig} · ${10**k} is not ${fmt(v,S.fp.length)}. Move the point ${miest(k)} to the right and fill the missing places with zeros.`);
  case 'first':
-  if(v<d)return `${v} je menšie ako ${d} – deliteľ sa doň nezmestí. Pridaj ďalšiu cifru.`;
-  return 'To je zbytočne veľa cifier. Stačí najkratší začiatok delenca, ktorý je aspoň taký veľký ako deliteľ.';
+  if(v<d)return tr(`${v} je menšie ako ${d} – deliteľ sa doň nezmestí. Pridaj ďalšiu cifru.`,`${v} is smaller than ${d} – the divisor does not fit into it. Add the next digit.`);
+  return tr('To je zbytočne veľa cifier. Stačí najkratší začiatok delenca, ktorý je aspoň taký veľký ako deliteľ.','That is more digits than you need. Take the shortest start of the dividend that is at least as large as the divisor.');
  case 'q':
-  if(v>9)return 'Cifra podielu je jedno číslo od 0 do 9.';
-  if(v*d>s.part)return `${v} · ${d} = ${v*d}, to je viac ako ${s.part}. Skús menšie číslo.`;
-  return `${v} · ${d} = ${v*d}, zvyšok by bol ${s.part-v*d}, čo nie je menej ako ${d}. Deliteľ sa zmestí viackrát – skús väčšie číslo.`;
- case 'prod':return `${s.q} · ${d} nie je ${v}. Vynásob ešte raz.`;
- case 'rem':return `${s.part} − ${s.prod} nie je ${v}. Odčítaj ešte raz.`;
- case 'bring':return s.i<S.Ld?'Pripisujeme vždy nasledujúcu cifru delenca – tú, ktorá je hneď vpravo od poslednej použitej.':'Cifry delenca sa minuli – za desatinnou čiarkou si predstavíme nuly. Pripisujeme nulu.';
- case 'comma':return 'Čiarka patrí za cifru podielu, ktorú sme vypočítali ako poslednú pred pripísaním desatín.';
- case 'cmul':return sc?`Súčin ${S.Qdisp} · ${S.dorig} nie je správny. Násob ešte raz.`:`${S.Q} · ${d} nie je ${v}. Násob ešte raz.`;
- case 'cadd':return sc?'Súčet nie je správny. Sčítaj ešte raz – čiarka pod čiarkou.':`${S.Q*d} + ${S.r} nie je ${v}. Sčítaj ešte raz.`;
+  if(v>9)return tr('Cifra podielu je jedno číslo od 0 do 9.','A digit of the quotient is a single number from 0 to 9.');
+  if(v*d>s.part)return tr(`${v} · ${d} = ${v*d}, to je viac ako ${s.part}. Skús menšie číslo.`,`${v} · ${d} = ${v*d}, which is more than ${s.part}. Try a smaller number.`);
+  return tr(`${v} · ${d} = ${v*d}, zvyšok by bol ${s.part-v*d}, čo nie je menej ako ${d}. Deliteľ sa zmestí viackrát – skús väčšie číslo.`,`${v} · ${d} = ${v*d}, the remainder would be ${s.part-v*d}, which is not less than ${d}. The divisor fits in more times – try a larger number.`);
+ case 'prod':return tr(`${s.q} · ${d} nie je ${v}. Vynásob ešte raz.`,`${s.q} · ${d} is not ${v}. Multiply again.`);
+ case 'rem':return tr(`${s.part} − ${s.prod} nie je ${v}. Odčítaj ešte raz.`,`${s.part} − ${s.prod} is not ${v}. Subtract again.`);
+ case 'bring':return s.i<S.Ld?tr('Pripisujeme vždy nasledujúcu cifru delenca – tú, ktorá je hneď vpravo od poslednej použitej.','We always bring down the next digit of the dividend – the one just to the right of the last digit used.'):tr('Cifry delenca sa minuli – za desatinnou čiarkou si predstavíme nuly. Pripisujeme nulu.','There are no digits left in the dividend – imagine zeros after the decimal point. We bring down a zero.');
+ case 'comma':return tr('Čiarka patrí za cifru podielu, ktorú sme vypočítali ako poslednú pred pripísaním desatín.','The point belongs after the digit of the quotient we worked out last before bringing down the tenths.');
+ case 'cmul':return sc?tr(`Súčin ${S.Qdisp} · ${S.dorig} nie je správny. Násob ešte raz.`,`The product ${S.Qdisp} · ${S.dorig} is not correct. Multiply again.`):tr(`${S.Q} · ${d} nie je ${v}. Násob ešte raz.`,`${S.Q} · ${d} is not ${v}. Multiply again.`);
+ case 'cadd':return sc?tr('Súčet nie je správny. Sčítaj ešte raz – čiarka pod čiarkou.','The sum is not correct. Add again – line up the decimal points.'):tr(`${S.Q*d} + ${S.r} nie je ${v}. Sčítaj ešte raz.`,`${S.Q*d} + ${S.r} is not ${v}. Add again.`);
  }
 }
 
@@ -361,10 +361,10 @@ function sheet(){
  if(k){
   const put=(c0,s,h)=>{let c=c0;for(const ch of s){if(ch===','){C[C.length-1].cl+=' cm';continue}C.push({r:1,c:c++,t:ch,cl:h?'hl':'',sp:1,o:1})}return c};
   let c=put(2,S.Norig,now('shiftN'));
-  C.push({r:1,c,t:':',cl:'op',sp:1,o:1});
+  C.push({r:1,c,t:tr(':','÷'),cl:'op',sp:1,o:1});
   c=put(c+1,S.dorig,now('shiftD'));
-  const txt=reached?`= ${S.Qdisp}${S.r?' zv. '+fmt(S.r,S.n+k):''}`:done('shiftD')?`(oboje · ${10**k})`:'';
-  if(txt)C.push({r:1,c,t:txt,cl:'zv'+(reached?'':' sh'),sp:2,o:1});
+  const txt=reached?`= ${S.Qdisp}${S.r?` ${ZV()} `+fmt(S.r,S.n+k):''}`:done('shiftD')?tr(`(oboje · ${10**k})`,`(both · ${10**k})`):'';
+  if(txt)C.push({r:1,c,t:zn(txt),cl:'zv'+(reached?'':' sh'),sp:2,o:1});
  }
  const shD=!k||done('shiftD'),shN=!k||done('shiftN'),cmc=(i)=>fp&&i===cp-1?' cm':'';
  if(shN)for(let i=0;i<Ld;i++){
@@ -373,18 +373,18 @@ function sheet(){
   if(bk>0&&done('bring',bk))cl='tick';
   if(bk>0&&now('bring',bk)&&S.hint)cl='arr';
   if(lastNew&&lastNew.t==='shiftN')cl+=' new';
-  if(now('first'))add(1,col(i),`<button type="button" class="pk" data-i="${i}" aria-label="cifra ${x}">${x}</button>`,'pc'+cmc(i));
+  if(now('first'))add(1,col(i),`<button type="button" class="pk" data-i="${i}" aria-label="${tr('cifra','digit')} ${x}">${x}</button>`,'pc'+cmc(i));
   else add(1,col(i),x,cl+cmc(i));
  }
  else if(now('shiftN'))for(let i=0;i<Ld;i++)add(1,col(i),CI,'tg'+cmc(i));
- add(1,Ld+2,':','op');
+ add(1,Ld+2,tr(':','÷'),'op');
  if(shD)num(1,Ld+2+m,ds,isNew('shiftD'));else if(now('shiftD'))tgt(1,Ld+2+m,m);
  add(1,Ld+3+m,'=','op');
  const commaDone=S.commaQ>=0&&done('comma');
  st.forEach((s,x)=>{
   const qcm=commaDone&&x===S.commaQ?' cm':'';
   if(done('q',x)){
-   if(now('comma'))add(1,Qs+x,`<button type="button" class="pk" data-q="${x}" aria-label="za cifru ${s.q}">${s.q}</button>`,'pc');
+   if(now('comma'))add(1,Qs+x,`<button type="button" class="pk" data-q="${x}" aria-label="${tr('za cifru','after the digit')} ${s.q}">${s.q}</button>`,'pc');
    else add(1,Qs+x,s.q,isNew('q',x)+qcm);
   }else if(now('q',x))tgt(1,Qs+x,1);
   const pr=2+2*x,rr=3+2*x,ps=String(s.prod),rs=String(s.rem),e=col(s.i);
@@ -399,7 +399,7 @@ function sheet(){
   if(now('bring',x+1))mark(rr,e-rs.length+1,e);
   if(now('comma',x+1))mark(rr,e+1,e+1);
  });
- if(S.r&&reached)add(1,Qs+st.length,'zv. '+(S.dec?fmt(S.r,S.n):S.r),'zv',3);
+ if(S.r&&reached)add(1,Qs+st.length,zn(ZV()+' '+(S.dec?fmt(S.r,S.n):S.r)),'zv',3);
  if(S.n>0&&shN){const mr=Math.max(...C.filter(c=>!c.o).map(c=>c.r));C.push({r:1,c:col(cp-1),t:'',cl:'vl',sp:1,rs:mr})}
  return C.map(c=>`<div class="${c.cl}${!c.o&&!c.rs&&hl.has(c.r+','+c.c)?' hl':''}" style="grid-row:${c.r+(c.o?0:R0)}${c.rs?' / span '+c.rs:''};grid-column:${c.c}${c.sp>1?' / span '+c.sp:''}">${c.t}</div>`).join('');
 }
@@ -414,7 +414,7 @@ function checkSheet(){
  const add=(row,c,t,cl='',sp=1)=>C.push(`<div class="${cl}" style="grid-row:${row};grid-column:${c}${sp>1?' / span '+sp:''}">${t}</div>`);
  const place=(row,s,cl='',t=false)=>{const [a,b]=sp2(s),st0=2+I-a.length;[...(a+b)].forEach((x,j)=>add(row,st0+j,t?CI:x,(t?'tg':cl)+(b&&j===a.length-1?' cm':'')))};
  const hlq=cur.t==='cmul'?'hl':'';
- place(1,sQ,hlq);add(2,1,'·','op');place(2,sD,hlq);add(2,1,'','ln',W);
+ place(1,sQ,hlq);add(2,1,zn('·'),'op');place(2,sD,hlq);add(2,1,'','ln',W);
  if(cur.t==='cmul')place(3,sP,'',true);
  else{
   place(3,sP,cur.t==='cadd'?'hl':'');
@@ -422,41 +422,41 @@ function checkSheet(){
    add(4,1,'+','op');place(4,sR,cur.t==='cadd'?'hl':'');add(4,1,'','ln',W);
    if(cur.t==='cadd')place(5,sN,'',true);else place(5,sN);
   }
-  if(cur.t==='end'){const row=r?5:3;add(row,W+1,'✓','ok');add(row,W+2,'= delenec','note',5)}
+  if(cur.t==='end'){const row=r?5:3;add(row,W+1,'✓','ok');add(row,W+2,tr('= delenec','= dividend'),'note',5)}
  }
  return C.join('');
 }
 
 function render(){
  const ph=S.P[S.pi],q=question(ph);
- $('#ttl').textContent=`Príklad: ${S.Norig} : ${S.dorig}`+(S.dec?` · deliť na ${dm(S.n0)}`:'');
+ $('#ttl').textContent=zn(tr('Príklad: ','Problem: ')+`${S.Norig} : ${S.dorig}`+(S.dec?tr(' · deliť na ',' – to ')+dm(S.n0):''));
  $('#sheet').innerHTML=sheet();
  const chk=S.pi>=S.P.findIndex(p=>p.t==='cmul');
  $('#check').innerHTML=chk?checkSheet():'';
  $('#ckl').style.display=chk?'':'none';
  $('#chips').innerHTML=CHIPS.filter(c=>S.P.some(p=>c[1].includes(p.t))).map(c=>`<li class="${c[1].includes(ph.t)?'on':''}">${c[0]}</li>`).join('');
  $('#prog').style.width=(100*S.pi/(S.P.length-1))+'%';
- $('#qh').textContent=q.h;
- $('#qp').innerHTML=q.p;
+ $('#qh').textContent=zn(q.h);
+ $('#qp').innerHTML=zn(q.p);
  const info=!!q.btn;
  $('#ib').style.display=info?'':'none';
  $('#cont').textContent=q.btn||'';
- $('#hint').innerHTML=q.hint||'';
+ $('#hint').innerHTML=zn(q.hint||'');
  $('#hint').classList.toggle('on',S.hint&&!!q.hint);
  $('#hb').style.display=$('#sb').style.display=info?'none':'';
  $('#ab').style.display=ph.t==='end'?'none':'';
  $('#ub').disabled=S.pi===0;
- $('#stat').textContent=`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`;
+ $('#stat').textContent=tr(`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`,`Mistakes: ${S.err} | answers shown: ${S.shown}`);
 }
 
-function fb(t,c){const f=$('#fb');f.textContent=t;f.className=c||''}
+function fb(t,c){const f=$('#fb');f.textContent=zn(t);f.className=c||''}
 function focusIn(){const el=$('.paper .ci')||$('.paper .pk')||($('#ib').style.display!=='none'?$('#cont'):null);if(el)el.focus({preventScroll:true})}
 function bad(msg){
  S.err++;fb(msg,'bad');
  const cs=[...document.querySelectorAll('.paper .ci')];
  cs.forEach(c=>{c.value='';const p=c.parentNode;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')});
  if(cs[0])cs[0].focus({preventScroll:true});
- $('#stat').textContent=`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`;
+ $('#stat').textContent=tr(`Chyby: ${S.err} · ukázané odpovede: ${S.shown}`,`Mistakes: ${S.err} | answers shown: ${S.shown}`);
 }
 function submit(v){
  const ph=S.P[S.pi];
@@ -474,14 +474,14 @@ function newEx(){
 function setModel(id){
  model=id;
  $('#branch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===branch));
- $('#models').innerHTML=MODELS[branch].map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===model}">${x[1]}</button>`).join('');
+ $('#models').innerHTML=MODELS[branch].map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===model}">${tr(...x[1])}</button>`).join('');
  const own=model==='own';
  $('#own').classList.toggle('on',own);
  $('#remw').style.display=branch===1&&!own?'':'none';
  $('#dpw').style.display=branch===2?'':'none';
  $('#newb').style.display=own?'none':'';
- $('#cn').placeholder=branch===1?'napr. 7385':'napr. 45,6';
- $('#cd').placeholder=branch===1?'napr. 23':'napr. 1,2 alebo 4';
+ $('#cn').placeholder=branch===1?tr('napr. 7385','e.g. 7385'):tr('napr. 45,6','e.g. 45.6');
+ $('#cd').placeholder=branch===1?tr('napr. 23','e.g. 23'):tr('napr. 1,2 alebo 4','e.g. 1.2 or 4');
  $('#cn').inputMode=$('#cd').inputMode=branch===1?'numeric':'decimal';
 }
 
@@ -496,20 +496,20 @@ $('#own').addEventListener('submit',e=>{
  const pn=s=>{s=s.replace('.',',');if(!/^\d+(,\d+)?$/.test(s))return null;const [i,f='']=s.split(',');return [i,f.replace(/0+$/,'')]};
  const A=pn(a),B=pn(b);
  if(branch===1){
-  if(!/^\d+$/.test(a)||!/^\d+$/.test(b)){err.textContent='Zadaj prirodzené čísla (iba cifry). Desatinné čísla nájdeš vo voľbe 2.';return}
+  if(!/^\d+$/.test(a)||!/^\d+$/.test(b)){err.textContent=tr('Zadaj prirodzené čísla (iba cifry). Desatinné čísla nájdeš vo voľbe 2.','Enter whole numbers (digits only). For decimals, use option 2.');return}
   const N=Number(a),d=Number(b);
-  if(N<1||d<1){err.textContent='Delenec aj deliteľ musia byť prirodzené čísla (aspoň 1). Nulou deliť nemožno.';return}
-  if(String(N).length>9){err.textContent='Delenec môže mať najviac 9 cifier.';return}
-  if(String(d).length>4){err.textContent='Deliteľ môže mať najviac 4 cifry.';return}
+  if(N<1||d<1){err.textContent=tr('Delenec aj deliteľ musia byť prirodzené čísla (aspoň 1). Nulou deliť nemožno.','The dividend and the divisor must both be whole numbers (at least 1). You cannot divide by zero.');return}
+  if(String(N).length>9){err.textContent=tr('Delenec môže mať najviac 9 cifier.','The dividend can have at most 9 digits.');return}
+  if(String(d).length>4){err.textContent=tr('Deliteľ môže mať najviac 4 cifry.','The divisor can have at most 4 digits.');return}
   err.textContent='';start({Nsc:N,jo:0,dsc:d,kd:0,n:0,dec:false});return;
  }
- if(!A||!B){err.textContent='Zadaj čísla – iba cifry, prípadne desatinnú čiarku (napr. 45,6).';return}
- if(A[1].length>4||B[1].length>3){err.textContent='Delenec môže mať najviac 4 a deliteľ najviac 3 desatinné miesta.';return}
+ if(!A||!B){err.textContent=tr('Zadaj čísla – iba cifry, prípadne desatinnú čiarku (napr. 45,6).','Enter numbers – digits only, with a decimal point if needed (e.g. 45.6).');return}
+ if(A[1].length>4||B[1].length>3){err.textContent=tr('Delenec môže mať najviac 4 a deliteľ najviac 3 desatinné miesta.','The dividend can have at most 4 decimal places and the divisor at most 3.');return}
  const sp={Nsc:Number(A[0]+A[1]),jo:A[1].length,dsc:Number(B[0]+B[1]),kd:B[1].length,n:+$('#dp').value,dec:true};
- if(sp.dsc<1){err.textContent='Nulou deliť nemožno.';return}
- if(sp.Nsc<1){err.textContent='Delenec musí byť väčší ako 0.';return}
- if(String(sp.dsc).length>4){err.textContent='Deliteľ môže mať po posunutí čiarky najviac 4 cifry.';return}
- if(String(scaled(sp).M).length>10){err.textContent='Príklad je príliš dlhý – zadaj menšie čísla alebo menej desatinných miest.';return}
+ if(sp.dsc<1){err.textContent=tr('Nulou deliť nemožno.','You cannot divide by zero.');return}
+ if(sp.Nsc<1){err.textContent=tr('Delenec musí byť väčší ako 0.','The dividend must be greater than 0.');return}
+ if(String(sp.dsc).length>4){err.textContent=tr('Deliteľ môže mať po posunutí čiarky najviac 4 cifry.','After moving the decimal point, the divisor can have at most 4 digits.');return}
+ if(String(scaled(sp).M).length>10){err.textContent=tr('Príklad je príliš dlhý – zadaj menšie čísla alebo menej desatinných miest.','The problem is too long – enter smaller numbers or fewer decimal places.');return}
  err.textContent='';start(sp);
 });
 const paper=$('.paper');
@@ -529,40 +529,40 @@ paper.addEventListener('keydown',e=>{
  if(e.key==='Backspace'&&!c.value&&i>0){e.preventDefault();cs[i-1].value='';cs[i-1].focus()}
  else if(e.key==='ArrowLeft'&&i>0){e.preventDefault();cs[i-1].focus()}
  else if(e.key==='ArrowRight'&&i<cs.length-1){e.preventDefault();cs[i+1].focus()}
- else if(e.key==='Enter'){e.preventDefault();if(cs.every(x=>x.value))submit(cs.map(x=>x.value).join(''));else fb('Doplň všetky červené políčka.','bad')}
+ else if(e.key==='Enter'){e.preventDefault();if(cs.every(x=>x.value))submit(cs.map(x=>x.value).join(''));else fb(tr('Doplň všetky červené políčka.','Fill in all the red boxes.'),'bad')}
 });
 paper.addEventListener('focusin',e=>{if(e.target.classList.contains('ci'))e.target.select()});
 paper.addEventListener('click',e=>{
  const b=e.target.closest('.pk');if(!b)return;
  if(b.dataset.q!==undefined){submit(b.dataset.q);return}
  const i=+b.dataset.i;
- if(S.dec&&i>S.cp-1){bad('Prvý čiastočný delenec berieme len z celej časti – pred desatinnou čiarkou.');return}
+ if(S.dec&&i>S.cp-1){bad(tr('Prvý čiastočný delenec berieme len z celej časti – pred desatinnou čiarkou.','We take the first partial dividend only from the whole part – before the decimal point.'));return}
  paper.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',+x.dataset.i<=i));
  submit(String(Number(S.Ds.slice(0,i+1))));
  if(S.P[S.pi].t==='first')paper.querySelectorAll('.pk').forEach(x=>x.classList.remove('sel'));
 });
 $('#cont').addEventListener('click',()=>{if(S.P[S.pi].t==='end')newEx();else{fb('');next()}});
 $('#hb').addEventListener('click',()=>{if(!S.hint)S.hints++;S.hint=true;render();focusIn()});
-$('#sb').addEventListener('click',()=>{const ph=S.P[S.pi];S.shown++;const t=praise(ph).replace(/^Správne[,.]? ?/,'');fb(`Odpoveď: ${disp(ph)}. ${t[0].toUpperCase()+t.slice(1)}`,'');next()});
+$('#sb').addEventListener('click',()=>{const ph=S.P[S.pi];S.shown++;const t=praise(ph).replace(/^(Správne|Correct)[,.]? ?/,'');fb(tr(`Odpoveď: ${disp(ph)}. ${t[0].toUpperCase()+t.slice(1)}`,`Answer: ${disp(ph)}. ${t[0].toUpperCase()+t.slice(1)}`),'');next()});
 $('#ub').addEventListener('click',()=>{if(S.pi>0){S.pi--;S.hint=false;fb('');render();focusIn()}});
-$('#ab').addEventListener('click',()=>{S.logged=true;S.pi=S.P.length-1;S.hint=false;fb('Celý postup je zapísaný v zošite.','');render()});
+$('#ab').addEventListener('click',()=>{S.logged=true;S.pi=S.P.length-1;S.hint=false;fb(tr('Celý postup je zapísaný v zošite.','The whole solution is written in the exercise book.'),'');render()});
 
-window.claude?.hot?.snapshot?.(()=>S&&{branch,model,sp:S.sp,pi:S.pi,err:S.err,shown:S.shown,rem:$('#rem').value,dp:$('#dp').value});
+const snimka=()=>S&&{branch,model,sp:S.sp,pi:S.pi,err:S.err,shown:S.shown,hints:S.hints,logged:S.logged,rem:$('#rem').value,dp:$('#dp').value,cn:$('#cn').value,cd:$('#cd').value};window.claude?.hot?.snapshot?.(snimka);JAZYK.drz('app',snimka);
 function boot(data){
  const h=data||{};
  if(h.rem)$('#rem').value=h.rem;
  if(h.dp)$('#dp').value=h.dp;
  branch=h.branch===2?2:1;
  setModel(h.model&&MODELS[branch].some(x=>x[0]===h.model)?h.model:MODELS[branch][1][0]);
- if(h.sp){S=build(h.sp);S.pi=Math.min(h.pi||0,S.P.length-1);S.err=h.err||0;S.shown=h.shown||0;render()}
+ if(h.sp){S=build(h.sp);S.pi=Math.min(h.pi||0,S.P.length-1);S.err=h.err||0;S.shown=h.shown||0;S.hints=h.hints||0;S.logged=!!h.logged;$('#cn').value=h.cn||'';$('#cd').value=h.cd||'';render()}
  else newEx();
 }
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(JAZYK.stav('app')??window.claude?.hot?.data??{});
 
 /* ---------- preskúšanie ---------- */
 const NAT=MODELS[1].filter(x=>x[2]),DEC=MODELS[2].filter(x=>x[0]!=='own');
 window.MAT?.app({
- id:'delenie',name:'Delenie',levels:['Ľahká','Stredná','Ťažká'],
+ id:'delenie',name:['Delenie','Division'],levels:[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],
  types:[...NAT,...DEC].map(([id,name])=>({id,name})),
  grad:[['2-1',0],['3-1',0],['3-1',1],['4-1',1],['3-2',0],['4-2',0],['4-2',1],['pp',0],['dp',1],['dd',1]],
  /* prirodzené: ľahká bez zvyšku a s malým deliteľom, stredná so zvyškom, ťažká so zvyškom a veľkým deliteľom;
@@ -583,9 +583,9 @@ window.MAT?.app({
   return nat?genNat(nat[2],nat[3],l?'yes':'none'):{Nsc:25,jo:0,dsc:4,kd:0,n:2,dec:true};
  },
  ask(t,sp){
-  const b=build(sp),q=`${b.Norig} : ${b.dorig}`,zv=!sp.dec&&b.r>0,sol=sp.dec?fmt(b.Q,b.n):b.Q+(zv?` zv. ${b.r}`:'');
-  return{task:sp.dec?'Vypočítaj podiel. Delenie vyjde bez zvyšku.':zv?'Vypočítaj podiel a zvyšok.':'Vypočítaj podiel. Delenie vyjde bez zvyšku.',
-   q:q+' =',f:zv?[{kind:'num',a:'Podiel'},{kind:'num',l:'zv.',a:'Zvyšok'}]:[{kind:'num',a:'Podiel'}],sol,full:`${q} = ${sol}`};
+  const b=build(sp),q=zn(`${b.Norig} : ${b.dorig}`),zv=!sp.dec&&b.r>0,sol=zn(sp.dec?fmt(b.Q,b.n):b.Q+(zv?` ${ZV()} ${b.r}`:''));
+  return{task:sp.dec?tr('Vypočítaj podiel. Delenie vyjde bez zvyšku.','Find the quotient. There is no remainder.'):zv?tr('Vypočítaj podiel a zvyšok.','Find the quotient and the remainder.'):tr('Vypočítaj podiel. Delenie vyjde bez zvyšku.','Find the quotient. There is no remainder.'),
+   q:q+' =',f:zv?[{kind:'num',a:tr('Podiel','Quotient')},{kind:'num',l:ZV(),a:tr('Zvyšok','Remainder')}]:[{kind:'num',a:tr('Podiel','Quotient')}],sol,full:`${q} = ${sol}`};
  },
  check(t,sp,v){
   const b=build(sp),x=v.map(s=>MAT.num(s));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rovnice na váhach</title>
+<title data-en="Equations on a balance scale">Rovnice na váhach</title>
 <meta name="claude:search" content="Interaktívna aplikácia na riešenie lineárnych rovníc pomocou rovnoramenných váh. Žiak pridáva a odoberá závažia, kocky x a balóny, násobí a delí obsah misiek a pozoruje, či váhy ostanú v rovnováhe. Obsahuje databázu rovníc v náročnostiach A až F vrátane zátvoriek, voľbu celočíselného alebo desatinného koreňa a zadanie vlastnej rovnice. Podobá sa školskej pomôcke váhový model rovnice.">
 <meta name="theme-color" content="#2340d0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,20 +114,20 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
 <body>
 <header>
  <div class="hd">
-  <div class="mt-bar"><a class="home" href="index.html">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test">Preskúšať sa</button><button type="button" data-mat="end">Ukončiť učenie</button></div>
-  <h1>Rovnice na váhach</h1>
-  <div class="row" id="lv" role="group" aria-label="Náročnosť"></div>
+  <div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+  <h1 data-en="Equations on a balance scale">Rovnice na váhach</h1>
+  <div class="row" id="lv" role="group" aria-label="Náročnosť" data-en-aria-label="Difficulty"></div>
   <div class="row sub">
    <span id="ldesc"></span>
-   <div class="row" id="rtw" role="group" aria-label="Typ koreňa">
-    <button id="rtI" type="button">Celočíselný koreň</button>
-    <button id="rtD" type="button">Desatinný / zlomok</button>
+   <div class="row" id="rtw" role="group" aria-label="Typ koreňa" data-en-aria-label="Type of solution">
+    <button id="rtI" type="button" data-en="Whole-number solution">Celočíselný koreň</button>
+    <button id="rtD" type="button" data-en="Decimal / fraction">Desatinný / zlomok</button>
    </div>
   </div>
-  <div class="row" id="nums" role="group" aria-label="Rovnice v databáze"></div>
+  <div class="row" id="nums" role="group" aria-label="Rovnice v databáze" data-en-aria-label="Equations in the database"></div>
   <form class="row" id="cf" hidden>
-   <input id="cin" autocomplete="off" spellcheck="false" placeholder="napr. 3(x − 2) + 4 = 2x + 7" aria-label="Vlastná rovnica">
-   <button type="submit">Riešiť na váhach</button>
+   <input id="cin" autocomplete="off" spellcheck="false" placeholder="napr. 3(x − 2) + 4 = 2x + 7" data-en-placeholder="e.g. 3(x − 2) + 4 = 2x + 7" aria-label="Vlastná rovnica" data-en-aria-label="Your own equation">
+   <button type="submit" data-en="Solve on the scale">Riešiť na váhach</button>
    <span id="cerr" role="alert"></span>
   </form>
  </div>
@@ -136,7 +136,7 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
  <section class="stage">
   <div id="eq" class="eq" aria-live="polite"></div>
   <div id="msg" class="msg info"></div>
-  <svg id="sc" viewBox="0 0 900 505" role="img" aria-label="Rovnoramenné váhy">
+  <svg id="sc" viewBox="0 0 900 505" role="img" aria-label="Rovnoramenné váhy" data-en-aria-label="Balance scale">
    <defs>
     <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#c08a12"/></linearGradient>
     <linearGradient id="gp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b07d0e"/><stop offset=".45" stop-color="#f6d77a"/><stop offset="1" stop-color="#a87810"/></linearGradient>
@@ -154,46 +154,46 @@ ol#hist{margin:0;padding:0 0 0 1.6em;max-height:340px;overflow:auto;display:grid
    </g>
    <circle cx="450" cy="120" r="13" fill="url(#gb)" stroke="#9b7414" stroke-width="2"/>
    <circle cx="450" cy="120" r="4" fill="#9b7414"/>
-   <g id="pL"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cL"></g><text class="pl" y="54">ľavá strana</text></g>
-   <g id="pR"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cR"></g><text class="pl" y="54">pravá strana</text></g>
+   <g id="pL"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cL"></g><text class="pl" y="54" data-en="left side">ľavá strana</text></g>
+   <g id="pR"><path class="cord" d="M-124,0 L0,-250 L124,0"/><circle cx="0" cy="-250" r="5" fill="#9b7414"/><path class="dish" d="M-132,0 H132 Q122,26 0,28 Q-122,26 -132,0Z"/><g id="cR"></g><text class="pl" y="54" data-en="right side">pravá strana</text></g>
   </svg>
-  <div class="tray" id="tray" aria-label="Zásobník predmetov"></div>
-  <p class="help">Potiahni predmet zo zásobníka na misku, alebo ho ťukni – pridá sa na stranu zvolenú vpravo. Ťuknutím na predmet na miske ho odoberieš. Modrá kocka je neznáma x, sivé závažia sú kladné čísla, červené balóny ťahajú misku nahor (záporné čísla), fialové balóny sú −x. Vrecko predstavuje zátvorku.</p>
+  <div class="tray" id="tray" aria-label="Zásobník predmetov" data-en-aria-label="Tray of objects"></div>
+  <p class="help" data-en="Drag an object from the tray onto a pan, or tap it to add it to the side chosen on the right. Tap an object on a pan to remove it. The blue cube is the unknown x, grey weights are positive numbers, red balloons pull the pan up (negative numbers), purple balloons are −x. A bag stands for brackets.">Potiahni predmet zo zásobníka na misku, alebo ho ťukni – pridá sa na stranu zvolenú vpravo. Ťuknutím na predmet na miske ho odoberieš. Modrá kocka je neznáma x, sivé závažia sú kladné čísla, červené balóny ťahajú misku nahor (záporné čísla), fialové balóny sú −x. Vrecko predstavuje zátvorku.</p>
  </section>
  <aside class="panel">
   <div class="box">
-   <h2>Ekvivalentné úpravy</h2>
-   <div class="seg" role="group" aria-label="Strana váh">
-    <button id="tL" type="button">Ľavá</button><button id="tB" type="button">Obe strany</button><button id="tR" type="button">Pravá</button>
+   <h2 data-en="Balancing steps">Ekvivalentné úpravy</h2>
+   <div class="seg" role="group" aria-label="Strana váh" data-en-aria-label="Side of the scale">
+    <button id="tL" type="button" data-en="Left">Ľavá</button><button id="tB" type="button" data-en="Both sides">Obe strany</button><button id="tR" type="button" data-en="Right">Pravá</button>
    </div>
-   <label for="val">Číslo alebo výraz (napr. 3, −2, 0,5, 3/4, x, 2x)</label>
+   <label for="val" data-en="Number or expression (e.g. 3, −2, 0.5, 3/4, x, 2x)">Číslo alebo výraz (napr. 3, −2, 0,5, 3/4, x, 2x)</label>
    <input id="val" value="1" autocomplete="off" spellcheck="false">
    <div class="quick" id="quick"></div>
    <div class="ops" id="ops">
-    <button type="button" data-o="+"><b>+</b><small>pridať</small></button>
-    <button type="button" data-o="-"><b>−</b><small>odobrať</small></button>
-    <button type="button" data-o="*"><b>·</b><small>násobiť</small></button>
-    <button type="button" data-o="/"><b>:</b><small>deliť</small></button>
+    <button type="button" data-o="+"><b>+</b><small data-en="add">pridať</small></button>
+    <button type="button" data-o="-"><b>−</b><small data-en="remove">odobrať</small></button>
+    <button type="button" data-o="*"><b data-en="×">·</b><small data-en="multiply">násobiť</small></button>
+    <button type="button" data-o="/"><b data-en="÷">:</b><small data-en="divide">deliť</small></button>
    </div>
-   <div class="row"><button type="button" id="exp">Roznásobiť zátvorky</button><button type="button" id="hint">Nápoveda</button></div>
-   <div class="row"><button type="button" id="und">Späť</button><button type="button" id="rst">Od začiatku</button><button type="button" id="nxt">Ďalšia rovnica</button></div>
+   <div class="row"><button type="button" id="exp" data-en="Expand brackets">Roznásobiť zátvorky</button><button type="button" id="hint" data-en="Hint">Nápoveda</button></div>
+   <div class="row"><button type="button" id="und" data-en="Undo">Späť</button><button type="button" id="rst" data-en="Start over">Od začiatku</button><button type="button" id="nxt" data-en="Next equation">Ďalšia rovnica</button></div>
   </div>
   <div class="box">
-   <h2>Postup riešenia</h2>
+   <h2 data-en="Solution steps">Postup riešenia</h2>
    <ol id="hist"></ol>
   </div>
   <div class="box">
-   <h2>Zobrazenie čísel</h2>
-   <div class="seg two" role="group" aria-label="Zobrazenie čísel">
-    <button id="nD" type="button">Desatinné 0,5</button><button id="nF" type="button">Zlomky 1/2</button>
+   <h2 data-en="Number format">Zobrazenie čísel</h2>
+   <div class="seg two" role="group" aria-label="Zobrazenie čísel" data-en-aria-label="Number format">
+    <button id="nD" type="button" data-en="Decimals 0.5">Desatinné 0,5</button><button id="nF" type="button" data-en="Fractions 1/2">Zlomky 1/2</button>
    </div>
   </div>
  </aside>
 </main>
-<script src="preskusanie.js"></script>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),{tr,zn}=JAZYK;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clone=o=>JSON.parse(JSON.stringify(o));
 
@@ -205,7 +205,7 @@ const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>F(-a.n,a.d),sub=(a,b)=>add(a,
 const mul=(a,b)=>F(a.n*b.n,a.d*b.d),dvd=(a,b)=>F(a.n*b.d,a.d*b.n);
 const isZ=a=>a.n===0,eqF=(a,b)=>a.n===b.n&&a.d===b.d,abs=a=>F(Math.abs(a.n),a.d),val=a=>a.n/a.d;
 const termin=d=>{while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1};
-const decS=f=>{let d=f.d,a=0,b=0;while(d%2===0){d/=2;a++}while(d%5===0){d/=5;b++}return (f.n/f.d).toFixed(Math.max(a,b)).replace('.',',')};
+const decS=f=>{let d=f.d,a=0,b=0;while(d%2===0){d/=2;a++}while(d%5===0){d/=5;b++}return (f.n/f.d).toFixed(Math.max(a,b)).replace('.',tr(',','.'))};
 const fromDec=s=>{s=s.replace(',','.');const[a,b='']=s.split('.');return F(parseInt((a||'0')+b,10),10**b.length)};
 
 /* ---------- databáza rovníc ---------- */
@@ -238,7 +238,7 @@ const MORE={
     d:['4(x - 1) = 6','2(x + 3) = 5x + 1','3(x + 2) = 5(x - 1)','(2x + 1)/4 = 2','5(x - 2) - 3(x - 1) = 2','0.5(x + 3) = 2.25','9 - 2(x + 1) = x','4(x - 0.5) = 2x + 3']}
 };
 for(const l in MORE)for(const r in MORE[l])DB[l][r].push(...MORE[l][r]);
-const LV={A:'A – jedna úprava: x + b = c',B:'B – dve úpravy: ax + b = c',C:'C – neznáma na oboch stranách',D:'D – záporné čísla (balóny)',E:'E – zlomky a desatinné koeficienty',F:'F – rovnice so zátvorkami',U:'Vlastná rovnica – napíš ju a rieš na váhach'};
+const LV={A:['A – jedna úprava: x + b = c','A – one step: x + b = c'],B:['B – dve úpravy: ax + b = c','B – two steps: ax + b = c'],C:['C – neznáma na oboch stranách','C – unknown on both sides'],D:['D – záporné čísla (balóny)','D – negative numbers (balloons)'],E:['E – zlomky a desatinné koeficienty','E – fraction and decimal coefficients'],F:['F – rovnice so zátvorkami','F – equations with brackets'],U:['Vlastná rovnica – napíš ju a rieš na váhach','Your own equation – type it in and solve it on the scale']};
 
 /* ---------- parser ---------- */
 function tok(s){
@@ -249,14 +249,14 @@ function tok(s){
   if(m){t.push({t:'n',v:fromDec(m[0]),s:m[0]});i+=m[0].length;continue}
   const ch=s[i];
   if('x+-*/()'.includes(ch)){t.push({t:ch,s:ch});i++;continue}
-  throw Error('Neznámy znak „'+ch+'“. Používaj čísla, x, + − · : / a zátvorky.');
+  throw Error(tr('Neznámy znak „'+ch+'“. Používaj čísla, x, + − · : / a zátvorky.','Unknown character “'+ch+'”. Use numbers, x, + − × ÷ / and brackets.'));
  }
  return t;
 }
 function parseSideStr(str){
- const T=tok(str);if(!T.length)throw Error('Jedna strana rovnice je prázdna.');
+ const T=tok(str);if(!T.length)throw Error(tr('Jedna strana rovnice je prázdna.','One side of the equation is empty.'));
  let p=0;const pk=()=>T[p];
- const NL='Rovnica nie je lineárna (x by sa násobilo s x).';
+ const NL=tr('Rovnica nie je lineárna (x by sa násobilo s x).','The equation is not linear (x would be multiplied by x).');
  function expr(){
   const side={x:Z,c:Z,g:[]};let sg=1;
   if(pk()&&(pk().t==='+'||pk().t==='-'))sg=T[p++].t==='-'?-1:1;
@@ -265,20 +265,20 @@ function parseSideStr(str){
   return side;
  }
  function atom(){
-  const a=T[p++];if(!a)throw Error('Výraz je neúplný.');
+  const a=T[p++];if(!a)throw Error(tr('Výraz je neúplný.','The expression is incomplete.'));
   if(a.t==='-'){const b=atom();return b.t==='p'?{t:'p',l:{x:neg(b.l.x),c:neg(b.l.c)}}:{t:b.t,v:neg(b.v)}}
   if(a.t==='+')return atom();
   if(a.t==='n')return{t:'n',v:a.v};
   if(a.t==='x')return{t:'x',v:ONE};
-  if(a.t==='('){const s=expr();if(!pk()||T[p++].t!==')')throw Error('Chýba zatváracia zátvorka ).');return{t:'p',l:flat(s)}}
-  throw Error('Nerozumiem zápisu pri „'+a.s+'“.');
+  if(a.t==='('){const s=expr();if(!pk()||T[p++].t!==')')throw Error(tr('Chýba zatváracia zátvorka ).','A closing bracket ) is missing.'));return{t:'p',l:flat(s)}}
+  throw Error(tr('Nerozumiem zápisu pri „'+a.s+'“.','I do not understand the part near “'+a.s+'”.'));
  }
  function term(){
   let k=ONE,xs=null,par=null;
   const use=(a,div)=>{
    if(div){
-    let v;if(a.t==='n')v=a.v;else if(a.t==='p'&&isZ(a.l.x))v=a.l.c;else throw Error('Deliť výrazom s x nemožno – rovnica by nebola lineárna.');
-    if(isZ(v))throw Error('Nulou deliť nemožno.');k=dvd(k,v);return;
+    let v;if(a.t==='n')v=a.v;else if(a.t==='p'&&isZ(a.l.x))v=a.l.c;else throw Error(tr('Deliť výrazom s x nemožno – rovnica by nebola lineárna.','You cannot divide by an expression with x – the equation would not be linear.'));
+    if(isZ(v))throw Error(tr('Nulou deliť nemožno.','You cannot divide by zero.'));k=dvd(k,v);return;
    }
    if(a.t==='n')k=mul(k,a.v);
    else if(a.t==='x'){if(xs||par)throw Error(NL);xs=a.v}
@@ -302,15 +302,15 @@ function parseSideStr(str){
   }else side.c=add(side.c,k);
  }
  const r=expr();
- if(p<T.length)throw Error(T[p].t===')'?'Zátvorka ) je navyše.':'Nerozumiem zápisu pri „'+T[p].s+'“.');
+ if(p<T.length)throw Error(T[p].t===')'?tr('Zátvorka ) je navyše.','There is an extra bracket ).'):tr('Nerozumiem zápisu pri „'+T[p].s+'“.','I do not understand the part near “'+T[p].s+'”.'));
  return r;
 }
 function parseEq(str){
- if(!str.trim())throw Error('Napíš rovnicu.');
+ if(!str.trim())throw Error(tr('Napíš rovnicu.','Type an equation.'));
  const parts=str.split('=');
- if(parts.length!==2)throw Error('Rovnica musí obsahovať práve jedno znamienko =.');
+ if(parts.length!==2)throw Error(tr('Rovnica musí obsahovať práve jedno znamienko =.','The equation must contain exactly one = sign.'));
  const L=parseSideStr(parts[0]),R=parseSideStr(parts[1]);
- if(isZ(flat(L).x)&&isZ(flat(R).x)&&!L.g.length&&!R.g.length)throw Error('V rovnici chýba neznáma x.');
+ if(isZ(flat(L).x)&&isZ(flat(R).x)&&!L.g.length&&!R.g.length)throw Error(tr('V rovnici chýba neznáma x.','The unknown x is missing from the equation.'));
  return{L,R};
 }
 function flat(s){let x=s.x,c=s.c;for(const g of s.g){x=add(x,mul(g.k,g.x));c=add(c,mul(g.k,g.c))}return{x,c}}
@@ -349,8 +349,8 @@ function sideH(d){
 }
 const eqH=(L,R,bad)=>sideH(L)+` <span class="${bad?'neq':''}">=</span> `+sideH(R);
 function opH(op){
- if(op.t==='exp')return'roznásobenie';
- if(op.t==='mul')return op.lab;
+ if(op.t==='exp')returntr('roznásobenie','expand brackets');
+ if(op.t==='mul')return op.dl?tr(': ','÷ ')+numH(dvd(ONE,op.m),true):zn('· ')+numH(op.m,true);
  const{x,c}=op.lin;
  if(isZ(x)||isZ(c)){const v=isZ(x)?c:x,s=v.n<0?'− ':'+ ';return s+(isZ(x)?numH(abs(v)):coefH(abs(v))+'<i class="v">x</i>')}
  return'+ ('+sideH({x,c,g:[]})+')';
@@ -511,44 +511,44 @@ function undo(){
 }
 function say(c,h){S.msg={c,h};renderMsg()}
 function hint(){
- if(!balanced())return say('warn','Najprv vráť váhy do rovnováhy: urob tú istú úpravu aj na druhej strane alebo krok vráť.');
- if(solved())return say('ok','Rovnica je už vyriešená.');
- if(S.sol.t!=='one')return say('info',S.sol.t==='none'?'Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná.':'Táto rovnica platí pre každé x – váhy sú v rovnováhe vždy.');
+ if(!balanced())return say('warn',tr('Najprv vráť váhy do rovnováhy: urob tú istú úpravu aj na druhej strane alebo krok vráť.','First bring the scale back into balance: do the same step on the other side or undo it.'));
+ if(solved())return say('ok',tr('Rovnica je už vyriešená.','The equation is already solved.'));
+ if(S.sol.t!=='one')return say('info',S.sol.t==='none'?tr('Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná.','This equation has no solution – no value of x balances the scale.'):tr('Táto rovnica platí pre každé x – váhy sú v rovnováhe vždy.','This equation is true for every x – the scale is always balanced.'));
  const L=S.L,R=S.R;
  const ng=[...L.g,...R.g];
  if(ng.length){
   const fk=ng.find(g=>g.k.d!==1);
-  if(fk)return say('info',`Pred zátvorkou je zlomok. Vynásob obe strany číslom ${fk.k.d}, aby zmizol.`);
-  return say('info','Na miskách sú vrecká (zátvorky). Ťukni na „Roznásobiť zátvorky“ – každé vrecko sa vysype.');
+  if(fk)return say('info',tr(`Pred zátvorkou je zlomok. Vynásob obe strany číslom ${fk.k.d}, aby zmizol.`,`There is a fraction in front of the brackets. Multiply both sides by ${fk.k.d} to get rid of it.`));
+  return say('info',tr('Na miskách sú vrecká (zátvorky). Ťukni na „Roznásobiť zátvorky“ – každé vrecko sa vysype.','There are bags (brackets) on the pans. Tap “Expand brackets” and every bag will be emptied.'));
  }
  const ds=[L.x,L.c,R.x,R.c].map(f=>f.d);let l=1;ds.forEach(d=>l=l*d/gcd(l,d));
- if(l>1)return say('info',`Na miskách sú zlomky alebo desatinné čísla. Vynásob obe strany číslom ${l} – dostaneš celé čísla.`);
+ if(l>1)return say('info',tr(`Na miskách sú zlomky alebo desatinné čísla. Vynásob obe strany číslom ${l} – dostaneš celé čísla.`,`There are fractions or decimals on the pans. Multiply both sides by ${l} to get whole numbers.`));
  if(!isZ(L.x)&&!isZ(R.x)){
   const s=val(L.x)<=val(R.x)?L.x:R.x;
-  return say('info',s.n>0?`Kocky x sú na oboch miskách. Odober z oboch strán ${coefH(s)}<i class="v">x</i>.`:`Na jednej miske sú fialové balóny −x. Pridaj na obe strany ${coefH(abs(s))}<i class="v">x</i>, balóny zmiznú.`);
+  return say('info',s.n>0?tr(`Kocky x sú na oboch miskách. Odober z oboch strán ${coefH(s)}<i class="v">x</i>.`,`There are x cubes on both pans. Remove ${coefH(s)}<i class="v">x</i> from both sides.`):tr(`Na jednej miske sú fialové balóny −x. Pridaj na obe strany ${coefH(abs(s))}<i class="v">x</i>, balóny zmiznú.`,`There are purple −x balloons on one pan. Add ${coefH(abs(s))}<i class="v">x</i> to both sides and the balloons will disappear.`));
  }
  const xs=isZ(L.x)?R:L;
- if(!isZ(xs.c))return say('info',xs.c.n>0?`Pri kockách x sú závažia ${numH(xs.c)}. Odober ich z oboch strán.`:`Pri kockách x sú balóny ${numH(xs.c)}. Pridaj na obe strany závažie ${numH(abs(xs.c))}.`);
- if(!eqF(xs.x,ONE))return say('info',`Na miske je ${numH(xs.x)} krát x. Vydeľ obe strany číslom ${numH(xs.x,true)}.`);
- return say('info','Si tesne pri cieli.');
+ if(!isZ(xs.c))return say('info',xs.c.n>0?tr(`Pri kockách x sú závažia ${numH(xs.c)}. Odober ich z oboch strán.`,`There are weights ${numH(xs.c)} next to the x cubes. Remove them from both sides.`):tr(`Pri kockách x sú balóny ${numH(xs.c)}. Pridaj na obe strany závažie ${numH(abs(xs.c))}.`,`There are balloons ${numH(xs.c)} next to the x cubes. Add a weight of ${numH(abs(xs.c))} to both sides.`));
+ if(!eqF(xs.x,ONE))return say('info',tr(`Na miske je ${numH(xs.x)} krát x. Vydeľ obe strany číslom ${numH(xs.x,true)}.`,`There is ${numH(xs.x)} times x on the pan. Divide both sides by ${numH(xs.x,true)}.`));
+ return say('info',tr('Si tesne pri cieli.','You are almost there.'));
 }
 
 /* ---------- vykresľovanie ---------- */
 function renderMsg(){
  const m=$('#msg');let c='info',h;
  if(S.msg){c=S.msg.c;h=S.msg.h}
- else if(S.sol.t==='none'){c='warn';h='Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná. Keď z oboch strán odoberieš kocky x, ostanú rôzne závažia.'}
+ else if(S.sol.t==='none'){c='warn';h=tr('Táto rovnica nemá riešenie – žiadna hodnota x váhy nevyrovná. Keď z oboch strán odoberieš kocky x, ostanú rôzne závažia.','This equation has no solution – no value of x balances the scale. When you remove the x cubes from both sides, different weights are left.')}
  else if(!balanced()){
-  const hv=val(evalS(S.L,S.x0))>val(evalS(S.R,S.x0))?'ľavá':'pravá';
-  c='warn';h=`<span>Váhy sú v nerovnováhe – ${hv} miska je ťažšia. Úprava len na jednej strane nie je ekvivalentná.</span>`;
-  if(S.last&&S.last.side!=='B')h+=`<button type="button" data-a="mir">Urobiť to isté ${S.last.side==='L'?'vpravo':'vľavo'}</button>`;
-  h+=`<button type="button" data-a="und">Vrátiť krok</button>`;
+  const hv=val(evalS(S.L,S.x0))>val(evalS(S.R,S.x0))?tr('ľavá','left'):tr('pravá','right');
+  c='warn';h=tr(`<span>Váhy sú v nerovnováhe – ${hv} miska je ťažšia. Úprava len na jednej strane nie je ekvivalentná.</span>`,`<span>The scale is not balanced – the ${hv} pan is heavier. A step on only one side changes the equation.</span>`);
+  if(S.last&&S.last.side!=='B')h+=`<button type="button" data-a="mir">${tr('Urobiť to isté','Do the same')} ${S.last.side==='L'?tr('vpravo','on the right'):tr('vľavo','on the left')}</button>`;
+  h+=`<button type="button" data-a="und">${tr('Vrátiť krok','Undo the step')}</button>`;
  }else if(solved()){
   const x=S.x0,sg=x.n<0?'−':'',alt=x.d!==1&&termin(x.d)?' = '+sg+(S.num==='dec'?`<span class="fr"><i>${abs(x).n}</i><i>${x.d}</i></span>`:decS(abs(x))):'';
-  c='ok';h=`<span>Výborne, vyriešené! <i class="v">x</i> = ${numH(x)}${alt}. Počet krokov: ${S.hist.length-1}. Skúška: ľavá strana = ${numH(evalS(S.O.L,x))}, pravá strana = ${numH(evalS(S.O.R,x))}.</span>`;
-  if(S.level!=='U')h+=`<button type="button" data-a="nxt">Ďalšia rovnica</button>`;
- }else if(S.sol.t==='inf'){h='Táto rovnica má nekonečne veľa riešení – platí pre každé x.'}
- else h='Cieľ: nechaj na jednej miske jedinú kocku x a na druhej len závažia. Váhy musia ostať v rovnováhe.';
+  c='ok';h=tr(`<span>Výborne, vyriešené! <i class="v">x</i> = ${numH(x)}${alt}. Počet krokov: ${S.hist.length-1}. Skúška: ľavá strana = ${numH(evalS(S.O.L,x))}, pravá strana = ${numH(evalS(S.O.R,x))}.</span>`,`<span>Excellent, solved! <i class="v">x</i> = ${numH(x)}${alt}. Number of steps: ${S.hist.length-1}. Check: left side = ${numH(evalS(S.O.L,x))}, right side = ${numH(evalS(S.O.R,x))}.</span>`);
+  if(S.level!=='U')h+=`<button type="button" data-a="nxt">${tr('Ďalšia rovnica','Next equation')}</button>`;
+ }else if(S.sol.t==='inf'){h=tr('Táto rovnica má nekonečne veľa riešení – platí pre každé x.','This equation has infinitely many solutions – it is true for every x.')}
+ else h=tr('Cieľ: nechaj na jednej miske jedinú kocku x a na druhej len závažia. Váhy musia ostať v rovnováhe.','Goal: leave a single x cube on one pan and only weights on the other. The scale must stay balanced.');
  m.className='msg '+c;m.innerHTML=h;
 }
 function render(now){
@@ -561,7 +561,7 @@ function render(now){
  setTilt(t,now);
  $('#hist').innerHTML=S.hist.map(r=>{
   const b=!eqF(evalS(r.L,S.x0),evalS(r.R,S.x0));
-  const op=r.op?`<span class="o${r.side!=='B'&&r.op.t!=='exp'?' w':''}">/ ${opH(r.op)}${r.side==='L'&&r.op.t!=='exp'?' <small>(len ľavá)</small>':r.side==='R'&&r.op.t!=='exp'?' <small>(len pravá)</small>':''}</span>`:'';
+  const op=r.op?`<span class="o${r.side!=='B'&&r.op.t!=='exp'?' w':''}">/ ${opH(r.op)}${r.side==='L'&&r.op.t!=='exp'?` <small>${tr('(len ľavá)','(left only)')}</small>`:r.side==='R'&&r.op.t!=='exp'?` <small>${tr('(len pravá)','(right only)')}</small>`:''}</span>`:'';
   return`<li class="${b?'bad':''}"><span class="e">${sideH(r.L)} = ${sideH(r.R)}</span>${op}</li>`;
  }).join('');
  const hl=$('#hist');hl.scrollTop=hl.scrollHeight;
@@ -570,25 +570,25 @@ function render(now){
  renderMsg();renderUI();
 }
 function renderUI(){
- $('#lv').innerHTML=[...'ABCDEF','U'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${S.level===l}">${l==='U'?'Vlastná':l}</button>`).join('');
- $('#ldesc').textContent=LV[S.level];
+ $('#lv').innerHTML=[...'ABCDEF','U'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${S.level===l}">${l==='U'?tr('Vlastná','Your own'):l}</button>`).join('');
+ $('#ldesc').textContent=tr(...LV[S.level]);
  const cu=S.level==='U';
  $('#rtw').hidden=cu;$('#nums').hidden=cu;$('#cf').hidden=!cu;$('#nxt').hidden=cu;
  $('#rtI').setAttribute('aria-pressed',S.rt==='i');$('#rtD').setAttribute('aria-pressed',S.rt==='d');
- if(!cu)$('#nums').innerHTML='<span>Rovnica:</span>'+DB[S.level][S.rt].map((_,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===S.idx}">${i+1}</button>`).join('');
+ if(!cu)$('#nums').innerHTML=tr('<span>Rovnica:</span>','<span>Equation:</span>')+DB[S.level][S.rt].map((_,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===S.idx}">${i+1}</button>`).join('');
  for(const k of['L','B','R'])$('#t'+k).setAttribute('aria-pressed',S.target===k);
  $('#nD').setAttribute('aria-pressed',S.num==='dec');$('#nF').setAttribute('aria-pressed',S.num==='frac');
 }
 
 /* ---------- zásobník ---------- */
 const TRAY=[
- {t:'pridať kocku x',lin:{x:ONE,c:Z},it:{k:'xb',lab:'x',w:38,h:38}},
- ...[1,2,5,10].map(v=>({t:'pridať závažie '+v,lin:{x:Z,c:F(v)},it:wItem(F(v),String(v))})),
- {t:'pridať závažie 0,5',lin:{x:Z,c:F(1,2)},it:wItem(F(1,2),'0,5',true)},
- {t:'pridať závažie 0,1',lin:{x:Z,c:F(1,10)},it:wItem(F(1,10),'0,1',true)},
- {t:'pridať balón −1',lin:{x:Z,c:F(-1)},b:{k:'bal',lab:'−1'}},
- {t:'pridať balón −5',lin:{x:Z,c:F(-5)},b:{k:'bal',lab:'−5'}},
- {t:'pridať balón −x',lin:{x:F(-1),c:Z},b:{k:'xbal',lab:'−x'}}
+ {t:tr('pridať kocku x','add an x cube'),lin:{x:ONE,c:Z},it:{k:'xb',lab:'x',w:38,h:38}},
+ ...[1,2,5,10].map(v=>({t:tr('pridať závažie ','add a weight of ')+v,lin:{x:Z,c:F(v)},it:wItem(F(v),String(v))})),
+ {t:tr('pridať závažie 0,5','add a weight of 0.5'),lin:{x:Z,c:F(1,2)},it:wItem(F(1,2),zn('0,5'),true)},
+ {t:tr('pridať závažie 0,1','add a weight of 0.1'),lin:{x:Z,c:F(1,10)},it:wItem(F(1,10),zn('0,1'),true)},
+ {t:tr('pridať balón −1','add a −1 balloon'),lin:{x:Z,c:F(-1)},b:{k:'bal',lab:'−1'}},
+ {t:tr('pridať balón −5','add a −5 balloon'),lin:{x:Z,c:F(-5)},b:{k:'bal',lab:'−5'}},
+ {t:tr('pridať balón −x','add a −x balloon'),lin:{x:F(-1),c:Z},b:{k:'xbal',lab:'−x'}}
 ];
 const icon=e=>e.b?`<svg viewBox="-24 -25 48 56">${balloon(0,0,e.b,true)}</svg>`:`<svg viewBox="-6 -6 ${Math.max(e.it.w,e.it.h)+12} ${Math.max(e.it.w,e.it.h)+12}"><g transform="translate(${(Math.max(e.it.w,e.it.h)-e.it.w)/2},${Math.max(e.it.w,e.it.h)-e.it.h})">${draw(e.it)}</g></svg>`;
 const tray=$('#tray');
@@ -614,19 +614,19 @@ tray.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closes
 svg.addEventListener('click',e=>{
  const g=e.target.closest('.it');if(!g)return;
  const it=S.view[g.dataset.s][+g.dataset.i];if(!it)return;
- if(!it.rm)return say('info','Vrecko je zátvorka – nedá sa rozbaliť po kúsku. Ťukni na „Roznásobiť zátvorky“, alebo násob či deľ obe strany.');
+ if(!it.rm)return say('info',tr('Vrecko je zátvorka – nedá sa rozbaliť po kúsku. Ťukni na „Roznásobiť zátvorky“, alebo násob či deľ obe strany.','A bag stands for brackets – you cannot unpack it piece by piece. Tap “Expand brackets”, or multiply or divide both sides.'));
  apply({t:'add',lin:it.rm},S.target==='B'?'B':g.dataset.s);
 });
 $('#ops').addEventListener('click',e=>{
  const b=e.target.closest('button[data-o]');if(!b)return;const o=b.dataset.o;
  let l;try{l=flat(parseSideStr($('#val').value))}catch(er){return say('warn',esc(er.message))}
  if(o==='*'||o==='/'){
-  if(!isZ(l.x))return say('warn','Násobiť a deliť môžeš iba číslom, nie výrazom s x.');
-  if(isZ(l.c))return say('warn',o==='*'?'Násobenie nulou nie je ekvivalentná úprava – z misiek by všetko zmizlo.':'Nulou deliť nemožno.');
-  apply({t:'mul',m:o==='*'?l.c:dvd(ONE,l.c),lab:(o==='*'?'· ':': ')+numH(l.c,true)},S.target);
+  if(!isZ(l.x))return say('warn',tr('Násobiť a deliť môžeš iba číslom, nie výrazom s x.','You can only multiply and divide by a number, not by an expression with x.'));
+  if(isZ(l.c))return say('warn',o==='*'?tr('Násobenie nulou nie je ekvivalentná úprava – z misiek by všetko zmizlo.','Multiplying by zero is not allowed here – everything would vanish from the pans.'):tr('Nulou deliť nemožno.','You cannot divide by zero.'));
+  apply({t:'mul',m:o==='*'?l.c:dvd(ONE,l.c),dl:o==='/'},S.target);
  }else apply({t:'add',lin:o==='-'?{x:neg(l.x),c:neg(l.c)}:l},S.target);
 });
-$('#quick').innerHTML=['1','2','3','4','5','10','0,5','1/2','x','2x'].map(v=>`<button type="button">${v}</button>`).join('');
+$('#quick').innerHTML=['1','2','3','4','5','10',zn('0,5'),'1/2','x','2x'].map(v=>`<button type="button">${v}</button>`).join('');
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#val').value=b.textContent});
 $('#val').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
 $('#exp').addEventListener('click',()=>apply({t:'exp'},'B'));
@@ -658,28 +658,28 @@ window.vahyKontrola=()=>Object.entries(DB).flatMap(([l,o])=>Object.entries(o).fl
 /* ---------- štart ---------- */
 function start(d){
  try{
-  if(d&&d.L&&d.R&&d.O){Object.assign(S,d,{view:{L:[],R:[]},msg:null});render(true);return}
+  if(d&&d.L&&d.R&&d.O){Object.assign(S,d,{view:{L:[],R:[]},msg:null});if(S.level==='U')$('#cin').value=S.src;render(true);return}
  }catch(e){}
  if(!['A','B','C','D','E','F','U'].includes(S.level))S.level='C';
  if(!['i','d'].includes(S.rt))S.rt='i';
  loadCur();
 }
-try{window.claude?.hot?.snapshot?.(()=>({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target,src:S.src,L:S.L,R:S.R,O:S.O,sol:S.sol,x0:S.x0,hist:S.hist,undo:S.undo,last:S.last}))}catch(e){}
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+const snimka=()=>({level:S.level,rt:S.rt,idx:S.idx,num:S.num,target:S.target,src:S.src,L:S.L,R:S.R,O:S.O,sol:S.sol,x0:S.x0,hist:S.hist,undo:S.undo,last:S.last,hints:S.hints,logged:S.logged});try{window.claude?.hot?.snapshot?.(snimka)}catch(e){}JAZYK.drz('app',snimka);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(JAZYK.stav('app')??window.claude?.hot?.data??{});
 
 /* ---------- preskúšanie ---------- */
 const srcH=s=>s.replace(/(\([^)]*\)|\d*x|\d+)\/(\d+)/g,(_,a,b)=>MAT.fr(a.replace(/^\(|\)$/g,''),b)).replace(/ - /g,' − ').replace(/(^|[ (>])-/g,'$1−').replace(/(\d)\.(\d)/g,'$1,$2').replace(/x/g,'<i class="v">x</i>');
 const eqSrc=({l,r,i})=>DB[l][r][i],koren=p=>{const e=parseEq(eqSrc(p));return solve(e.L,e.R).x};
 window.MAT?.app({
- id:'rovnice',name:'Rovnice na váhach',levels:['Celočíselný koreň','Desatinný koreň alebo zlomok'],
+ id:'rovnice',name:['Rovnice na váhach','Equations on a balance scale'],levels:[['Celočíselný koreň','Whole-number solution'],['Desatinný koreň alebo zlomok','Decimal or fraction solution']],
  types:[...'ABCDEF'].map(l=>({id:l,name:LV[l]})),
  grad:[['A',0],['B',0],['B',1],['C',0],['C',1],['D',0],['D',1],['E',0],['F',0],['F',1]],
  gen(l,n){const r=n?'d':'i';return{l,r,i:MAT.rnd(0,DB[l][r].length-1)}},
  ask(t,p){
   const x=koren(p),m=abs(x),sg=x.n<0?'−':'',z=sg+MAT.fr(m.n,m.d);
-  const h=srcH(eqSrc(p)),sol=`<i class="v">x</i> = ${m.d===1?sg+m.n:termin(m.d)?sg+decS(m)+' = '+z:z}`;
-  return{task:p.r==='d'?'Vyrieš rovnicu. Koreň napíš presne, ako desatinné číslo alebo zlomok (napr. 2/3).':'Vyrieš rovnicu.',
-   q:h,f:[{kind:'x',l:'<i class="v">x</i> =',a:'Koreň rovnice x'}],sol,full:`${h} <span style="font-weight:400">→</span> ${sol}`};
+  const h=zn(srcH(eqSrc(p))),sol=`<i class="v">x</i> = ${m.d===1?sg+m.n:termin(m.d)?sg+decS(m)+' = '+z:z}`;
+  return{task:p.r==='d'?tr('Vyrieš rovnicu. Koreň napíš presne, ako desatinné číslo alebo zlomok (napr. 2/3).','Solve the equation. Write the solution exactly, as a decimal or a fraction (e.g. 2/3).'):tr('Vyrieš rovnicu.','Solve the equation.'),
+   q:h,f:[{kind:'x',l:'<i class="v">x</i> =',a:tr('Koreň rovnice x','Solution x')}],sol,full:`${h} <span style="font-weight:400">→</span> ${sol}`};
  },
  check(t,p,[v]){const x=MAT.num(v,true),k=koren(p);return x&&MAT.same(x,k.n,k.d)},
  open(t,p){S.level=p.l;S.rt=p.r;S.idx=p.i;save();loadCur()}
