@@ -3,7 +3,7 @@
 {
 const KEY='mat-aktivita',POCET=10,PAUZA=3*3600e3;
 const {tr,oba}=JAZYK;
-const APPS={rovnice:tr('Rovnice na váhach','Equations on a balance scale'),nasobenie:tr('Násobenie','Multiplication'),delenie:tr('Delenie','Division'),zlomky:tr('Zlomky','Fractions')};
+const APPS={rovnice:tr('Rovnice na váhach','Equations on a balance scale'),nasobenie:tr('Násobenie','Multiplication'),delenie:tr('Delenie','Division'),zlomky:tr('Zlomky','Fractions'),pomer:tr('Pomer a úmernosť','Ratio and proportion')};
 /* text uložený v oboch jazykoch [sk, en]; staršie záznamy sú len po slovensky */
 const tx=a=>Array.isArray(a)?tr(...a):a,qt=q=>q.txt?tx(q.txt):q;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -141,7 +141,7 @@ function setup(){
  <p>${tr(`Čaká ťa ${POCET} náhodných príkladov. Počítaj na papieri a napíš výsledok. Na každý príklad máš jeden pokus.`,`There are ${POCET} random questions. Work on paper and type in the result. You have one attempt at each question.`)}</p>
  <fieldset><legend>${tr('Ako sa chceš preskúšať?','How do you want to be tested?')}</legend><div class="mt-opt">
  ${rad('mt-mode','typ',sel.mode==='typ',tr('Jeden typ príkladov<small>vyberieš si typ aj náročnosť</small>','One type of question<small>you choose the type and the difficulty</small>'))}
- ${rad('mt-mode','grad',sel.mode==='grad',tr('Od ľahkých po ťažké<small>postupne zo všetkých typov</small>','From easy to hard<small>all types, one after another</small>'))}</div></fieldset>
+ ${rad('mt-mode','grad',sel.mode==='grad',`${tr('Od ľahkých po ťažké','From easy to hard')}<small>${A.gradTxt?tx(A.gradTxt):tr('postupne zo všetkých typov','all types, one after another')}</small>`)}</div></fieldset>
  <div id="mt-typ" style="display:grid;gap:20px"${sel.mode==='grad'?' hidden':''}>
  <fieldset><legend>${tr('Typ príkladu','Type of question')}</legend><div class="mt-opt">${T.map(t=>rad('mt-t',t.id,t.id===sel.t,tx(t.name))).join('')}</div></fieldset>
  <fieldset><legend>${tr('Náročnosť','Difficulty')}</legend><div class="mt-opt">${L.map((l,i)=>rad('mt-l',i,i===sel.l,tx(l))).join('')}</div></fieldset></div>

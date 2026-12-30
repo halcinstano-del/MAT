@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Ratio, direct and inverse proportion">Pomer, priama a nepriama úmernosť</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1526);--ink:light-dark(#14213d,#e8edf9);--mut:light-dark(#4b5873,#a8b3cb);
+--hd:light-dark(#0b5f6b,#0a3f48);--pan:light-dark(#eef7f7,#142334);--line:light-dark(#c3d5da,#33485e);
+--co:light-dark(#0b5f6b,#6fd0dc);--on:light-dark(#ffffff,#0d1526);
+--a:light-dark(#2f5bea,#7d9aff);--b:light-dark(#ffb92e,#f0ac23);--c:light-dark(#2aa36b,#4cc48c);
+--ok:light-dark(#0f7040,#5fd69a);--bad:light-dark(#b3202e,#ff8a94)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff;padding-top:22px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 18px;max-width:64ch;color:#dff3f5}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.home:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 4px 0;margin:0 -4px}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 13px;border-radius:12px 12px 0 0;font-weight:700;font-size:16px;background:rgba(255,255,255,.12)}
+.tabs a:hover{background:rgba(255,255,255,.24)}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 48px}
+main .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){main .in{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--pan);border-radius:16px;padding:20px;display:grid;gap:18px}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800}
+.lb{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.seg{display:grid;gap:6px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button{font:inherit;font-weight:700;color:var(--co);background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;cursor:pointer;line-height:1.25}
+.seg button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;color:var(--ink)}
+.lv button{padding:8px 4px;color:var(--ink)}
+button:hover{border-color:var(--co)}
+main button[aria-pressed=true],button.p{background:var(--co);border-color:var(--co);color:var(--on)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.tabs a:focus-visible{outline-offset:-3px}
+.rule{margin:0;font-size:16px;color:var(--mut)}.rule b{color:var(--ink)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--co)}
+summary::before{content:"+";width:1.2em;font-size:22px;line-height:1}
+details[open] summary::before{content:"−"}
+#own{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#own label{display:grid;font-size:15px;font-weight:700;color:var(--mut)}
+input{font:inherit;font-weight:700;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--co);border-radius:10px;height:46px;width:5em;padding:2px 8px;text-align:center}
+#own p{flex-basis:100%;margin:0;color:var(--bad);font-weight:700;font-size:16px}
+#stage{display:grid;gap:20px}
+.task{font-size:clamp(19px,2.2vw,22px);line-height:1.45;margin:0;max-width:62ch}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.2;margin:0}
+.fig{background:var(--pan);border-radius:16px;padding:18px;display:grid;gap:12px;overflow-x:auto}
+.fig:empty{display:none}
+.row{display:grid;gap:4px}
+.row>span{font-size:16px;font-weight:700}
+.cells{display:grid;height:44px}
+.cells i{font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center;border:1px solid var(--bg);border-radius:4px;overflow:hidden}
+.cells .a{background:var(--a);color:light-dark(#fff,#0d1526)}.cells .b{background:var(--b);color:#1d1600}.cells .c{background:var(--c);color:#04170d}
+.cells .g{border-right:5px solid var(--ink)}
+.cells .d{box-shadow:inset 0 0 0 4px var(--bad)}
+.sch{border-collapse:collapse;font-size:clamp(20px,3vw,26px);font-weight:800;width:max-content;max-width:100%}
+.sch th{font-size:16px;color:var(--mut);font-weight:700;text-align:center;padding:0 10px 6px}
+.sch td{padding:6px 14px;text-align:center}
+.sch .ar{color:var(--bad);font-size:0;padding:0 4px;width:30px}
+.sch svg{display:block;margin:auto}
+@media(max-width:480px){.fig{padding:14px}.sch{font-size:18px}.sch td{padding:6px}.sch th{font-size:15px;padding:0 4px 6px}}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
+.steps p{margin:0;max-width:66ch}
+.eq{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:clamp(21px,2.8vw,26px);font-weight:800;line-height:1.35}
+.eq b{color:var(--ok)}
+.eq input{font-size:24px;height:52px}
+input.w{border-color:var(--bad);background:light-dark(#fff0f1,#3a1a22)}
+.ch{display:grid;gap:8px;max-width:640px}
+.ch button{text-align:left;color:var(--ink);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.fb{font-weight:700;margin:0}.fb:empty{display:none}.bad{color:var(--bad)}.okt{color:var(--ok)}
+.hint{background:light-dark(#fff5da,#3a2f10);border-radius:12px;padding:10px 14px}
+.end{background:light-dark(#e6f6ec,#11301f);border-radius:16px;padding:20px;display:grid;gap:12px}
+.end p{margin:0;max-width:66ch}.end .big{color:var(--ok);font-size:clamp(24px,3.6vw,34px)}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+<h1 data-en="Ratio, direct and inverse proportion">Pomer, priama a nepriama úmernosť</h1>
+<p data-en="Go through the parts from 1 to 6. Solve each problem step by step: fill in the boxes and check.">Prechádzaj časťami od 1 po 6. Každý príklad rieš krok za krokom: doplň políčka a skontroluj.</p>
+<nav class="tabs" id="nav" aria-label="Časti" data-en-aria-label="Parts"></nav>
+</div></header>
+<main class="band"><div class="in"><aside id="ctl"></aside><section id="stage"></section></div></main>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),{tr}=JAZYK,{rnd:R,pick}=MAT;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+const r3=x=>Math.round(x*1000)/1000,fin=x=>Math.abs(x-r3(x))<1e-9&&x>0;
+const N=x=>String(r3(x)).replace('.',tr(',','.'));
+const X=()=>tr('·','×'),D=()=>tr(':','÷'); /* pomer sa aj v angličtine píše dvojbodkou */
+const rat=(...a)=>a.map(N).join('\u00a0:\u00a0');
+const until=(f,ok)=>{let p,n=0;do p=f();while(!ok(p)&&n++<20000);return p};
+const copr=(lo,hi,ok=()=>true)=>until(()=>[R(lo,hi),R(lo,hi)],([a,b])=>a!=b&&gcd(a,b)==1&&ok(a,b));
+
+/* ---------- obrázky ---------- */
+/* riadky dielikov: n = počet, k = farba, l = popis, v = hodnota jedného dieliku, g = veľkosť skupiny, od = odkiaľ zvýrazniť */
+function rows(a){
+ const m=Math.max(...a.map(r=>[].concat(r.n).reduce((x,y)=>x+y)));
+ if(m>40||a.some(r=>[].concat(r.n).some(n=>n%1)))return'';
+ return a.map(r=>{let h='',i=0;
+  [].concat(r.n).forEach((n,j)=>{for(let q=0;q<n;q++,i++)h+=`<i class="${r.k[j]}${r.g&&(i+1)%r.g==0&&i+1<n?' g':''}${r.od!=null&&i>=r.od?' d':''}">${r.v&&m<=14?N(r.v):''}</i>`});
+  return`<div class="row"><span>${r.l}</span><div class="cells" style="grid-template-columns:repeat(${m},minmax(0,1fr))" aria-hidden="true">${h}</div></div>`}).join('');
+}
+const sipka=up=>`<svg width="22" height="74" viewBox="0 0 22 74" role="img" aria-label="${up?tr('šípka hore','arrow up'):tr('šípka dole','arrow down')}"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="${up?'M11 71V4M3 14L11 4L19 14':'M11 3V70M3 60L11 70L19 60'}"/></svg>`;
+/* zápis trojčlenky: a ... b / c ... x; šípky až keď je známy druh úmernosti */
+const schema=(p,u1,u2,h1,h2,priama)=>`<table class="sch">${h1?`<tr><td></td><th>${h1}</th><td></td><th>${h2}</th><td></td></tr>`:''}<tr><td class="ar" rowspan="2">${priama==null?'':sipka(priama)}</td><td>${N(p.a)}${u1}</td><td>…</td><td>${N(p.b)}${u2}</td><td class="ar" rowspan="2">${priama==null?'':sipka(true)}</td></tr><tr><td>${N(p.c)}${u1}</td><td>…</td><td>x${u2}</td></tr></table>`;
+
+/* ---------- slovné úlohy ---------- */
+/* zápis pomeru: [dvojica, spolu a prvý, prvý, druhý] po slovensky a po anglicky */
+const ZAP=[
+ [['V triede je A chlapcov a B dievčat.','V triede je T žiakov, z toho A chlapcov, ostatní žiaci sú dievčatá.','počtu chlapcov','počtu dievčat'],['There are A boys and B girls in a class.','There are T pupils in a class. A of them are boys, the rest are girls.','boys','girls']],
+ [['V sade rastie A jabloní a B hrušiek.','V sade rastie T stromov, z toho A jabloní, ostatné stromy sú hrušky.','počtu jabloní','počtu hrušiek'],['There are A apple trees and B pear trees in an orchard.','There are T trees in an orchard. A of them are apple trees, the rest are pear trees.','apple trees','pear trees']],
+ [['Vo vrecku je A modrých a B červených guľôčok.','Vo vrecku je T guľôčok, z toho A modrých, ostatné guľôčky sú červené.','počtu modrých guľôčok','počtu červených guľôčok'],['There are A blue and B red marbles in a bag.','There are T marbles in a bag. A of them are blue, the rest are red.','blue marbles','red marbles']],
+ [['Na parkovisku stojí A bielych a B čiernych áut.','Na parkovisku stojí T áut, z toho A bielych, ostatné autá sú čierne.','počtu bielych áut','počtu čiernych áut'],['There are A white and B black cars in a car park.','There are T cars in a car park. A of them are white, the rest are black.','white cars','black cars']],
+ [['Tím mal A výhier a B prehier.','Tím odohral T zápasov, z toho A vyhral a ostatné prehral.','počtu výhier','počtu prehier'],['A team had A wins and B losses.','A team played T matches. It won A of them and lost the rest.','wins','losses']]
+];
+const ADE=()=>['Adam',tr('Eva','Eva'),'Peter'];
+/* rozdeľovanie: text, názvy častí, jednotka; m = podmienka na pomer */
+const ROZ2=[
+ {t:p=>tr(`Rozdeľ číslo ${N(p.n)} v pomere ${rat(p.a,p.b)}.`,`Divide the number ${N(p.n)} in the ratio ${rat(p.a,p.b)}.`),l:()=>[tr('1. časť','1st part'),tr('2. časť','2nd part')],u:''},
+ {t:p=>tr(`Adam a Eva si rozdelia ${N(p.n)} € v pomere ${rat(p.a,p.b)} (v tomto poradí). Koľko eur dostane každý z nich?`,`Adam and Eva share ${N(p.n)} € in the ratio ${rat(p.a,p.b)} (in this order). How many euros does each of them get?`),l:ADE,u:'€'},
+ {t:p=>tr(`Úsečku dlhú ${N(p.n)} cm rozdeľ na dve časti v pomere ${rat(p.a,p.b)}. Aké dlhé budú časti?`,`Divide a line segment ${N(p.n)} cm long into two parts in the ratio ${rat(p.a,p.b)}. How long are the parts?`),l:()=>[tr('1. časť','1st part'),tr('2. časť','2nd part')],u:'cm'},
+ {t:p=>tr(`Sirup a voda sa miešajú v pomere ${rat(p.a,p.b)}. Koľko decilitrov sirupu a koľko vody treba na ${N(p.n)} dl nápoja?`,`Syrup and water are mixed in the ratio ${rat(p.a,p.b)}. How many decilitres of syrup and of water do you need for ${N(p.n)} dl of the drink?`),l:()=>[tr('Sirup','Syrup'),tr('Voda','Water')],u:'dl',m:p=>p.a<p.b},
+ {t:p=>tr(`Malta sa mieša z cementu a piesku v pomere ${rat(p.a,p.b)}. Koľko kilogramov cementu a koľko piesku je v ${N(p.n)} kg zmesi?`,`Mortar is mixed from cement and sand in the ratio ${rat(p.a,p.b)}. How many kilograms of cement and of sand are in ${N(p.n)} kg of the mix?`),l:()=>[tr('Cement','Cement'),tr('Piesok','Sand')],u:'kg',m:p=>p.a<p.b}
+];
+const ROZ3=[
+ {t:p=>tr(`Rozdeľ číslo ${N(p.n)} v postupnom pomere ${rat(p.a,p.b,p.c)}.`,`Divide the number ${N(p.n)} in the ratio ${rat(p.a,p.b,p.c)}.`),l:()=>[1,2,3].map(i=>tr(`${i}. časť`,['1st','2nd','3rd'][i-1]+' part')),u:''},
+ {t:p=>tr(`Adam, Eva a Peter si rozdelia ${N(p.n)} € v pomere ${rat(p.a,p.b,p.c)} (v tomto poradí). Koľko eur dostane každý z nich?`,`Adam, Eva and Peter share ${N(p.n)} € in the ratio ${rat(p.a,p.b,p.c)} (in this order). How many euros does each of them get?`),l:ADE,u:'€'},
+ {t:p=>tr(`Strany trojuholníka sú v pomere ${rat(p.a,p.b,p.c)}. Jeho obvod je ${N(p.n)} cm. Aké dlhé sú strany a, b, c?`,`The sides of a triangle are in the ratio ${rat(p.a,p.b,p.c)}. Its perimeter is ${N(p.n)} cm. How long are the sides a, b, c?`),l:()=>['a','b','c'].map(x=>tr('Strana ','Side ')+x),u:'cm',m:p=>2*Math.max(p.a,p.b,p.c)<p.a+p.b+p.c},
+ {t:p=>tr(`Betón sa mieša z cementu, piesku a štrku v pomere ${rat(p.a,p.b,p.c)}. Koľko kilogramov každej zložky je v ${N(p.n)} kg betónovej zmesi?`,`Concrete is mixed from cement, sand and gravel in the ratio ${rat(p.a,p.b,p.c)}. How many kilograms of each are in ${N(p.n)} kg of the mix?`),l:()=>[tr('Cement','Cement'),tr('Piesok','Sand'),tr('Štrk','Gravel')],u:'kg',m:p=>p.a<p.b&&p.b<=p.c},
+ {t:p=>tr(`Veľkosti vnútorných uhlov trojuholníka sú v pomere ${rat(p.a,p.b,p.c)}. Vypočítaj ich. (Súčet uhlov trojuholníka je 180°.)`,`The interior angles of a triangle are in the ratio ${rat(p.a,p.b,p.c)}. Calculate them. (The angles of a triangle add up to 180°.)`),l:()=>['α','β','γ'],u:'°',m:p=>p.n==180}
+];
+/* obmeny: m 0 = poznám jednu časť, hľadám druhú; 1 = hľadám celok; 2 = poznám rozdiel, hľadám celok */
+const OBM=[
+ {i:p=>tr(`Adam a Eva si rozdelili peniaze v pomere ${rat(p.a,p.b)} (v tomto poradí).`,`Adam and Eva shared some money in the ratio ${rat(p.a,p.b)} (in this order).`),l:ADE,u:'€',
+  z:(m,k)=>tr([`Adam dostal ${k} €. Koľko eur dostala Eva?`,`Adam dostal ${k} €. Koľko eur dostali spolu?`,`Eva dostala o ${k} € viac ako Adam. Koľko eur dostali spolu?`],[`Adam got ${k} €. How many euros did Eva get?`,`Adam got ${k} €. How many euros did they get together?`,`Eva got ${k} € more than Adam. How many euros did they get together?`])[m]},
+ {i:p=>tr(`Nápoj sa mieša zo sirupu a vody v pomere ${rat(p.a,p.b)}.`,`A drink is mixed from syrup and water in the ratio ${rat(p.a,p.b)}.`),l:()=>[tr('Sirup','Syrup'),tr('Voda','Water')],u:'dl',sm:1,
+  z:(m,k)=>tr([`Použili sme ${k} dl sirupu. Koľko decilitrov vody treba?`,`Použili sme ${k} dl sirupu. Koľko decilitrov nápoja vznikne?`,`Vody je o ${k} dl viac ako sirupu. Koľko decilitrov nápoja vznikne?`],[`We used ${k} dl of syrup. How many decilitres of water do we need?`,`We used ${k} dl of syrup. How many decilitres of the drink do we get?`,`There is ${k} dl more water than syrup. How many decilitres of the drink do we get?`])[m]},
+ {i:p=>tr(`V škole je počet chlapcov a dievčat v pomere ${rat(p.a,p.b)}.`,`The numbers of boys and girls in a school are in the ratio ${rat(p.a,p.b)}.`),l:()=>[tr('Chlapci','Boys'),tr('Dievčatá','Girls')],u:'',int:1,
+  z:(m,k)=>tr([`Chlapcov je ${k}. Koľko je dievčat?`,`Chlapcov je ${k}. Koľko žiakov má škola?`,`Dievčat je o ${k} viac ako chlapcov. Koľko žiakov má škola?`],[`There are ${k} boys. How many girls are there?`,`There are ${k} boys. How many pupils does the school have?`,`There are ${k} more girls than boys. How many pupils does the school have?`])[m]},
+ {i:p=>tr(`Strany obdĺžnika sú v pomere ${rat(p.a,p.b)}.`,`The sides of a rectangle are in the ratio ${rat(p.a,p.b)}.`),l:()=>[tr('Kratšia strana','Shorter side'),tr('Dlhšia strana','Longer side')],u:'cm',sm:1,
+  z:(m,k)=>tr([`Kratšia strana má ${k} cm. Koľko centimetrov má dlhšia strana?`,`Kratšia strana má ${k} cm. Koľko centimetrov majú kratšia a dlhšia strana spolu?`,`Dlhšia strana je o ${k} cm dlhšia ako kratšia. Koľko centimetrov majú spolu?`],[`The shorter side is ${k} cm. How many centimetres is the longer side?`,`The shorter side is ${k} cm. How many centimetres are the shorter and the longer side together?`,`The longer side is ${k} cm longer than the shorter one. How many centimetres are they together?`])[m]}
+];
+const ZMENA={
+ zm:[{t:p=>tr(`Zmenši číslo ${N(p.n)} v pomere ${rat(p.a,p.b)}.`,`Decrease the number ${N(p.n)} in the ratio ${rat(p.a,p.b)}.`),u:''},
+  {t:p=>tr(`Obrázok široký ${N(p.n)} cm zmenšíme v pomere ${rat(p.a,p.b)}. Aký široký bude?`,`A picture ${N(p.n)} cm wide is reduced in the ratio ${rat(p.a,p.b)}. How wide will it be?`),u:'cm'},
+  {t:p=>tr(`Cenu ${N(p.n)} € znížili v pomere ${rat(p.a,p.b)}. Aká je nová cena?`,`A price of ${N(p.n)} € was reduced in the ratio ${rat(p.a,p.b)}. What is the new price?`),u:'€'}],
+ zv:[{t:p=>tr(`Zväčši číslo ${N(p.n)} v pomere ${rat(p.a,p.b)}.`,`Increase the number ${N(p.n)} in the ratio ${rat(p.a,p.b)}.`),u:''},
+  {t:p=>tr(`Fotografiu širokú ${N(p.n)} cm zväčšíme v pomere ${rat(p.a,p.b)}. Aká široká bude?`,`A photo ${N(p.n)} cm wide is enlarged in the ratio ${rat(p.a,p.b)}. How wide will it be?`),u:'cm'},
+  {t:p=>tr(`Vreckové ${N(p.n)} € zvýšili v pomere ${rat(p.a,p.b)}. Aké je nové vreckové?`,`Pocket money of ${N(p.n)} € was increased in the ratio ${rat(p.a,p.b)}. What is the new amount?`),u:'€'}]
+};
+/* priama úmernosť: r = rozsah b na jednotku; int = výsledok musí byť celé číslo */
+const PU=[
+ {t:(a,b,c)=>tr(`Za ${a} kg jabĺk zaplatíme ${b} €. Koľko eur zaplatíme za ${c} kg takých istých jabĺk?`,`We pay ${b} € for ${a} kg of apples. How many euros do we pay for ${c} kg of the same apples?`),h:()=>[tr('hmotnosť','weight'),tr('cena','price')],u:['kg','€'],r:[1,4]},
+ {t:(a,b,c)=>tr(`Auto prejde na ${a} l benzínu ${b} km. Koľko kilometrov prejde pri rovnakej spotrebe na ${c} l?`,`A car travels ${b} km on ${a} l of petrol. How many kilometres does it travel on ${c} l at the same consumption?`),h:()=>[tr('benzín','petrol'),tr('dráha','distance')],u:['l','km'],r:[12,20]},
+ {t:(a,b,c)=>tr(`Čerpadlo prečerpá za ${a} min ${b} l vody. Koľko litrov prečerpá za ${c} min?`,`A pump moves ${b} l of water in ${a} min. How many litres does it move in ${c} min?`),h:()=>[tr('čas','time'),tr('objem','volume')],u:['min','l'],r:[10,60]},
+ {t:(a,b,c)=>tr(`Stroj vyrobí za ${a} h ${b} ks súčiastok. Koľko kusov vyrobí rovnakým tempom za ${c} h?`,`A machine makes ${b} parts in ${a} h. How many parts does it make in ${c} h at the same rate?`),h:()=>[tr('čas','time'),tr('počet súčiastok','number of parts')],u:['h',''],r:[8,40],int:1},
+ {t:(a,b,c)=>tr(`Za ${a} m látky zaplatíme ${b} €. Koľko eur zaplatíme za ${c} m tej istej látky?`,`We pay ${b} € for ${a} m of fabric. How many euros do we pay for ${c} m of the same fabric?`),h:()=>[tr('dĺžka','length'),tr('cena','price')],u:['m','€'],r:[3,15]},
+ {t:(a,b,c)=>tr(`Do cesta na palacinky treba na ${a} dl mlieka ${b} g múky. Koľko gramov múky treba na ${c} dl mlieka?`,`Pancake batter needs ${b} g of flour for ${a} dl of milk. How many grams of flour are needed for ${c} dl of milk?`),h:()=>[tr('mlieko','milk'),tr('múka','flour')],u:['dl','g'],r:[40,60]},
+ {t:(a,b,c)=>tr(`Cyklista prejde za ${a} h ${b} km. Koľko kilometrov prejde rovnakou rýchlosťou za ${c} h?`,`A cyclist rides ${b} km in ${a} h. How many kilometres does the cyclist ride in ${c} h at the same speed?`),h:()=>[tr('čas','time'),tr('dráha','distance')],u:['h','km'],r:[12,25],max:8}
+];
+/* nepriama úmernosť: a, c z rozsahu ra (krok s), b z rozsahu rb */
+const NU=[
+ {t:(a,b,c)=>tr(`${a} robotníkov vykoná prácu za ${b} h. Za koľko hodín vykoná tú istú prácu rovnakým tempom ${c} robotníkov?`,`${a} workers do a job in ${b} h. How many hours does the same job take ${c} workers at the same rate?`),h:()=>[tr('počet robotníkov','number of workers'),tr('čas','time')],u:['','h'],ra:[5,20],rb:[4,30]},
+ {t:(a,b,c)=>tr(`Auto prejde trasu rýchlosťou ${a} km/h za ${b} h. Za koľko hodín prejde tú istú trasu rýchlosťou ${c} km/h?`,`A car covers a route at ${a} km/h in ${b} h. How many hours does the same route take at ${c} km/h?`),h:()=>[tr('rýchlosť','speed'),tr('čas','time')],u:['km/h','h'],ra:[40,120],s:10,rb:[2,8]},
+ {t:(a,b,c)=>tr(`${a} rovnakých čerpadiel naplní bazén za ${b} h. Za koľko hodín ho naplní ${c} takých čerpadiel?`,`${a} identical pumps fill a pool in ${b} h. How many hours does it take ${c} such pumps?`),h:()=>[tr('počet čerpadiel','number of pumps'),tr('čas','time')],u:['','h'],ra:[5,12],rb:[3,24]},
+ {t:(a,b,c)=>tr(`Zásoba krmiva vystačí pre ${a} koní na ${b} dní. Na koľko dní vystačí tá istá zásoba pre ${c} koní?`,`A supply of feed lasts ${a} horses for ${b} days. For how many days does the same supply last ${c} horses?`),h:()=>[tr('počet koní','number of horses'),tr('počet dní','number of days')],u:['',''],ra:[5,20],rb:[6,40],int:1},
+ {t:(a,b,c)=>tr(`Stuhu rozstriháme na ${a} rovnakých kusov dlhých ${b} cm. Koľko centimetrov bude mať jeden kus, ak tú istú stuhu rozstriháme na ${c} rovnakých kusov?`,`We cut a ribbon into ${a} equal pieces, each ${b} cm long. How many centimetres long is each piece if we cut the same ribbon into ${c} equal pieces?`),h:()=>[tr('počet kusov','number of pieces'),tr('dĺžka kusa','piece length')],u:['','cm'],ra:[5,20],rb:[6,40]},
+ {t:(a,b,c)=>tr(`Obdĺžnik má šírku ${a} cm a dĺžku ${b} cm. Koľko centimetrov má dĺžka obdĺžnika s rovnakým obsahom a šírkou ${c} cm?`,`A rectangle is ${a} cm wide and ${b} cm long. How many centimetres long is a rectangle with the same area that is ${c} cm wide?`),h:()=>[tr('šírka','width'),tr('dĺžka','length')],u:['cm','cm'],ra:[2,15],rb:[4,30],m:(a,b,c)=>a<b&&c<a*b/c}
+];
+
+/* ---------- typy úloh ---------- */
+/* mk(p) vráti: task (zadanie), q (krátky zápis), word (slovná úloha), ans + sep (výsledok), u (jednotka), steps, fig(koľko krokov je hotových), end (záver)
+   krok: t = pokyn, q = zápis s miestami {0}, {1}…, a = správne hodnoty, h = pomôcka, any = na poradí nezáleží, z = pomer v základnom tvare, ch = možnosti [text, správna] */
+const J=u=>u?(u=='°'?'°':' '+u):'';
+const UN=[['m','cm',100],['kg','g',1000],['h','min',60],['€',['centov','cents'],100]];
+const nz=s=>s.replace(/(\d) (?=(?:kg|km|cm|dl|min|ks|[lhmg€])(?![\p{L}]))/gu,'$1\u00a0'); /* číslo a jednotka na jednom riadku */
+const jed=u=>Array.isArray(u)?tr(...u):u;
+const krat=(A,B,G,zd)=>[
+ {t:tr(`Nájdi najväčší spoločný deliteľ čísel ${A} a ${B}.`,`Find the greatest common factor of ${A} and ${B}.`),q:`${tr('Najväčší spoločný deliteľ','Greatest common factor')}: {0}`,a:[G],h:tr(`Hľadaj najväčšie číslo, ktorým sa dá bezo zvyšku deliť ${A} aj ${B}.`,`Look for the largest number that divides both ${A} and ${B} without a remainder.`)},
+ {t:tr(`Obidva členy pomeru vydeľ číslom ${G}.`,`Divide both terms of the ratio by ${G}.`),q:`${rat(A,B)} = {0} : {1}`,a:[A/G,B/G],z:1,h:`${A} ${D()} ${G} = ?, ${B} ${D()} ${G} = ?`}];
+function deleny(p,C,k){ /* rozdelenie celku na 2 alebo 3 časti */
+ const c=C[p.v],P=k.map(x=>p[x]),s=P.reduce((x,y)=>x+y),d=p.n/s,L=c.l(),U=J(c.u),A=P.map(x=>r3(x*d)),col=['a','b','c'];
+ return{task:c.t(p),word:1,q:L.slice(0,P.length).join(', ')+(c.u?` (${c.u})`:'')+' =',ans:A,sep:P.length>2?';':tr('a','and'),l:L,u:c.u,
+  steps:[
+   {t:tr('Zisti, koľko rovnakých dielov je spolu.','Find how many equal parts there are altogether.'),q:`${P.join(' + ')} = {0}`,a:[s],h:tr('Sčítaj všetky členy pomeru.','Add all the terms of the ratio.')},
+   {t:tr('Vypočítaj veľkosť jedného dielu.','Calculate the size of one part.'),q:`${N(p.n)} ${D()} ${s} = {0}${U}`,a:[d],h:tr(`Celok ${N(p.n)}${U} rozdeľ na ${s} rovnakých dielov.`,`Split the whole ${N(p.n)}${U} into ${s} equal parts.`)},
+   {t:tr('Vypočítaj jednotlivé časti: počet dielov krát veľkosť dielu.','Calculate each share: number of parts times the size of one part.'),q:P.map((x,i)=>`<span>${L[i]}: ${x} ${X()} ${N(d)} = {${i}}${U}</span>`).join('<br style="flex-basis:100%">'),a:A,h:tr(`Jeden diel je ${N(d)}${U}. Vynásob ním každý člen pomeru.`,`One part is ${N(d)}${U}. Multiply each term of the ratio by it.`)}],
+  fig:i=>rows([{n:P,k:col,l:`${tr('Celok','Whole')} ${N(p.n)}${U} = ${P.map((x,j)=>`${L[j]} ${x}`).join(' + ')} ${tr('(počet dielov)','(number of parts)')}`,v:i>1?d:0}]),
+  end:`${tr('Skúška','Check')}: ${A.map(N).join(' + ')} = ${N(p.n)}`};
+}
+function troj(p,pr,o={}){ /* pr = priama; o: text, nadpisy, jednotky */
+ const x=r3(pr?p.b*p.c/p.a:p.a*p.b/p.c),[u,w]=pr?[p.c,p.a]:[p.a,p.c],[U1,U2]=(o.u||['','']).map(J),H=o.h?o.h():[];
+ const one=pr?p.b/p.a:p.a*p.b;
+ const st=[
+  {t:pr?tr('Zostav úmeru podľa šípok. Obidve šípky majú rovnaký smer, začni od x.','Set up the proportion following the arrows. Both arrows point the same way; start from x.'):tr('Zostav úmeru podľa šípok. Šípky majú opačný smer, na pravej strane začni od x, na ľavej tam, kde začína šípka.','Set up the proportion following the arrows. The arrows point in opposite ways; on the right start from x, on the left start where the arrow starts.'),q:`x : ${N(p.b)} = {0} : {1}`,a:[u,w],h:pr?tr(`Šípka vľavo ide od ${N(p.c)} k ${N(p.a)}.`,`The left arrow goes from ${N(p.c)} to ${N(p.a)}.`):tr(`Šípka vľavo ide od ${N(p.a)} k ${N(p.c)}.`,`The left arrow goes from ${N(p.a)} to ${N(p.c)}.`)},
+  {t:tr('Súčin vonkajších členov sa rovná súčinu vnútorných členov. Vypočítaj x.','The product of the outer terms equals the product of the inner terms. Calculate x.'),q:`x = (${N(p.b)} ${X()} ${N(u)}) ${D()} ${N(w)} = {0}${U2}`,a:[x],h:`${N(p.b)} ${X()} ${N(u)} = ${N(p.b*u)}, ${N(p.b*u)} ${D()} ${N(w)} = ?`}];
+ if(o.t)st.unshift({t:tr('Rozhodni, o akú úmernosť ide.','Decide which kind of proportion it is.'),
+  ch:[[tr('Priama úmernosť: koľkokrát sa zväčší prvá veličina, toľkokrát sa zväčší aj druhá.','Direct proportion: when the first quantity gets several times larger, the second gets the same number of times larger.'),pr],[tr('Nepriama úmernosť: koľkokrát sa zväčší prvá veličina, toľkokrát sa zmenší druhá.','Inverse proportion: when the first quantity gets several times larger, the second gets the same number of times smaller.'),!pr]],
+  h:tr(`Predstav si, že prvá veličina (${H[0]}) sa zdvojnásobí. Druhá veličina (${H[1]}) sa zdvojnásobí, alebo klesne na polovicu?`,`Imagine that the first quantity (${H[0]}) doubles. Does the second quantity (${H[1]}) double, or fall to a half?`)});
+ return{task:o.t?o.t(N(p.a),N(p.b),N(p.c)):tr(`Vyrieš trojčlenku. Šípky majú ${pr?'rovnaký smer (priama úmernosť)':'opačný smer (nepriama úmernosť)'}.`,`Solve the problem written with arrows. The arrows point ${pr?'the same way (direct proportion)':'in opposite ways (inverse proportion)'}.`),
+  word:!!o.t,sch:!o.t,q:`x${o.u?.[1]?` (${o.u[1]})`:''} =`,ans:[x],u:o.u?.[1],steps:st,
+  fig:i=>schema(p,U1,U2,H[0],H[1],o.t&&i<1?null:pr),
+  end:o.t?(pr?(fin(one)?tr(`Iný postup cez jednotku: na 1${U1} pripadá ${N(p.b)} : ${N(p.a)} = ${N(one)}${U2}, potom ${N(p.c)} · ${N(one)} = ${N(x)}${U2}.`,`Another way, through one unit: for 1${U1} it is ${N(p.b)} ÷ ${N(p.a)} = ${N(one)}${U2}, then ${N(p.c)} × ${N(one)} = ${N(x)}${U2}.`):tr(`Skúška: ${N(x)} · ${N(p.a)} = ${N(p.b)} · ${N(p.c)} = ${N(p.b*p.c)}.`,`Check: ${N(x)} × ${N(p.a)} = ${N(p.b)} × ${N(p.c)} = ${N(p.b*p.c)}.`))
+   :tr(`Skúška: súčin oboch veličín sa nemení, ${N(p.a)} · ${N(p.b)} = ${N(p.c)} · ${N(x)} = ${N(one)}.`,`Check: the product of the two quantities stays the same, ${N(p.a)} × ${N(p.b)} = ${N(p.c)} × ${N(x)} = ${N(one)}.`))
+   :`${tr('Skúška','Check')}: ${N(x)} ${X()} ${N(w)} = ${N(p.b)} ${X()} ${N(u)} = ${N(p.b*u)}`};
+}
+const zmena=t=>({
+ mk(p){const c=ZMENA[t][p.v],x=r3(p.n*p.a/p.b),d=p.n/p.b,U=J(c.u),up=p.a>p.b;
+  return{task:c.t(p),word:1,q:(c.u?`${tr('Výsledok','Result')} (${c.u})`:tr('Výsledok','Result'))+' =',ans:[x],u:c.u,
+   steps:[
+    {t:tr(`Porovnaj členy pomeru ${rat(p.a,p.b)}. Aký bude výsledok?`,`Compare the terms of the ratio ${rat(p.a,p.b)}. What will the result be like?`),ch:[[tr(`menší ako ${N(p.n)}`,`less than ${N(p.n)}`),!up],[tr(`väčší ako ${N(p.n)}`,`greater than ${N(p.n)}`),up]],h:tr('Ak je prvý člen pomeru menší ako druhý, hodnota sa zmenší. Ak je väčší, hodnota sa zväčší.','If the first term is less than the second, the value decreases. If it is greater, the value increases.')},
+    {t:tr(`Pôvodná hodnota má ${N(p.b)} rovnakých dielov. Vypočítaj jeden diel.`,`The original value consists of ${N(p.b)} equal parts. Calculate one part.`),q:`${N(p.n)} ${D()} ${N(p.b)} = {0}`,a:[d],h:tr(`Pôvodnú hodnotu vydeľ druhým členom pomeru, číslom ${N(p.b)}.`,`Divide the original value by the second term of the ratio, ${N(p.b)}.`)},
+    {t:tr(`Nová hodnota má ${N(p.a)} takých dielov. Vypočítaj ju.`,`The new value consists of ${N(p.a)} such parts. Calculate it.`),q:`${N(p.a)} ${X()} ${N(d)} = {0}${U}`,a:[x],h:tr(`Jeden diel je ${N(d)}. Vynásob ho prvým členom pomeru, číslom ${N(p.a)}.`,`One part is ${N(d)}. Multiply it by the first term of the ratio, ${N(p.a)}.`)}],
+   fig:i=>rows([{n:p.b,k:['a'],l:`${tr('Pôvodná hodnota','Original value')}: ${N(p.n)}${U}`,v:i>1?d:0},{n:p.a,k:['b'],l:tr('Nová hodnota','New value')+(i>2?`: ${N(x)}${U}`:''),v:i>1?d:0}]),
+   end:`${N(p.n)} ${X()} ${MAT.fr(N(p.a),N(p.b))} = ${N(x)}${U}`}},
+ gen(l){const v=R(0,2);return until(()=>{const[a,b]=copr(1,[5,9,9][l],(a,b)=>t=='zm'?a<b:a>b&&b>1),d=l==2?R(3,30)/2:R(2,[10,25][l]);return{v,a,b,n:r3(b*d)}},p=>l<2||p.n*p.a/p.b%1)},
+ own:{l:()=>[tr('Číslo','Number'),tr('Pomer','Ratio'),':'],d:t=='zm'?[60,3,5]:[60,5,3],mk:([n,a,b])=>a%1||b%1||(t=='zm'?a>=b:a<=b)?tr(`Členy pomeru musia byť celé čísla a prvý musí byť ${t=='zm'?'menší':'väčší'} ako druhý.`,`The terms must be whole numbers and the first must be ${t=='zm'?'less':'greater'} than the second.`):fin(n/b)&&fin(n*a/b)?{v:0,n,a,b}:null}
+});
+const RATOWN=[tr('Pomer','Ratio'),':'],CELE=()=>tr('Členy pomeru musia byť celé čísla.','The terms of the ratio must be whole numbers.');
+const TY={
+zap:{n:['Zápis pomeru','Writing a ratio'],
+ r:()=>tr('Pomer porovnáva dve hodnoty delením. Na poradí záleží: pomer 2 : 3 nie je to isté ako 3 : 2.','A ratio compares two values by division. The order matters: 2 : 3 is not the same as 3 : 2.'),
+ gen:l=>until(()=>{const k=l?R(2,l==1?6:5):1,[a,b]=copr(l?1:5,l?7:13);return{v:R(0,ZAP.length-1),m:l,a:a*k,b:b*k,o:l?R(0,1):0}},p=>p.a>4&&p.b>4),
+ mk(p){const c=tr(...ZAP[p.v]),T=p.a+p.b,w=c[p.m==2?1:0].replace(/\b[ABT]\b(?= )/g,(x,i)=>i==0&&x=='A'?x:({A:p.a,B:p.b,T})[x]);
+  const o=p.o?[1,0]:[0,1],V=o.map(i=>[p.a,p.b][i]),L=o.map(i=>c[2+i]),G=gcd(p.a,p.b),nm=[c[2],c[3]].map(s=>{s=s.replace(/^počtu/,'počet');return s[0].toUpperCase()+s.slice(1)});
+  const st=[];
+  if(p.m==2)st.push({t:tr(`Vypočítaj ${c[3].replace(/^počtu/,'počet')}.`,`Calculate the missing number of ${c[3]}.`),q:`${T} − ${p.a} = {0}`,a:[p.b],h:tr('Od celkového počtu odčítaj známu časť.','Subtract the known part from the total.')});
+  st.push({t:tr(`Zapíš pomer ${L[0]} k ${L[1]}. Dodrž poradie.`,`Write the ratio of ${L[0]} to ${L[1]}. Keep the order.`),q:'{0} : {1}',a:V,h:tr(`Prvý člen patrí k ${L[0]}, druhý k ${L[1]}.`,`The first term is the number of ${L[0]}, the second the number of ${L[1]}.`)});
+  if(G>1)st.push(...krat(...V,G));
+  return{task:`${w} ${p.m?tr(`Zapíš v základnom tvare pomer ${L[0]} k ${L[1]}.`,`Write the ratio of ${L[0]} to ${L[1]} in its simplest form.`):tr(`Zapíš pomer ${L[0]} k ${L[1]}.`,`Write the ratio of ${L[0]} to ${L[1]}.`)}`,
+   word:1,q:tr('Pomer:','Ratio:'),ans:V.map(x=>x/G),sep:':',steps:st,
+   fig:i=>rows([{n:p.a,k:['a'],l:nm[0]},{n:p.b,k:['b'],l:p.m==2&&i<1?nm[1]+': ?':nm[1]}].slice(0,p.m==2&&i<1?1:2)),
+   end:tr(`Opačný pomer by bol ${rat(V[1]/G,V[0]/G)}.`,`The ratio in the opposite order would be ${rat(V[1]/G,V[0]/G)}.`)}}},
+zjed:{n:['Zjednodušovanie pomeru','Simplifying a ratio'],
+ r:()=>tr('Pomer zjednodušíme (krátime) tak, že obidva členy vydelíme tým istým číslom. Hodnota pomeru sa nezmení.','We simplify a ratio by dividing both terms by the same number. The value of the ratio does not change.'),
+ gen:l=>until(()=>{const d=R(2,[5,7,12][l]),e=l?R(1,3):1,[x,y]=copr(1,[7,9,12][l]);return{a:x*d*e,b:y*d*e,d}},p=>l<2||p.d>5),
+ mk(p){const A=p.a/p.d,B=p.b/p.d,g=gcd(A,B);
+  return{task:tr(`Zjednoduš pomer číslom ${p.d}.`,`Simplify the ratio by ${p.d}.`),q:rat(p.a,p.b)+' =',ans:[A,B],sep:':',
+   steps:[
+    {t:tr(`Obidva členy vydeľ číslom ${p.d}.`,`Divide both terms by ${p.d}.`),q:`<span>${p.a} ${D()} ${p.d} = {0}</span><span>${p.b} ${D()} ${p.d} = {1}</span>`,a:[A,B],h:tr(`Koľkokrát sa ${p.d} zmestí do ${p.a} a koľkokrát do ${p.b}?`,`How many times does ${p.d} go into ${p.a}, and into ${p.b}?`)},
+    {t:tr('Zapíš zjednodušený pomer.','Write the simplified ratio.'),q:`${rat(p.a,p.b)} = {0} : {1}`,a:[A,B],h:tr('Poradie členov ostáva rovnaké.','The order of the terms stays the same.')},
+    {t:tr(`Dá sa pomer ${rat(A,B)} ešte zjednodušiť?`,`Can the ratio ${rat(A,B)} be simplified further?`),ch:[[tr('Áno','Yes'),g>1],[tr('Nie, je v základnom tvare','No, it is in its simplest form'),g==1]],h:tr(`Majú čísla ${A} a ${B} spoločného deliteľa väčšieho ako 1?`,`Do ${A} and ${B} have a common factor greater than 1?`)}],
+   fig:i=>rows([{n:p.a,k:['a'],l:`${p.a}`,g:i?p.d:0},{n:p.b,k:['b'],l:`${p.b}`,g:i?p.d:0}]),
+   end:g>1?tr(`Pomer sa dá ešte krátiť číslom ${g}. Základný tvar je ${rat(A/g,B/g)}.`,`The ratio can still be simplified by ${g}. Its simplest form is ${rat(A/g,B/g)}.`):tr(`${rat(A,B)} je základný tvar pomeru.`,`${rat(A,B)} is the simplest form of the ratio.`)}},
+ own:{l:()=>[tr('Pomer','Ratio'),':',tr('Zjednodušiť číslom','Simplify by')],d:[12,18,3],mk:([a,b,d])=>a%d||b%d||a%1||b%1||d%1||d<2?tr('Týmto číslom sa nedajú deliť obidva členy bezo zvyšku.','Both terms must be divisible by this number without a remainder.'):{a,b,d}}},
+rozs:{n:['Rozširovanie pomeru','Expanding a ratio'],
+ r:()=>tr('Pomer rozšírime tak, že obidva členy vynásobíme tým istým číslom (rôznym od nuly). Hodnota pomeru sa nezmení.','We expand a ratio by multiplying both terms by the same number (not zero). The value of the ratio does not change.'),
+ gen:l=>{const[a,b]=copr(1,[6,9,12][l]);return{a,b,k:R(2,[5,9,12][l]),m:l==2?R(1,2):0}},
+ mk(p){const A=p.a*p.k,B=p.b*p.k,z=p.m==1?[p.a,A]:[p.b,B],f=i=>rows([{n:p.a,k:['a'],l:`${p.a}`},{n:p.b,k:['b'],l:`${p.b}`}]);
+  if(p.m)return{task:tr('Doplň chýbajúci člen tak, aby sa pomery rovnali.','Fill in the missing term so that the ratios are equal.'),q:p.m==1?`${rat(p.a,p.b)} = ${A} : ?`:`${rat(p.a,p.b)} = ? : ${B}`,no:1,ans:[p.m==1?B:A],
+   steps:[{t:tr('Zisti, akým číslom sme pomer rozšírili.','Find the number the ratio was expanded by.'),q:`${z[1]} ${D()} ${z[0]} = {0}`,a:[p.k],h:tr(`Koľkokrát je ${z[1]} viac ako ${z[0]}?`,`How many times larger is ${z[1]} than ${z[0]}?`)},
+    {t:tr('Rovnakým číslom vynásob aj druhý známy člen.','Multiply the other known term by the same number.'),q:`${p.m==1?p.b:p.a} ${X()} ${p.k} = {0}`,a:[p.m==1?B:A],h:tr(`Pomer sme rozšírili číslom ${p.k}.`,`The ratio was expanded by ${p.k}.`)}],
+   fig:f,end:`${rat(p.a,p.b)} = ${rat(A,B)}`};
+  return{task:tr(`Rozšír pomer číslom ${p.k}.`,`Expand the ratio by ${p.k}.`),q:rat(p.a,p.b)+' =',ans:[A,B],sep:':',
+   steps:[{t:tr(`Obidva členy vynásob číslom ${p.k}.`,`Multiply both terms by ${p.k}.`),q:`<span>${p.a} ${X()} ${p.k} = {0}</span><span>${p.b} ${X()} ${p.k} = {1}</span>`,a:[A,B],h:tr(`Každý dielik sa rozdelí na ${p.k} menších, preto násobíme obidva členy.`,`Each part splits into ${p.k} smaller ones, so we multiply both terms.`)},
+    {t:tr('Zapíš rozšírený pomer.','Write the expanded ratio.'),q:`${rat(p.a,p.b)} = {0} : {1}`,a:[A,B],h:tr('Poradie členov ostáva rovnaké.','The order of the terms stays the same.')}],
+   fig:i=>i?rows([{n:A,k:['a'],l:`${p.a} ${X()} ${p.k}`,g:p.k},{n:B,k:['b'],l:`${p.b} ${X()} ${p.k}`,g:p.k}])||f():f(),
+   end:tr(`Rovnaké pomery: ${[1,2,3,4].map(i=>rat(p.a*i,p.b*i)).join(' = ')} = …`,`Equal ratios: ${[1,2,3,4].map(i=>rat(p.a*i,p.b*i)).join(' = ')} = …`)}},
+ own:{l:()=>[tr('Pomer','Ratio'),':',tr('Rozšíriť číslom','Expand by')],d:[2,3,4],mk:([a,b,k])=>a%1||b%1||k%1||k<2?tr('Zadaj celé čísla, rozširovať treba číslom aspoň 2.','Enter whole numbers; expand by 2 or more.'):{a,b,k,m:0}}},
+zakl:{n:['Základný tvar pomeru','Simplest form of a ratio'],
+ r:()=>tr('Pomer je v základnom tvare, keď sú jeho členy celé čísla bez spoločného deliteľa väčšieho ako 1. Pri rôznych jednotkách najprv premeň na rovnaké, desatinné čísla najprv rozšír na celé.','A ratio is in its simplest form when its terms are whole numbers with no common factor greater than 1. If the units differ, convert them first; expand decimals to whole numbers first.'),
+ gen:l=>l<2?until(()=>{const[x,y]=copr(1,[7,12][l]),k=R(2,[9,16][l]);return{a:x*k,b:y*k,k}},p=>!l||p.k>5)
+  :R(0,1)?until(()=>({a:R(3,60)/10,b:R(3,60)/10}),p=>(p.a%1||p.b%1)&&p.a!=p.b&&gcd(Math.round(p.a*10),Math.round(p.b*10))>1)
+  :until(()=>{const u=R(0,3);return{a:R(1,5),b:R(1,19)*(u==1?50:5),u,o:R(0,1)}},p=>gcd(p.a*UN[p.u][2],p.b)>4&&p.a*UN[p.u][2]!=p.b),
+ mk(p){const un=UN[p.u],st=[];let A=p.a,B=p.b,q=rat(A,B);
+  if(un){const j=jed(un[1]);A*=un[2];let z=[`${p.a} ${un[0]}`,`${p.b} ${j}`];if(p.o){z.reverse();[A,B]=[B,A]}q=z.join(' : ');
+   st.push({t:tr(`Premeň na rovnaké jednotky (${j}).`,`Convert to the same units (${j}).`),q:`${p.a} ${un[0]} = {0} ${j}`,a:[p.a*un[2]],h:`1 ${un[0]} = ${un[2]} ${j}`})}
+  else if(A%1||B%1){const k=[10,100,1000].find(k=>Math.abs(A*k-Math.round(A*k))+Math.abs(B*k-Math.round(B*k))<1e-6);A=Math.round(A*k);B=Math.round(B*k);
+   st.push({t:tr(`Odstráň desatinné čiarky: pomer rozšír číslom ${k}.`,`Remove the decimals: expand the ratio by ${k}.`),q:`${q} = {0} : {1}`,a:[A,B],h:tr(`Obidva členy vynásob číslom ${k}.`,`Multiply both terms by ${k}.`)})}
+  const G=gcd(A,B);st.push(...krat(A,B,G));
+  return{task:tr('Zapíš pomer v základnom tvare.','Write the ratio in its simplest form.'),q:q+' =',ans:[A/G,B/G],sep:':',steps:st,
+   fig:i=>rows([{n:A,k:['a'],l:`${A}`,g:i>=st.length-1&&G>1?G:0},{n:B,k:['b'],l:`${B}`,g:i>=st.length-1&&G>1?G:0}]),
+   end:tr(`Čísla ${A/G} a ${B/G} už nemajú spoločného deliteľa väčšieho ako 1.`,`The numbers ${A/G} and ${B/G} have no common factor greater than 1.`)}},
+ own:{l:()=>[tr('Pomer','Ratio'),':'],d:[18,24],mk:([a,b])=>({a,b})}},
+roz2:{n:['Jednoduchý pomer','Two-part ratio'],
+ r:()=>tr('Sčítaj členy pomeru, tým zistíš počet dielov. Celok vydeľ počtom dielov a veľkosťou jedného dielu vynásob každý člen pomeru.','Add the terms to find the number of parts. Divide the whole by the number of parts, then multiply each term by the size of one part.'),
+ gen:l=>until(()=>{const[a,b]=copr(1,[5,9,9][l]),d=l==2?R(5,40)/2:R(2,[10,20][l]);return{v:R(0,ROZ2.length-1),a,b,n:(a+b)*d,d}},p=>(!ROZ2[p.v].m||ROZ2[p.v].m(p))&&(l<2||p.d%1)),
+ mk:p=>deleny(p,ROZ2,['a','b']),
+ own:{l:()=>[tr('Celok','Whole'),tr('Pomer','Ratio'),':'],d:[120,3,5],mk:([n,a,b])=>a%1||b%1?CELE():fin(n/(a+b))?{v:0,n,a,b}:null}},
+roz3:{n:['Postupný pomer','Three-part ratio'],
+ r:()=>tr('Postupný pomer a : b : c má tri členy. Postup je rovnaký: súčet členov je počet dielov, celok vydelíme počtom dielov a násobíme.','The ratio a : b : c has three terms. The method is the same: the sum of the terms is the number of parts; divide the whole by it and multiply.'),
+ gen:l=>until(()=>{const v=R(0,ROZ3.length-1),h=[5,8,9][l],a=R(1,h),b=R(1,h),c=R(1,h),s=a+b+c,d=v==4?180/s:l==2?R(5,30)/2:R(2,[10,16][l]);return{v,a,b,c,n:r3(s*d),d}},p=>gcd(gcd(p.a,p.b),p.c)==1&&(p.a!=p.b||p.b!=p.c)&&fin(p.d*2)&&p.d*2%1==0&&(l==2?p.v==4||p.d%1:p.d%1==0)&&(!ROZ3[p.v].m||ROZ3[p.v].m(p))),
+ mk:p=>deleny(p,ROZ3,['a','b','c']),
+ own:{l:()=>[tr('Celok','Whole'),tr('Pomer','Ratio'),':',':'],d:[180,2,3,4],mk:([n,a,b,c])=>a%1||b%1||c%1?CELE():fin(n/(a+b+c))?{v:0,n,a,b,c}:null}},
+spoj:{n:['Zostavenie postupného pomeru','Building a three-part ratio'],
+ r:()=>tr('Ak poznáš a : b aj b : c, rozšír obidva pomery tak, aby mal spoločný člen b rovnakú hodnotu. Potom ich spoj do a : b : c.','If you know a : b and b : c, expand both ratios so that the shared term b has the same value. Then join them into a : b : c.'),
+ gen:l=>until(()=>{const h=[7,7,9][l],[a,b]=copr(1,h),[c,d]=copr(1,h);return{a,b,c,d}},p=>p.b!=p.c&&p.b>1&&p.c>1&&(l==0?p.b%p.c==0||p.c%p.b==0:p.b%p.c&&p.c%p.b)&&(l<2||gcd(p.b,p.c)>1||lcm(p.b,p.c)>30)),
+ mk(p){const L=lcm(p.b,p.c),k=L/p.b,m=L/p.c,A=[p.a*k,L,p.d*m];
+  return{task:tr(`Platí a : b = ${rat(p.a,p.b)} a zároveň b : c = ${rat(p.c,p.d)}. Zostav postupný pomer a : b : c v základnom tvare.`,`We know that a : b = ${rat(p.a,p.b)} and b : c = ${rat(p.c,p.d)}. Find the ratio a : b : c in its simplest form.`),word:1,q:'a : b : c =',ans:A,sep:':',
+   steps:[{t:tr(`Člen b je v prvom pomere ${p.b}, v druhom ${p.c}. Nájdi ich najmenší spoločný násobok.`,`The term b is ${p.b} in the first ratio and ${p.c} in the second. Find their least common multiple.`),q:`${tr('Najmenší spoločný násobok','Least common multiple')}: {0}`,a:[L],h:tr(`Hľadaj najmenšie číslo deliteľné ${p.b} aj ${p.c}.`,`Look for the smallest number divisible by both ${p.b} and ${p.c}.`)},
+    {t:tr(`Rozšír obidva pomery tak, aby b = ${L}.`,`Expand both ratios so that b = ${L}.`),q:`<span>a : b = ${rat(p.a,p.b)} = {0} : ${L}</span><br style="flex-basis:100%"><span>b : c = ${rat(p.c,p.d)} = ${L} : {1}</span>`,a:[A[0],A[2]],h:tr(`Prvý pomer rozšír číslom ${k}, druhý číslom ${m}.`,`Expand the first ratio by ${k} and the second by ${m}.`)},
+    {t:tr('Spoj ich do postupného pomeru.','Join them into one ratio.'),q:'a : b : c = {0} : {1} : {2}',a:A,h:tr('Spoločný člen b napíš iba raz, do stredu.','Write the shared term b only once, in the middle.')}],
+   fig:i=>i>1?rows([{n:A[0],k:['a'],l:'a'},{n:A[1],k:['b'],l:'b'},{n:A[2],k:['c'],l:'c'}]):'',
+   end:tr(`Skúška: ${rat(A[0],A[1])} = ${rat(p.a,p.b)}, ${rat(A[1],A[2])} = ${rat(p.c,p.d)}`,`Check: ${rat(A[0],A[1])} = ${rat(p.a,p.b)} and ${rat(A[1],A[2])} = ${rat(p.c,p.d)}`)}}},
+obm:{n:['Obmeny príkladov','Variations'],
+ r:()=>tr('Nie vždy poznáš celok. Zisti, koľko dielov pripadá na známu hodnotu (jednu časť alebo rozdiel), vypočítaj jeden diel a potom to, na čo sa úloha pýta.','You do not always know the whole. Find how many parts the known value stands for (one share or the difference), calculate one part and then what the question asks for.'),
+ gen:l=>until(()=>{const v=R(0,3),c=OBM[v],[a,b]=copr(1,[6,9,9][l]),d=c.int?R(6,40):l==2&&R(0,1)?R(3,30)/2:R(2,[8,15,15][l]);return{v,m:l,a,b,d}},p=>(!OBM[p.v].sm&&p.m<2||p.a<p.b)&&(p.m<2||p.b-p.a>1)),
+ mk(p){const c=OBM[p.v],L=c.l(),U=J(c.u),k=p.m==2?p.b-p.a:p.a,K=r3(k*p.d),w=p.m?p.a+p.b:p.b,x=r3(w*p.d);
+  return{task:`${c.i(p)} ${c.z(p.m,N(K))}`,word:1,q:(p.m?tr('Spolu','Together'):L[1])+(c.u?` (${c.u})`:'')+' =',ans:[x],u:c.u,
+   steps:[
+    p.m==2?{t:tr(`Koľko dielov tvorí rozdiel ${N(K)}${U}?`,`How many parts make up the difference of ${N(K)}${U}?`),q:`${p.b} − ${p.a} = {0}`,a:[k],h:tr('Odčítaj menší člen pomeru od väčšieho.','Subtract the smaller term of the ratio from the larger one.')}
+     :{t:tr(`Koľko dielov pripadá na hodnotu ${N(K)}${U}?`,`How many parts does ${N(K)}${U} stand for?`),q:`${L[0]}: {0} ${tr('(počet dielov)','(number of parts)')}`,a:[k],h:tr(`${L[0]} je v pomere ${rat(p.a,p.b)} na prvom mieste.`,`${L[0]} comes first in the ratio ${rat(p.a,p.b)}.`)},
+    {t:tr('Vypočítaj veľkosť jedného dielu.','Calculate the size of one part.'),q:`${N(K)} ${D()} ${k} = {0}${U}`,a:[p.d],h:tr(`Hodnotu ${N(K)}${U} rozdeľ na počet dielov, ktorý jej patrí.`,`Split ${N(K)}${U} into the number of parts it stands for.`)},
+    ...(p.m?[{t:tr('Koľko dielov je spolu?','How many parts are there altogether?'),q:`${p.a} + ${p.b} = {0}`,a:[w],h:tr('Sčítaj členy pomeru.','Add the terms of the ratio.')}]:[]),
+    {t:tr('Vypočítaj výsledok.','Calculate the result.'),q:`${w} ${X()} ${N(p.d)} = {0}${U}`,a:[x],h:tr('Počet dielov vynásob veľkosťou jedného dielu.','Multiply the number of parts by the size of one part.')}],
+   fig:i=>rows([{n:p.a,k:['a'],l:`${L[0]}`,v:i>1?p.d:0},{n:p.b,k:['b'],l:`${L[1]}`,v:i>1?p.d:0,od:p.m==2?p.a:null}]),
+   end:`${L[0]}: ${N(p.a*p.d)}${U}, ${L[1]}: ${N(p.b*p.d)}${U}`}}},
+zm:{n:['Zmenšovanie v danom pomere','Decreasing in a given ratio'],r:()=>tr('Zmenšiť číslo v pomere a : b znamená vynásobiť ho zlomkom a/b, kde a < b. Číslo vydelíme druhým členom a vynásobíme prvým.','To decrease a number in the ratio a : b, multiply it by the fraction a/b, where a < b. Divide by the second term and multiply by the first.'),...zmena('zm')},
+zv:{n:['Zväčšovanie v danom pomere','Increasing in a given ratio'],r:()=>tr('Zväčšiť číslo v pomere a : b znamená vynásobiť ho zlomkom a/b, kde a > b. Číslo vydelíme druhým členom a vynásobíme prvým.','To increase a number in the ratio a : b, multiply it by the fraction a/b, where a > b. Divide by the second term and multiply by the first.'),...zmena('zv')},
+um:{n:['Riešenie úmery','Solving a proportion'],
+ r:()=>tr('Úmera je rovnosť dvoch pomerov. Súčin vonkajších členov sa rovná súčinu vnútorných členov: ak a : b = c : d, tak a · d = b · c.','A proportion says that two ratios are equal. The product of the outer terms equals the product of the inner terms: if a : b = c : d, then a × d = b × c.'),
+ gen:l=>until(()=>{const[a,b]=copr(1,[6,9,9][l]),h=l==2?2:1,k=R(2,[5,8,15][l])/h,m=R(2,[5,8,15][l])/h;return{t:[a*k,b*k,a*m,b*m],i:l?R(0,3):0}},p=>p.t[0]!=p.t[2]&&(l<2||p.t.some(x=>x%1))),
+ mk(p){const i=p.i,x=p.t[i],q=p.t[3-i],[u,w]=i%3?[p.t[0],p.t[3]]:[p.t[1],p.t[2]],s=u*w,T=p.t.map((y,j)=>j==i?'x':N(y)),e=`${T[0]} : ${T[1]} = ${T[2]} : ${T[3]}`;
+  return{task:tr('Vypočítaj neznámy člen úmery.','Calculate the unknown term of the proportion.'),q:e,no:1,x:1,ans:[x],
+   steps:[{t:tr(`Neznáma x je ${i%3?'vnútorný':'vonkajší'} člen. Doplň rovnosť súčinov.`,`The unknown x is an ${i%3?'inner':'outer'} term. Complete the equality of products.`),q:`${N(q)} ${X()} x = {0} ${X()} {1}`,a:[u,w],any:1,h:tr('Vonkajšie členy sú prvý a štvrtý, vnútorné sú druhý a tretí.','The outer terms are the first and the fourth; the inner terms are the second and the third.')},
+    {t:tr('Vypočítaj súčin.','Calculate the product.'),q:`${N(u)} ${X()} ${N(w)} = {0}`,a:[s],h:tr('Vynásob dva známe členy.','Multiply the two known terms.')},
+    {t:tr(`Obidve strany vydeľ číslom ${N(q)}.`,`Divide both sides by ${N(q)}.`),q:`x = ${N(s)} ${D()} ${N(q)} = {0}`,a:[x],h:tr(`Koľkokrát sa ${N(q)} zmestí do ${N(s)}?`,`How many times does ${N(q)} go into ${N(s)}?`)}],
+   fig:()=>'',end:`${tr('Skúška','Check')}: ${rat(...p.t.slice(0,2))} = ${rat(...p.t.slice(2))}, ${N(p.t[0])} ${X()} ${N(p.t[3])} = ${N(p.t[1])} ${X()} ${N(p.t[2])}`}},
+ own:{l:()=>['x : ','=',':'],d:[6,10,4],mk:([b,c,d])=>fin(b*c/d)&&fin(b*c)?{t:[r3(b*c/d),b,c,d],i:0}:null}},
+tro:{n:['Trojčlenka so šípkami','The rule of three with arrows'],
+ r:()=>tr('Šípky ukazujú, v akom poradí zapíšeme pomery. Pri priamej úmernosti majú rovnaký smer, pri nepriamej opačný. Začíname od x.','The arrows show the order in which we write the ratios. In direct proportion they point the same way, in inverse proportion in opposite ways. We start from x.'),
+ gen:l=>until(()=>({m:R(0,1),a:R(2,[9,15,20][l]),b:R(2,[20,40,60][l]),c:R(2,[9,15,20][l])}),p=>{const x=p.m?p.b*p.c/p.a:p.a*p.b/p.c;return p.a!=p.c&&(l==2?x%1&&x*4%1==0:x%1==0)&&(l||x<=60)&&x>1}),
+ mk:p=>troj(p,!!p.m)},
+pu:{n:['Úlohy na priamu úmernosť','Direct proportion problems'],
+ r:()=>tr('Priama úmernosť: koľkokrát sa zväčší jedna veličina, toľkokrát sa zväčší aj druhá. Podiel oboch veličín je stále rovnaký.','Direct proportion: when one quantity gets several times larger, the other gets the same number of times larger. Their quotient stays the same.'),
+ gen:l=>until(()=>{const v=R(0,PU.length-1),c=PU[v],h=Math.min(c.max||99,[6,12,15][l]);let a=R(2,h),d=R(2,l?h:c.max||12),b=l<2?a*R(...c.r):R(a*c.r[0],a*c.r[1]);return{v,a,b,c:d}},p=>p.a!=p.c&&(l?1:p.c%p.a==0)&&(l<2||p.b%p.a&&fin(p.b*p.c/p.a*100)&&p.b*p.c/p.a*(PU[p.v].int?1:PU[p.v].u[1]=='€'?10:2)%1==0)),
+ mk:p=>troj(p,true,PU[p.v])},
+nu:{n:['Úlohy na nepriamu úmernosť','Inverse proportion problems'],
+ r:()=>tr('Nepriama úmernosť: koľkokrát sa zväčší jedna veličina, toľkokrát sa zmenší druhá. Súčin oboch veličín je stále rovnaký.','Inverse proportion: when one quantity gets several times larger, the other gets the same number of times smaller. Their product stays the same.'),
+ gen:l=>until(()=>{const v=R(0,NU.length-1),c=NU[v],s=c.s||1,g=()=>s*R(c.ra[0]/s,c.ra[1]/s);return{v,a:g(),b:R(...c.rb),c:g()}},p=>{const c=NU[p.v],x=p.a*p.b/p.c;return p.a!=p.c&&x>=1.5&&x<=(c.u[1]=='h'&&c.s?12:60)&&(!c.m||c.m(p.a,p.b,p.c))&&(l==0?x%1==0&&(p.a%p.c==0||p.c%p.a==0):l==1?x%1==0&&p.a%p.c&&p.c%p.a:c.int?x%1==0&&p.a*p.b>150&&p.a%p.c&&p.c%p.a:x%1&&x*4%1==0)}),
+ mk:p=>troj(p,false,NU[p.v])}
+};
+const TABS=[['pomer',['Pomer','Ratio'],['zap','zjed','rozs','zakl']],['rozdelovanie',['Rozdeľovanie v pomere','Dividing in a ratio'],['roz2','roz3','spoj','obm']],['zmena',['Zmena v pomere','Changing in a ratio'],['zm','zv']],['trojclenka',['Trojčlenka (úmera)','Rule of three'],['um','tro']],['priama',['Priama úmernosť','Direct proportion'],['pu']],['nepriama',['Nepriama úmernosť','Inverse proportion'],['nu']]];
+const LV=[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],ORD=TABS.flatMap(t=>t[2]);
+
+/* ---------- stav ---------- */
+let st={t:'zap',l:0,n:{}};
+try{const s=JSON.parse(localStorage.getItem('pomer-v1'));if(s&&TY[s.t]&&LV[s.l]&&s.n)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('pomer-v1',JSON.stringify(st))}catch(e){}};
+const tab=()=>TABS.find(t=>t[2].includes(st.t));
+let S,B; /* S: príklad p, i = hotové kroky, err, help, hint = pomôcka otvorená, demo = iba ukážka postupu */
+function start(p,x={}){S={p:p||TY[st.t].gen(st.l),i:0,err:0,help:0,hint:false,...x};B=TY[st.t].mk(S.p);if(S.demo)S.i=B.steps.length;render()}
+function choose(t){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start()}
+
+/* ---------- vykreslenie ---------- */
+const vysl=b=>b.ans.map((x,i)=>(i?` ${b.sep} `.replace(' ;',';'):'')+N(x)).join('');
+const doplnene=s=>s.ch?`<b>${s.ch.find(c=>c[1])[0]}</b>`:s.q.replace(/\{(\d)\}/g,(_,i)=>`<b>${N(s.a[i])}</b>`);
+const pole=s=>s.q.replace(/\{(\d)\}/g,(_,i)=>`<input data-i="${i}" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${tr('Doplň číslo','Fill in the number')}">`);
+function ctl(){
+ const t=tab(),T=TY[st.t],od=T.own;
+ $('#nav').innerHTML=TABS.map((x,i)=>`<a href="#${x[0]}"${x==t?' aria-current="page"':''}>${i+1}. ${tr(...x[1])}</a>`).join('');
+ $('#nav [aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#ctl').innerHTML=`<h2>${tr(...t[1])}</h2>
+ ${t[2].length>1?`<div class="seg" role="group" aria-label="${tr('Typ príkladu','Type of question')}">${t[2].map(k=>`<button type="button" data-t="${k}" aria-pressed="${k==st.t}"><span>${tr(...TY[k].n)}</span>${st.n[k]?`<span style="white-space:nowrap" aria-label="${tr('vyriešené','solved')}: ${st.n[k]}">✓ ${st.n[k]}</span>`:''}</button>`).join('')}</div>`:''}
+ <div role="group" aria-label="${tr('Náročnosť','Difficulty')}"><span class="lb">${tr('Náročnosť','Difficulty')}</span><div class="lv">${LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i==st.l}">${tr(...l)}</button>`).join('')}</div></div>
+ <button type="button" class="p" data-new>${tr('Nový príklad','New problem')}</button>
+ ${od?`<details><summary>${tr('Zadať vlastný príklad','Enter your own problem')}</summary><form id="own" novalidate>${od.l().map((l,i)=>`<label>${l}<input inputmode="decimal" autocomplete="off" value="${N(od.d[i])}"></label>`).join('')}<button>${tr('Použiť','Use')}</button><p aria-live="polite"></p></form></details>`:''}
+ <p class="rule"><b>${tr('Pravidlo.','Rule.')}</b> ${T.r()}</p>`;
+}
+function render(vals){
+ ctl();
+ const n=B.steps.length,done=S.i>=n,s=B.steps[S.i],nx=ORD[ORD.indexOf(st.t)+1];
+ $('#stage').innerHTML=`<p class="task">${nz(B.task)}</p>${B.word||B.sch?'':`<p class="big">${B.q}${B.no?'':' ?'}</p>`}
+ <div class="fig">${B.fig(S.i)}</div>
+ <ol class="steps">${B.steps.slice(0,S.i).map((x,i)=>`<li><p>${i+1}. ${x.t}</p><div class="eq"${x.ch?' style="font-size:18px"':''}>${doplnene(x)}</div></li>`).join('')}
+ ${done?'':`<li><p id="kr"><b>${tr(`Krok ${S.i+1} z ${n}.`,`Step ${S.i+1} of ${n}.`)}</b> ${s.t}</p>
+ <form id="f" novalidate style="display:grid;gap:12px" aria-labelledby="kr">${s.ch?`<div class="ch">${s.ch.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div>`:`<div class="eq">${pole(s)}</div>`}
+ <p class="fb bad" aria-live="polite"></p>${S.hint?`<p class="hint">${s.h}</p>`:''}
+ <div class="act">${s.ch?'':`<button class="p">${tr('Skontrolovať','Check')}</button>`}${S.hint?'':`<button type="button" data-hint>${tr('Pomôcka','Hint')}</button>`}<button type="button" data-show>${tr('Ukázať tento krok','Show this step')}</button></div></form></li>`}</ol>
+ ${done?`<div class="end" tabindex="-1"><p class="okt"><b>${S.demo?tr('Postup riešenia','Solution'):S.err||S.help?tr('Hotovo, príklad je vyriešený.','Done, the problem is solved.'):tr('Výborne, bez jedinej chyby!','Excellent, no mistakes!')}</b></p>
+ <p class="big">${tr('Výsledok','Result')}: ${B.l?B.ans.map((x,i)=>`${B.l[i]} ${N(x)}${J(B.u)}`).join(', '):(B.x||B.sch?'x = ':'')+vysl(B)+J(B.u)}</p><p>${B.end}</p>
+ <div class="act"><button type="button" class="p" data-new>${tr('Ďalší príklad','Next problem')}</button>${nx?`<button type="button" data-t="${nx}">${tr('Ďalej','Go on')}: ${tr(...TY[nx].n)} →</button>`:`<button type="button" data-mat="test">${tr('Preskúšať sa','Test yourself')}</button>`}</div></div>`:''}`;
+ if(vals)$('#f')?.querySelectorAll('input').forEach((e,i)=>e.value=vals[i]??'');
+}
+const zaostri=()=>($('#f input, #f .ch button')||$('.end'))?.focus({preventScroll:false});
+function dalej(){
+ S.i++;S.hint=false;
+ if(S.i==B.steps.length){st.n[st.t]=(st.n[st.t]||0)+1;save();window.MAT?.practice('pomer',{err:S.err,help:S.help})}
+ render();zaostri();
+}
+function chyba(txt,zapocitaj=true){if(zapocitaj)S.err++;$('.fb').textContent=txt}
+
+document.addEventListener('submit',e=>{
+ if(e.target.id=='f'){
+  e.preventDefault();const s=B.steps[S.i];if(s.ch)return;
+  const inp=[...e.target.querySelectorAll('input')],v=inp.map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d);
+  inp.forEach(n=>n.classList.remove('w'));
+  if(v.includes(null)){chyba(tr('Doplň do každého políčka číslo.','Write a number in every box.'),false);inp[v.indexOf(null)].focus();return}
+  const eq=(x,y)=>Math.abs(x-y)<1e-9,by=inp.map(n=>s.a[+n.dataset.i]);
+  let ok=v.map((x,i)=>eq(x,by[i]));
+  if(s.any&&eq(v[0],by[1])&&eq(v[1],by[0]))ok=[true,true];
+  if(ok.every(Boolean))return dalej();
+  inp.forEach((n,i)=>n.classList.toggle('w',!ok[i]));
+  chyba(s.a.length==2&&eq(v[0],by[1])&&eq(v[1],by[0])?tr('Čísla sú správne, ale v opačnom poradí.','The numbers are right, but in the wrong order.'):s.z&&v[1]&&eq(v[0]/v[1],by[0]/by[1])?tr('Pomer má správnu hodnotu, ale nie je v základnom tvare.','The ratio has the right value, but it is not in its simplest form.'):tr('Ešte to nie je správne. Prepočítaj červené políčka alebo si otvor pomôcku.','Not quite right. Check the red boxes or open the hint.'));
+  inp[ok.indexOf(false)].select();
+ }
+ if(e.target.id=='own'){
+  e.preventDefault();const v=[...e.target.querySelectorAll('input')].map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d),er=e.target.querySelector('p');
+  if(v.some(x=>!x||x<0||x>100000||!fin(x))){er.textContent=tr('Zadaj kladné čísla, najviac 100 000 a najviac 3 desatinné miesta.','Enter positive numbers up to 100,000 with at most 3 decimal places.');return}
+  const p=TY[st.t].own.mk(v);
+  if(!p||typeof p=='string'){er.textContent=p||tr('Pri týchto číslach nevyjde presný výsledok. Zvoľ iné.','These numbers do not give an exact result. Choose others.');return}
+  start(p);$('#stage').scrollIntoView({block:'nearest'});zaostri();
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('main button');if(!b)return;const d=b.dataset;
+ if(d.t){choose(d.t);if(b.closest('#stage')){scrollTo(0,0);zaostri()}else $(`#ctl [data-t="${d.t}"]`)?.focus({preventScroll:true})}
+ else if(d.l){st.l=+d.l;save();start();$(`#ctl [data-l="${d.l}"]`).focus({preventScroll:true})}
+ else if('new' in d){start();$('.task').scrollIntoView({block:'nearest'});zaostri()}
+ else if('hint' in d){const v=[...document.querySelectorAll('#f input')].map(n=>n.value);S.hint=true;S.help++;render(v);zaostri()}
+ else if('show' in d){S.help++;dalej()}
+ else if(d.c){if(B.steps[S.i].ch[+d.c][1])dalej();else{b.disabled=true;chyba(tr('To nie je správne. Skús ešte raz alebo si otvor pomôcku.','That is not right. Try again or open the hint.'))}}
+});
+addEventListener('hashchange',()=>{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())choose(t[2][0])});
+
+/* rozpracovaný príklad prežije prepnutie jazyka */
+JAZYK.drz('pomer',()=>({t:st.t,S,v:[...document.querySelectorAll('#f input')].map(n=>n.value)}));
+const pr=JAZYK.stav('pomer');
+if(pr&&TY[pr.t]){st.t=pr.t;S=pr.S;B=TY[st.t].mk(S.p);render(pr.v)}
+else{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())st.t=t[2][0];start()}
+
+/* ---------- preskúšanie ---------- */
+MAT.app({
+ id:'pomer',name:['Pomer a úmernosť','Ratio and proportion'],levels:LV,
+ types:ORD.map(id=>({id,name:TY[id].n})),
+ gradTxt:['postupne zo všetkých šiestich častí','from all six parts, one after another'],
+ get grad(){return[[pick(['zap','zjed']),0],['rozs',0],['zakl',1],['roz2',0],[pick(['roz3','spoj']),1],['obm',1],[pick(['zm','zv']),1],[pick(['um','tro']),1],['pu',2],['nu',2]]},
+ gen:(t,l)=>TY[t].gen(l),
+ ask(t,p){
+  const b=TY[t].mk(p),sol=vysl(b),x=b.x?'x =':b.no?'? =':'',task=nz(b.task)+(b.sch?`<br>${b.fig(9)}`:'');
+  return{task,q:b.no?`<span>${b.q}</span>`:b.q,sol,f:b.ans.map((_,i)=>({kind:'num',l:i?b.sep:x,a:b.l?b.l[i]:b.ans.length>1?tr(`${i+1}. člen`,`Term ${i+1}`):tr('Výsledok','Result')})),
+   full:b.sch?`${N(p.a)} … ${N(p.b)}; ${N(p.c)} … x (${p.m?tr('priama','direct'):tr('nepriama','inverse')}): x = ${sol}`:b.no?`${b.q}, ${x} ${sol}`:`${b.word?`<span style="font-weight:600;font-size:17px">${b.task}</span> `:''}${b.q} ${sol}`};
+ },
+ check(t,p,v){const a=TY[t].mk(p).ans,x=v.map(s=>MAT.num(s));return x.includes(null)?null:x.every((y,i)=>Math.abs(y.n/y.d-a[i])<1e-9)},
+ open(t,p){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start(p,{demo:true})}
+});
+window.POMER={TY,ORD,vysl};
+}
+</script>
+</body>
+</html>
