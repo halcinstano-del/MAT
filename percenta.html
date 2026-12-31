@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Percentages">Percentá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1526);--ink:light-dark(#14213d,#e8edf9);--mut:light-dark(#574f73,#b3adcb);
+--hd:light-dark(#6a2c91,#43205c);--pan:light-dark(#f6f0fa,#1f1a33);--line:light-dark(#d6c8e0,#453a5e);
+--co:light-dark(#6a2c91,#d2a2f0);--on:light-dark(#ffffff,#0d1526);
+--a:light-dark(#2f5bea,#7d9aff);--b:light-dark(#ffb92e,#f0ac23);--c:light-dark(#2aa36b,#4cc48c);
+--ok:light-dark(#0f7040,#5fd69a);--bad:light-dark(#b3202e,#ff8a94)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff;padding-top:22px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 18px;max-width:64ch;color:#f0e3f8}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.home:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 4px 0;margin:0 -4px}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 13px;border-radius:12px 12px 0 0;font-weight:700;font-size:16px;background:rgba(255,255,255,.12)}
+.tabs a:hover{background:rgba(255,255,255,.24)}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 48px}
+main .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){main .in{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--pan);border-radius:16px;padding:20px;display:grid;gap:18px}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800}
+.lb{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.seg{display:grid;gap:6px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button{font:inherit;font-weight:700;color:var(--co);background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;cursor:pointer;line-height:1.25}
+.seg button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;color:var(--ink)}
+.lv button{padding:8px 4px;color:var(--ink)}
+button:hover{border-color:var(--co)}
+main button[aria-pressed=true],button.p{background:var(--co);border-color:var(--co);color:var(--on)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.tabs a:focus-visible{outline-offset:-3px}
+.rule{margin:0;font-size:16px;color:var(--mut)}.rule b{color:var(--ink)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--co)}
+summary::before{content:"+";width:1.2em;font-size:22px;line-height:1}
+details[open] summary::before{content:"−"}
+#own{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#own label{display:grid;font-size:15px;font-weight:700;color:var(--mut)}
+input{font:inherit;font-weight:700;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--co);border-radius:10px;height:46px;width:5em;padding:2px 8px;text-align:center}
+#own p{flex-basis:100%;margin:0;color:var(--bad);font-weight:700;font-size:16px}
+#stage{display:grid;gap:20px}
+.task{font-size:clamp(19px,2.2vw,22px);line-height:1.45;margin:0;max-width:62ch}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.2;margin:0}
+.fig{background:var(--pan);border-radius:16px;padding:18px;display:grid;gap:12px;overflow-x:auto}
+.fig:empty{display:none}
+.row{display:grid;gap:4px}
+.row>span{font-size:16px;font-weight:700}
+.pas{height:36px;border-radius:4px;background-image:repeating-linear-gradient(90deg,transparent 0 calc(var(--d) - 2px),var(--pan) calc(var(--d) - 2px) var(--d))}
+.pas.a{background-color:var(--a)}.pas.b{background-color:var(--b)}.pas.c{background-color:var(--c)}
+.obr{display:block;max-width:100%;height:auto;margin:6px 0}
+.obr path{stroke:light-dark(#574f73,#b3adcb);stroke-width:.045}.obr .on{fill:var(--b)}.obr .off{fill:var(--bg)}
+.kl{width:fit-content;max-width:100%;background:var(--pan);border-radius:16px;padding:14px;touch-action:manipulation}
+.kl:focus-visible{outline:3px solid #ffb400;outline-offset:2px}.kl path{cursor:pointer}.kl path:hover{stroke-width:.1}
+.kl p{font-weight:700}.kl.w{box-shadow:inset 0 0 0 2px var(--bad)}
+.sch{border-collapse:collapse;font-size:clamp(20px,3vw,26px);font-weight:800;width:max-content;max-width:100%}
+.sch th{font-size:16px;color:var(--mut);font-weight:700;text-align:center;padding:0 10px 6px}
+.sch td{padding:6px 14px;text-align:center}
+.sch .ar{color:var(--bad);font-size:0;padding:0 4px;width:30px}
+.sch svg{display:block;margin:auto}
+@media(max-width:480px){.fig{padding:14px}.sch{font-size:18px}.sch td{padding:6px}.sch th{font-size:15px;padding:0 4px 6px}}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
+.steps p{margin:0;max-width:66ch}
+.eq{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:clamp(21px,2.8vw,26px);font-weight:800;line-height:1.35}
+.eq b{color:var(--ok)}
+.eq input{font-size:24px;height:52px}
+input.w{border-color:var(--bad);background:light-dark(#fff0f1,#3a1a22)}
+.ch{display:grid;gap:8px;max-width:640px}
+.ch button{text-align:left;color:var(--ink);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.fb{font-weight:700;margin:0}.fb:empty{display:none}.bad{color:var(--bad)}.okt{color:var(--ok)}
+.hint{background:light-dark(#fff5da,#3a2f10);border-radius:12px;padding:10px 14px}
+.end{background:light-dark(#e6f6ec,#11301f);border-radius:16px;padding:20px;display:grid;gap:12px}
+.end p{margin:0;max-width:66ch}.end .big{color:var(--ok);font-size:clamp(24px,3.6vw,34px)}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+<h1 data-en="Percentages">Percentá</h1>
+<p data-en="Go through the parts from 1 to 7. Solve each problem step by step: fill in the boxes and check.">Prechádzaj časťami od 1 po 7. Každý príklad rieš krok za krokom: doplň políčka a skontroluj.</p>
+<nav class="tabs" id="nav" aria-label="Časti" data-en-aria-label="Parts"></nav>
+</div></header>
+<main class="band"><div class="in"><aside id="ctl"></aside><section id="stage"></section></div></main>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),tr=(a,b)=>JAZYK.tr(a,b).replace(/(\d) (?=%)/g,'$1\u00a0'),{rnd:R,pick}=MAT;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const r3=x=>Math.round(x*1000)/1000,fin=x=>Math.abs(x-r3(x))<1e-9&&x>0,cele=x=>Math.abs(x-Math.round(x))<1e-9,stot=x=>cele(x*100);
+/* číslo po slovensky aj po anglicky; od 10 000 s medzerou medzi tisícami */
+const N=x=>{const[a,b]=String(r3(x)).split('.');return(a.length>4?a.replace(/\B(?=(\d{3})+$)/g,'\u00a0'):a)+(b?tr(',','.')+b:'')};
+const P=x=>(typeof x=='string'?x:N(x))+tr('\u00a0%','%'); /* 35 % po slovensky, 35% po anglicky */
+const X=()=>tr('·','×'),D=()=>tr(':','÷'); /* úmera sa aj v angličtine píše dvojbodkou */
+const J=u=>u=='%'?P(''):u?'\u00a0'+u:'';
+const V=s=>s[0].toUpperCase()+s.slice(1);
+const until=(f,ok)=>{let p,n=0;do p=f();while(!ok(p)&&n++<50000);return p};
+const nz=s=>s.replace(/(\d) (?=(?:kg|km|cm|dl|ml|[lhmg€])(?![\p{L}]))/gu,'$1\u00a0'); /* číslo a jednotka na jednom riadku */
+
+/* ---------- obrázky ---------- */
+/* pásiky: l = popis, p = počet percent, v = hodnota (text), k = farba; jeden dielik = 10 % */
+function pasiky(a){
+ const m=Math.max(100,...a.map(r=>r.p));
+ return a.map(r=>`<div class="row"><span>${r.l}: ${P(r.q?'?':r.p)} … ${r.v}</span><div class="pas ${r.k}" style="width:${Math.max(r.p/m*100,.6)}%;--d:${r3(1000/r.p)}%" aria-hidden="true"></div></div>`).join('');
+}
+/* obrázok rozdelený na n rovnakých dielikov: s = 'g' mriežka, 'k' kruh; c = počet vyfarbených; r = ktoré (keď nie sú za sebou) */
+const STL={4:2,5:5,8:4,10:5,20:5,25:5,40:8,50:10,100:10};
+function dielik(s,n,i){
+ if(s=='g'){const w=STL[n];return`M${i%w} ${Math.floor(i/w)}h1v1h-1z`}
+ const b=j=>{const u=j/n*2*Math.PI;return`${r3(2+1.9*Math.sin(u))} ${r3(2-1.9*Math.cos(u))}`};
+ return`M2 2L${b(i)}A1.9 1.9 0 0 1 ${b(i+1)}z`;
+}
+function obrazok(p,klik){
+ const w=p.s=='g'?STL[p.n]:4,h=p.s=='g'?p.n/w:4,on=i=>p.r?p.r.includes(i):i<p.c,I=[...Array(p.n).keys()];
+ const px=p.s=='g'?Math.min(w*(p.n>=50?30:44),320):210;
+ return`<svg class="obr" viewBox="-.04 -.04 ${w+.08} ${h+.08}" style="width:${px}px" ${klik?'aria-hidden="true"':`role="img" aria-label="${tr(`Obrázok z ${p.n} rovnakých dielikov, vyfarbených: ${p.c}`,`A figure of ${p.n} equal parts, coloured: ${p.c}`)}"`}>${klik
+  ?I.map(i=>`<path data-k="${i}" class="${on(i)?'on':'off'}" d="${dielik(p.s,p.n,i)}"/>`).join('')
+  :['off','on'].map(c=>`<path class="${c}" d="${I.filter(i=>on(i)==(c=='on')).map(i=>dielik(p.s,p.n,i)).join('')}"/>`).join('')}</svg>`;
+}
+/* zápis priamej úmernosti: a ... b / c ... x */
+const sipka=()=>`<svg width="22" height="74" viewBox="0 0 22 74" role="img" aria-label="${tr('šípka hore','arrow up')}"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M11 71V4M3 14L11 4L19 14"/></svg>`;
+const schema=(a,b,c,x,h1,h2)=>`<table class="sch"><tr><td></td><th>${h1}</th><td></td><th>${h2}</th><td></td></tr><tr><td class="ar" rowspan="2">${sipka()}</td><td>${a}</td><td>…</td><td>${b}</td><td class="ar" rowspan="2">${sipka()}</td></tr><tr><td>${c}</td><td>…</td><td>${x}</td></tr></table>`;
+
+/* ---------- slovné úlohy ---------- */
+/* spoločné námety pre časti 1 až 6: z = základ, c = percentová časť, p = počet percent, o = zvyšok; z:[od, do]
+   c, p, z = otázka na danú veličinu; f = vety, v ktorých sú všetky tri údaje; h = názov veličiny; l = čo je základ a čo časť */
+const NAM=[
+ {u:'',z:[10,900],h:()=>tr('číslo','number'),l:()=>[tr('základ','the whole'),tr('percentová časť','the part')],
+  c:(z,p)=>tr(`Vypočítaj ${p} z čísla ${z}.`,`Calculate ${p} of ${z}.`),
+  p:(z,c)=>tr(`Koľko percent z čísla ${z} je číslo ${c}?`,`What percentage of ${z} is ${c}?`),
+  k:(c,p)=>tr(`${p} z neznámeho čísla je ${c}. Vypočítaj neznáme číslo.`,`${p} of an unknown number is ${c}. Calculate the unknown number.`),
+  f:[(z,c,p)=>tr(`${p} z čísla ${z} je ${c}.`,`${p} of ${z} is ${c}.`),(z,c,p)=>tr(`Číslo ${c} je ${p} z čísla ${z}.`,`The number ${c} is ${p} of ${z}.`)]},
+ {u:'',int:1,z:[50,900],h:()=>tr('počet žiakov','number of pupils'),l:()=>[tr('všetci žiaci školy','all pupils of the school'),tr('žiaci na krúžku','pupils in the club')],
+  c:(z,p)=>tr(`V škole je ${z} žiakov. Na krúžok chodí ${p} z nich. Koľko žiakov chodí na krúžok?`,`There are ${z} pupils in a school. ${p} of them go to a club. How many pupils go to the club?`),
+  p:(z,c)=>tr(`V škole je ${z} žiakov. Na krúžok chodí ${c} z nich. Koľko percent žiakov školy chodí na krúžok?`,`There are ${z} pupils in a school. ${c} of them go to a club. What percentage of the pupils go to the club?`),
+  k:(c,p)=>tr(`Na krúžok chodí ${c} žiakov, čo je ${p} všetkých žiakov školy. Koľko žiakov má škola?`,`${c} pupils go to a club, which is ${p} of all pupils of the school. How many pupils does the school have?`),
+  f:[(z,c,p)=>tr(`V škole je ${z} žiakov. Na krúžok chodí ${c} z nich, čo je ${p}.`,`There are ${z} pupils in a school. ${c} of them go to a club, which is ${p}.`),
+   (z,c,p)=>tr(`Na krúžok chodí ${p} žiakov školy, teda ${c} žiakov. Celá škola má ${z} žiakov.`,`${p} of the pupils of a school go to a club, that is ${c} pupils. The whole school has ${z} pupils.`),
+   (o,c,p)=>tr(`Na krúžok chodí ${c} žiakov, čo je ${p} žiakov školy. Ostatných ${o} žiakov na krúžok nechodí.`,`${c} pupils go to a club, which is ${p} of the school. The other ${o} pupils do not go to the club.`)]},
+ {u:'€',z:[20,900],h:()=>tr('suma','amount'),l:()=>[tr('všetky úspory','all savings'),tr('minuté peniaze','money spent')],
+  c:(z,p)=>tr(`Zuzana mala našetrených ${z} €. Minula ${p} úspor. Koľko eur minula?`,`Zuzana had saved ${z} €. She spent ${p} of her savings. How many euros did she spend?`),
+  p:(z,c)=>tr(`Zuzana mala našetrených ${z} €. Minula ${c} €. Koľko percent úspor minula?`,`Zuzana had saved ${z} €. She spent ${c} €. What percentage of her savings did she spend?`),
+  k:(c,p)=>tr(`Zuzana minula ${c} €, čo bolo ${p} jej úspor. Koľko eur mala našetrených?`,`Zuzana spent ${c} €, which was ${p} of her savings. How many euros had she saved?`),
+  f:[(z,c,p)=>tr(`Zuzana mala našetrených ${z} €. Minula ${c} €, čo je ${p} úspor.`,`Zuzana had saved ${z} €. She spent ${c} €, which is ${p} of her savings.`),
+   (z,c,p)=>tr(`Zuzana minula ${p} úspor, teda ${c} €. Pôvodne mala ${z} €.`,`Zuzana spent ${p} of her savings, that is ${c} €. At first she had ${z} €.`),
+   (o,c,p)=>tr(`Zuzana minula ${c} €, čo je ${p} jej úspor. Ostalo jej ${o} €.`,`Zuzana spent ${c} €, which is ${p} of her savings. She has ${o} € left.`)]},
+ {u:'km',z:[10,600],h:()=>tr('dĺžka','length'),l:()=>[tr('celá trasa','the whole route'),tr('prejdená časť','the part covered')],
+  c:(z,p)=>tr(`Trasa cyklistov má ${z} km. Doobeda prešli ${p} trasy. Koľko kilometrov prešli doobeda?`,`A cycling route is ${z} km long. The cyclists covered ${p} of it in the morning. How many kilometres did they cover in the morning?`),
+  p:(z,c)=>tr(`Trasa cyklistov má ${z} km. Doobeda prešli ${c} km. Koľko percent trasy prešli doobeda?`,`A cycling route is ${z} km long. The cyclists covered ${c} km in the morning. What percentage of the route did they cover in the morning?`),
+  k:(c,p)=>tr(`Cyklisti prešli doobeda ${c} km, čo je ${p} celej trasy. Koľko kilometrov má celá trasa?`,`The cyclists covered ${c} km in the morning, which is ${p} of the whole route. How many kilometres long is the whole route?`),
+  f:[(z,c,p)=>tr(`Trasa cyklistov má ${z} km. Doobeda prešli ${c} km, čo je ${p} trasy.`,`A cycling route is ${z} km long. The cyclists covered ${c} km in the morning, which is ${p} of the route.`),
+   (z,c,p)=>tr(`Cyklisti prešli doobeda ${p} trasy, teda ${c} km. Celá trasa má ${z} km.`,`The cyclists covered ${p} of the route in the morning, that is ${c} km. The whole route is ${z} km long.`),
+   (o,c,p)=>tr(`Cyklisti prešli doobeda ${c} km, čo je ${p} trasy. Do cieľa im ostáva ${o} km.`,`The cyclists covered ${c} km in the morning, which is ${p} of the route. They have ${o} km left.`)]},
+ {u:'',int:1,z:[50,600],h:()=>tr('počet strán','number of pages'),l:()=>[tr('celá kniha','the whole book'),tr('prečítané strany','pages read')],
+  c:(z,p)=>tr(`Kniha má ${z} strán. Peter prečítal ${p} knihy. Koľko strán prečítal?`,`A book has ${z} pages. Peter has read ${p} of it. How many pages has he read?`),
+  p:(z,c)=>tr(`Kniha má ${z} strán. Peter prečítal ${c} strán. Koľko percent knihy prečítal?`,`A book has ${z} pages. Peter has read ${c} pages. What percentage of the book has he read?`),
+  k:(c,p)=>tr(`Peter prečítal ${c} strán, čo je ${p} knihy. Koľko strán má kniha?`,`Peter has read ${c} pages, which is ${p} of the book. How many pages does the book have?`),
+  f:[(z,c,p)=>tr(`Kniha má ${z} strán. Peter prečítal ${c} strán, čo je ${p} knihy.`,`A book has ${z} pages. Peter has read ${c} pages, which is ${p} of the book.`),
+   (z,c,p)=>tr(`Peter prečítal ${p} knihy, teda ${c} strán. Kniha má ${z} strán.`,`Peter has read ${p} of a book, that is ${c} pages. The book has ${z} pages.`),
+   (o,c,p)=>tr(`Peter prečítal ${c} strán, čo je ${p} knihy. Do konca mu ostáva ${o} strán.`,`Peter has read ${c} pages, which is ${p} of the book. He has ${o} pages left.`)]},
+ {u:'kg',z:[20,900],h:()=>tr('hmotnosť','weight'),l:()=>[tr('celá úroda','the whole harvest'),tr('predaná časť','the part sold')],
+  c:(z,p)=>tr(`Farmár zozbieral ${z} kg zemiakov. Predal ${p} úrody. Koľko kilogramov predal?`,`A farmer harvested ${z} kg of potatoes and sold ${p} of the harvest. How many kilograms did the farmer sell?`),
+  p:(z,c)=>tr(`Farmár zozbieral ${z} kg zemiakov. Predal ${c} kg. Koľko percent úrody predal?`,`A farmer harvested ${z} kg of potatoes and sold ${c} kg. What percentage of the harvest did the farmer sell?`),
+  k:(c,p)=>tr(`Farmár predal ${c} kg zemiakov, čo je ${p} úrody. Koľko kilogramov zozbieral?`,`A farmer sold ${c} kg of potatoes, which is ${p} of the harvest. How many kilograms did the farmer harvest?`),
+  f:[(z,c,p)=>tr(`Farmár zozbieral ${z} kg zemiakov. Predal ${c} kg, čo je ${p} úrody.`,`A farmer harvested ${z} kg of potatoes and sold ${c} kg, which is ${p} of the harvest.`),
+   (z,c,p)=>tr(`Farmár predal ${p} úrody, teda ${c} kg zemiakov. Celá úroda bola ${z} kg.`,`A farmer sold ${p} of the harvest, that is ${c} kg of potatoes. The whole harvest was ${z} kg.`),
+   (o,c,p)=>tr(`Farmár predal ${c} kg zemiakov, čo je ${p} úrody. Ostalo mu ${o} kg.`,`A farmer sold ${c} kg of potatoes, which is ${p} of the harvest. ${o} kg are left.`)]}
+];
+/* {v námet, z základ, p počet percent}; časť vyjde vždy presne */
+const cast=p=>r3(p.z*p.p/100);
+const nam=l=>until(()=>{
+ const v=R(0,NAM.length-1),[a,b]=NAM[v].z;
+ const z=l==0?100*R(1,9):l==1?5*R(2,180):v&&NAM[v].int?R(a,b):R(0,1)?R(a,b):R(a,b)/2;
+ const p=l==0?pick([5,10,20,25,30,40,50,60,70,75,80,90]):l==1?R(2,98):v==0&&R(0,1)?R(101,250):R(0,2)?R(1,190)/2:R(3,97);
+ return{v,z,p};
+},p=>{const c=NAM[p.v],x=p.z*p.p/100;return p.z>=c.z[0]&&p.z<=c.z[1]&&(c.int?cele(x)&&x>=5&&p.z-x>=5:stot(x)&&x>=1)&&(l==1?p.p%10&&p.z%100&&cele(x*2):l==2?fin(p.z/100)&&(p.p%1||p.p>100||!cele(x)||c.int):1)});
+
+/* cenové a iné zmeny: s = smer; z(z, p) = nová hodnota?, p(z, n) = o koľko percent?, k(n, p) = pôvodná hodnota? */
+const ZM=[
+ {s:-1,u:'€',z:[10,60],c:(z,p)=>tr(`Tričko stálo ${z} €. Zlacnelo o ${p}. Koľko eur stojí teraz?`,`A T-shirt cost ${z} €. Its price went down by ${p}. How many euros does it cost now?`),
+  p:(z,n)=>tr(`Tričko stálo ${z} €, teraz stojí ${n} €. O koľko percent zlacnelo?`,`A T-shirt cost ${z} €, now it costs ${n} €. By what percentage did the price go down?`),
+  k:(n,p)=>tr(`Tričko zlacnelo o ${p} a teraz stojí ${n} €. Koľko eur stálo pôvodne?`,`The price of a T-shirt went down by ${p}. Now it costs ${n} €. How many euros did it cost originally?`)},
+ {s:-1,u:'€',z:[100,900],c:(z,p)=>tr(`Bicykel stál ${z} €. V akcii ho predávajú so zľavou ${p}. Koľko eur stojí po zľave?`,`A bike cost ${z} €. It is on sale with a ${p} discount. How many euros does it cost after the discount?`),
+  p:(z,n)=>tr(`Bicykel stál ${z} €, v akcii stojí ${n} €. Koľko percent je zľava?`,`A bike cost ${z} €, on sale it costs ${n} €. What percentage is the discount?`),
+  k:(n,p)=>tr(`Bicykel stojí po zľave ${p} presne ${n} €. Koľko eur stál pred zľavou?`,`After a ${p} discount a bike costs exactly ${n} €. How many euros did it cost before the discount?`)},
+ {s:1,u:'€',z:[5,80],c:(z,p)=>tr(`Vstupenka na koncert stála ${z} €. Zdražela o ${p}. Koľko eur stojí teraz?`,`A concert ticket cost ${z} €. Its price went up by ${p}. How many euros does it cost now?`),
+  p:(z,n)=>tr(`Vstupenka na koncert stála ${z} €, teraz stojí ${n} €. O koľko percent zdražela?`,`A concert ticket cost ${z} €, now it costs ${n} €. By what percentage did the price go up?`),
+  k:(n,p)=>tr(`Vstupenka na koncert zdražela o ${p} a teraz stojí ${n} €. Koľko eur stála pôvodne?`,`The price of a concert ticket went up by ${p}. Now it costs ${n} €. How many euros did it cost originally?`)},
+ {s:1,u:'€',z:[100,900],c:(z,p)=>tr(`Nájomné ${z} € mesačne sa zvýšilo o ${p}. Koľko eur je nové nájomné?`,`A monthly rent of ${z} € was increased by ${p}. How many euros is the new rent?`),
+  p:(z,n)=>tr(`Mesačné nájomné bolo ${z} €, teraz je ${n} €. O koľko percent sa zvýšilo?`,`The monthly rent was ${z} €, now it is ${n} €. By what percentage did it increase?`),
+  k:(n,p)=>tr(`Mesačné nájomné sa zvýšilo o ${p} a teraz je ${n} €. Koľko eur bolo pôvodne?`,`The monthly rent was increased by ${p} and now it is ${n} €. How many euros was it originally?`)},
+ {s:1,u:'',int:1,z:[100,900],c:(z,p)=>tr(`Škola mala vlani ${z} žiakov. Tento rok je ich o ${p} viac. Koľko žiakov má škola tento rok?`,`A school had ${z} pupils last year. This year it has ${p} more. How many pupils does the school have this year?`),
+  p:(z,n)=>tr(`Škola mala vlani ${z} žiakov, tento rok ich má ${n}. O koľko percent sa počet žiakov zvýšil?`,`A school had ${z} pupils last year, this year it has ${n}. By what percentage did the number of pupils increase?`),
+  k:(n,p)=>tr(`Škola má ${n} žiakov, čo je o ${p} viac ako vlani. Koľko žiakov mala vlani?`,`A school has ${n} pupils, which is ${p} more than last year. How many pupils did it have last year?`)},
+ {s:-1,u:'l',z:[50,800],c:(z,p)=>tr(`V nádrži bolo ${z} l vody. Jej objem klesol o ${p}. Koľko litrov vody je v nádrži teraz?`,`There were ${z} l of water in a tank. The volume went down by ${p}. How many litres of water are in the tank now?`),
+  p:(z,n)=>tr(`V nádrži bolo ${z} l vody, teraz je v nej ${n} l. O koľko percent klesol objem vody?`,`There were ${z} l of water in a tank, now there are ${n} l. By what percentage did the volume go down?`),
+  k:(n,p)=>tr(`Objem vody v nádrži klesol o ${p} a teraz je v nej ${n} l. Koľko litrov vody v nej bolo pôvodne?`,`The volume of water in a tank went down by ${p}. Now there are ${n} l. How many litres were there originally?`)}
+];
+const zmn=l=>until(()=>{const v=R(0,ZM.length-1),[a,b]=ZM[v].z,s=l?l==1?5:1:10;
+ return{v,z:l==2&&!ZM[v].int?R(a*2,b*2)/2:s*R(Math.ceil(a/s),b/s),p:l==0?10*R(1,6):l==1?pick([5,12,15,25,35,45,8,4,16,24]):pick([R(1,60),R(1,60)/2+.5])}},
+ p=>{const c=ZM[p.v],x=p.z*(100+c.s*p.p)/100;return(c.int?cele(x):stot(x))&&(l==2?!cele(x)||c.int:cele(x))&&fin(p.z/100)&&(l<2||p.p%5)});
+const nova=p=>r3(p.z*(100+ZM[p.v].s*p.p)/100);
+const DPH=23; /* základná sadzba DPH na Slovensku */
+
+/* ---------- spoločné kroky ---------- */
+const j1=(z,U,co)=>({t:co||tr('Vypočítaj 1 % základu. Základ je 100 %.','Calculate 1% of the whole. The whole is 100%.'),q:`${N(z)} ${D()} 100 = {0}${U}`,a:[r3(z/100)],h:tr(`Celok ${N(z)}${U} rozdeľ na 100 rovnakých častí. Desatinná čiarka sa posunie o dve miesta doľava.`,`Split the whole ${N(z)}${U} into 100 equal parts. The decimal point moves two places to the left.`)});
+const jz=(c,p,U,co)=>({t:co||tr(`Hodnota ${N(c)}${U} zodpovedá ${P(p)}. Vypočítaj 1 %.`,`${N(c)}${U} corresponds to ${P(p)}. Calculate 1%.`),q:`${N(c)} ${D()} ${N(p)} = {0}${U}`,a:[r3(c/p)],h:tr(`Hodnotu ${N(c)}${U} vydeľ počtom percent, ktorý k nej patrí.`,`Divide ${N(c)}${U} by the number of per cent it corresponds to.`)});
+const krat=(e,p,U,t)=>({t:t||tr(`Vypočítaj ${P(p)}.`,`Calculate ${P(p)}.`),q:`${N(p)} ${X()} ${N(e)} = {0}${U}`,a:[r3(e*p)],h:tr(`1 % je ${N(e)}${U}. ${P(p)} je ${N(p)}-krát viac.`,`1% is ${N(e)}${U}. ${P(p)} is ${N(p)} times as much.`)});
+const kolko=(c,e,U,t)=>({t:t||tr(`Koľkokrát sa 1 % zmestí do ${N(c)}${U}? Toľko je to percent.`,`How many times does 1% go into ${N(c)}${U}? That is the number of per cent.`),q:`${N(c)} ${D()} ${N(e)} = {0} %`,a:[r3(c/e)],h:tr(`1 % je ${N(e)}${U}. Vydeľ ním ${N(c)}${U}.`,`1% is ${N(e)}${U}. Divide ${N(c)}${U} by it.`)});
+const vq=u=>tr('Výsledok','Result')+(u?` (${u})`:'')+' =';
+
+/* ---------- typy úloh ---------- */
+/* mk(p) vráti: task (zadanie), tt (zadanie do preskúšania), of (obrázok do preskúšania), q (krátky zápis), word (slovná úloha), ans + sep (výsledok),
+   u (jednotka), l (názvy výsledkov), steps, fig(koľko krokov je hotových), end (záver)
+   krok: t = pokyn, q = zápis s miestami {0}, {1}…, a = správne hodnoty, h = pomôcka, ch = možnosti [text, správna],
+   kl = vyfarbovanie obrázka {s, n}, a[0] = koľko dielikov */
+const NZ=()=>[tr('z','w'),tr('č','a'),'p'];
+function umer(p,m){ /* m: c = hľadám časť, p = počet percent, k = základ */
+ const c=NAM[p.v],C=cast(p),U=J(c.u),[lz,lc]=c.l(),H=[tr('počet percent','per cent'),c.h()];
+ const [a,b,d,x]=m=='c'?[100,p.z,p.p,C]:m=='k'?[p.p,C,100,p.z]:[p.z,100,C,p.p],pc=m=='p';
+ const F=pc?[N(a)+U,P(b),N(d)+U,P('x')]:[P(a),N(b)+U,P(d),'x'+U];
+ const co=pc?[N(p.z)+U,N(C)+U]:m=='c'?[N(p.z)+U,tr('hľadaná hodnota x','the unknown value x')]:[tr('hľadaná hodnota x','the unknown value x'),N(C)+U];
+ return{task:m=='c'?c.c(N(p.z),P(p.p)):pc?c.p(N(p.z),N(C)):c.k(N(C),P(p.p)),word:1,q:'x'+(pc?' (%)':c.u?` (${c.u})`:'')+' =',x:1,ans:[x],u:pc?'%':c.u,
+  steps:[
+   {t:tr('Ktorá hodnota je základ, teda 100 %?','Which value is the whole, that is 100%?'),ch:[[`${V(lz)}: ${co[0]}`,true],[`${V(lc)}: ${co[1]}`,false]],h:tr('Základ je celok, z ktorého percentá počítame.','The whole is the amount we take the percentage of.')},
+   {t:tr('Počet percent a hodnota sú priamo úmerné, šípky majú rovnaký smer. Zostav úmeru, začni od x.','The number of per cent and the value are directly proportional, so the arrows point the same way. Set up the proportion; start from x.'),q:`x : ${N(b)} = {0} : {1}`,a:[d,a],h:tr(`Šípka vľavo ide od ${N(d)} k ${N(a)}.`,`The left arrow goes from ${N(d)} to ${N(a)}.`)},
+   {t:tr('Súčin vonkajších členov sa rovná súčinu vnútorných členov. Vypočítaj x.','The product of the outer terms equals the product of the inner terms. Calculate x.'),q:`x = (${N(b)} ${X()} ${N(d)}) ${D()} ${N(a)} = {0}${pc?' %':U}`,a:[x],h:`${N(b)} ${X()} ${N(d)} = ${N(b*d)}, ${N(b*d)} ${D()} ${N(a)} = ?`}],
+  fig:i=>i?schema(...F,...(pc?[H[1],H[0]]:H)):'',
+  end:tr(`Skúška cez 1 %: ${N(p.z)} : 100 = ${N(p.z/100)} a ${N(p.p)} · ${N(p.z/100)} = ${N(C)}.`,`Check using 1%: ${N(p.z)} ÷ 100 = ${N(p.z/100)} and ${N(p.p)} × ${N(p.z/100)} = ${N(C)}.`)};
+}
+const URULE=()=>tr('Koľkokrát viac percent, toľkokrát väčšia hodnota: ide o priamu úmernosť. Základ zapíšeme k 100 %, neznámu x do druhého riadka a zostavíme úmeru podľa šípok.','The more per cent, the larger the value, by the same factor: this is direct proportion. Write the whole next to 100%, put the unknown x in the second row and set up the proportion following the arrows.');
+const ZL=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10]];
+const LATKA=[['soli','salt','Soľ'],['cukru','sugar','Cukor']];
+const TY={
+obr:{n:['Koľko percent je vyfarbených','What percentage is coloured'],
+ r:()=>tr('Celý obrázok je 100 %. Jedno percento je stotina celku. Ak má obrázok n rovnakých dielikov, jeden dielik je 100 : n percent.','The whole figure is 100%. One per cent is one hundredth of the whole. If a figure has n equal parts, one part is 100 ÷ n per cent.'),
+ gen(l){
+  const [s,n]=l==0?pick([['g',100],['g',100],['g',10],['k',10]]):l==1?pick([['g',4],['g',5],['g',20],['g',25],['g',50],['k',4],['k',5],['k',20]]):pick([['g',8],['g',20],['g',25],['g',40],['g',50],['k',8],['k',20]]);
+  const c=n==100?pick([R(1,19)*5,R(3,97)]):R(1,n-1),p={s,n,c,m:l==2?R(0,1):0};
+  if(l==2){const I=[...Array(n).keys()];for(let i=n-1;i;i--){const j=R(0,i);[I[i],I[j]]=[I[j],I[i]]}p.r=I.slice(0,c).sort((a,b)=>a-b)}
+  return p},
+ mk(p){const d=100/p.n,k=p.m?p.n-p.c:p.c;
+  return{task:p.m?tr('Koľko percent obrázka ostalo nevyfarbených?','What percentage of the figure is not coloured?'):tr('Koľko percent obrázka je vyfarbených?','What percentage of the figure is coloured?'),word:1,of:1,q:vq('%'),ans:[r3(k*d)],u:'%',
+   full:p.m?tr(`Vyfarbených je ${p.c} z ${p.n} dielikov, nevyfarbených (%) =`,`${p.c} of ${p.n} parts are coloured, not coloured (%) =`):tr(`Vyfarbené dieliky: ${p.c} z ${p.n}, vyfarbených (%) =`,`Coloured parts: ${p.c} of ${p.n}, coloured (%) =`),
+   steps:[{t:tr(`Obrázok má ${p.n} rovnakých dielikov. Koľko percent je jeden dielik?`,`The figure has ${p.n} equal parts. What percentage is one part?`),q:`100 ${D()} ${p.n} = {0} %`,a:[d],h:tr(`Celý obrázok je 100 %. Rozdeľ 100 % na ${p.n} rovnakých častí.`,`The whole figure is 100%. Split 100% into ${p.n} equal parts.`)},
+    {t:p.m?tr('Koľko dielikov nie je vyfarbených?','How many parts are not coloured?'):tr('Koľko dielikov je vyfarbených?','How many parts are coloured?'),q:`${tr('Počet dielikov','Number of parts')}: {0}`,a:[k],h:p.n==100&&!p.r?tr('Jeden plný riadok má 10 dielikov.','One full row has 10 parts.'):p.m?tr('Spočítaj vyfarbené a odčítaj ich od všetkých.','Count the coloured ones and subtract them from all.'):tr('Spočítaj ich postupne po riadkoch alebo dookola.','Count them row by row or round the circle.')},
+    {t:tr('Vypočítaj, koľko je to percent.','Calculate how many per cent it is.'),q:`${k} ${X()} ${N(d)} = {0} %`,a:[r3(k*d)],h:tr(`Jeden dielik je ${P(d)}.`,`One part is ${P(d)}.`)}],
+   fig:()=>obrazok(p),end:tr(`Vyfarbená časť ${P(p.c*d)} a nevyfarbená ${P(100-p.c*d)} sú spolu 100 %.`,`The coloured part ${P(p.c*d)} and the uncoloured part ${P(100-p.c*d)} make 100% together.`)}}},
+vyf:{n:['Vyfarbi dané percentá','Colour the given percentage'],
+ r:()=>tr('Najprv zisti, koľko percent je jeden dielik. Potom vypočítaj, koľko dielikov treba vyfarbiť.','First find what percentage one part is. Then calculate how many parts to colour.'),
+ gen(l){const [s,n]=l==0?pick([['g',100],['g',10],['k',10]]):l==1?pick([['g',4],['g',5],['g',20],['g',25],['k',4],['k',5],['k',20]]):pick([['g',8],['g',40],['g',50],['k',8],['g',25],['g',20]]);return{s,n,c:R(1,n-1)}},
+ mk(p){const d=100/p.n,k=r3(p.c*d);
+  return{task:tr(`Vyfarbi ${P(k)} obrázka.`,`Colour ${P(k)} of the figure.`),tt:tr(`Obrázok má ${p.n} rovnakých dielikov. Koľko dielikov treba vyfarbiť, aby bolo vyfarbených ${P(k)}?`,`The figure has ${p.n} equal parts. How many parts must be coloured so that ${P(k)} is coloured?`),word:1,of:1,q:tr('Počet dielikov =','Number of parts ='),ans:[p.c],
+   full:tr(`${P(k)} z ${p.n} dielikov, počet dielikov =`,`${P(k)} of ${p.n} parts, number of parts =`),
+   steps:[{t:tr(`Obrázok má ${p.n} rovnakých dielikov. Koľko percent je jeden dielik?`,`The figure has ${p.n} equal parts. What percentage is one part?`),q:`100 ${D()} ${p.n} = {0} %`,a:[d],h:tr(`Celý obrázok je 100 %. Rozdeľ 100 % na ${p.n} rovnakých častí.`,`The whole figure is 100%. Split 100% into ${p.n} equal parts.`)},
+    {t:tr(`Koľko dielikov je ${P(k)}?`,`How many parts make ${P(k)}?`),q:`${N(k)} ${D()} ${N(d)} = {0}`,a:[p.c],h:tr(`Jeden dielik je ${P(d)}. Koľkokrát sa zmestí do ${P(k)}?`,`One part is ${P(d)}. How many times does it go into ${P(k)}?`)},
+    {t:tr('Vyfarbi obrázok. Klikni na dielik a vyfarbí sa všetko až po neho. Dá sa použiť aj klávesnica so šípkami.','Colour the figure. Click a part to colour everything up to it. You can also use the arrow keys.'),kl:{s:p.s,n:p.n},a:[p.c],h:tr(`Vyfarbených má byť ${p.c} z ${p.n} dielikov.`,`${p.c} of ${p.n} parts should be coloured.`)}],
+   fig:i=>i==2?'':obrazok({...p,c:i>2?p.c:0}),end:tr(`Vyfarbených je ${P(k)} a nevyfarbených ${P(100-k)} obrázka.`,`${P(k)} of the figure is coloured and ${P(100-k)} is not.`)}}},
+poj:{n:['Základ, percentová časť, počet percent','The whole, the part and per cent'],
+ r:()=>tr('<b>Základ (z)</b> je celok, teda 100 %. <b>Počet percent (p)</b> je číslo so znakom %. <b>Percentová časť (č)</b> je hodnota, ktorá tomuto počtu percent zodpovedá.','<b>The whole (w)</b> is 100%. <b>The per cent (p)</b> is the number with the % sign. <b>The part (a)</b> is the value that corresponds to this number of per cent.'),
+ gen:l=>until(()=>({...nam(R(0,1)),l}),p=>l<2||p.v&&cele(p.z-cast(p))),
+ mk(p){const c=NAM[p.v],C=cast(p),U=J(c.u),o=r3(p.z-C),n=NZ(),[lz,lc]=c.l();
+  return{task:`${c.f[p.l](N(p.l==2?o:p.z),N(C),P(p.p))} ${tr('Urči základ, percentovú časť a počet percent.','Identify the whole, the part and the per cent.')}`,word:1,
+   q:tr('Základ z, percentová časť č, počet percent p:','The whole w, the part a, the per cent p:'),ans:[p.z,C,p.p],sep:';',fl:n.map(x=>x+' ='),l:[tr('základ','the whole'),tr('percentová časť','the part'),tr('počet percent','per cent')],ul:[c.u,c.u,'%'],
+   steps:[{t:tr('Urči počet percent. Spoznáš ho podľa znaku %.','Identify the per cent. It has the % sign.'),q:`p = {0}`,a:[p.p],h:tr('Hľadaj v zadaní číslo so znakom %.','Look for the number with the % sign.')},
+    {t:tr(`Urči percentovú časť, teda hodnotu, ktorá zodpovedá ${P(p.p)}.`,`Identify the part, the value that corresponds to ${P(p.p)}.`),q:`${n[1]} = {0}${U}`,a:[C],h:p.v?V(tr(`percentová časť sú tu: ${lc}.`,`here the part is: ${lc}.`)):tr('Je to výsledok, keď z čísla vypočítame dané percentá.','It is the result of taking the percentage of the number.')},
+    {t:p.l==2?tr('Základ nie je napísaný priamo. Vypočítaj celok, teda 100 %.','The whole is not given directly. Calculate it, it is 100%.'):tr('Urči základ, teda celok, ktorý tvorí 100 %.','Identify the whole, the amount that makes 100%.'),q:p.l==2?`${n[0]} = ${N(C)} + ${N(o)} = {0}${U}`:`${n[0]} = {0}${U}`,a:[p.z],h:p.l==2?tr('Sčítaj obidve časti celku.','Add the two parts of the whole.'):p.v?V(tr(`základ je tu: ${lz}.`,`here the whole is: ${lz}.`)):tr('Základ je číslo, z ktorého percentá počítame.','The whole is the number we take the percentage of.')}],
+   fig:i=>pasiky([{l:tr('Základ','The whole'),p:100,v:i>2?N(p.z)+U:'?',k:'a'},{l:tr('Percentová časť','The part'),p:p.p,q:i<1,v:i>1?N(C)+U:'?',k:'b'}]),
+   end:p.v?tr(`Základ (${lz}) je vždy 100 %.`,`The whole (${lz}) is always 100%.`):tr('Základ je vždy 100 %.','The whole is always 100%.')}}},
+zap:{n:['Percentá, zlomky, desatinné čísla','Per cent, fractions, decimals'],
+ r:()=>tr('Jedno percento je jedna stotina: 1 % = 1/100 = 0,01. Preto 100 % = 1.','One per cent is one hundredth: 1% = 1/100 = 0.01. So 100% = 1.'),
+ gen(l){const m=l==0?R(0,1):R(0,2);if(m==2){const[a,b]=l==1?pick(ZL):until(()=>[R(1,30),pick([8,20,25,40,50])],([a,b])=>gcd(a,b)==1&&a<b*1.5);return{m,a,b,k:r3(a/b*100)}}
+  return{m,k:l==0?R(11,99):l==1?pick([R(1,9),R(1,9)*10,R(11,99)]):pick([R(101,250),R(1,99)+.5,R(1,9)/2])}},
+ mk(p){const Z=MAT.fr('{0}','100'),e=r3(p.k/100),z=MAT.fr(p.a,p.b),K=100/p.b,sto=tr('Percentá sú stotiny. Zapíš zlomok s menovateľom 100.','Per cent means hundredths. Write a fraction with the denominator 100.');
+  const f=()=>p.k<=100&&cele(p.k)?obrazok({s:'g',n:100,c:p.k}):'';
+  if(!p.m)return{task:tr('Zapíš percentá ako desatinné číslo.','Write the percentage as a decimal.'),q:`${P(p.k)} =`,ans:[e],fig:f,
+   steps:[{t:sto,q:`${P(p.k)} = ${Z}`,a:[p.k],h:tr(`1 % je 1/100, teda ${P(p.k)} je ${N(p.k)} stotín.`,`1% is 1/100, so ${P(p.k)} is ${N(p.k)} hundredths.`)},{t:tr('Zapíš zlomok ako desatinné číslo.','Write the fraction as a decimal.'),q:`${N(p.k)} ${D()} 100 = {0}`,a:[e],h:tr('Pri delení číslom 100 sa desatinná čiarka posunie o dve miesta doľava.','When you divide by 100, the decimal point moves two places to the left.')}],
+   end:`${P(p.k)} = ${MAT.fr(N(p.k),100)} = ${N(e)}`};
+  if(p.m==1)return{task:tr('Zapíš desatinné číslo v percentách.','Write the decimal as a percentage.'),q:`${N(e)} =`,qs:' ? %',ans:[p.k],u:'%',fig:i=>i?f():'',
+   steps:[{t:tr('Zapíš číslo ako stotiny.','Write the number as hundredths.'),q:`${N(e)} = ${Z}`,a:[p.k],h:tr('Číslo vynásob 100, desatinná čiarka sa posunie o dve miesta doprava.','Multiply the number by 100; the decimal point moves two places to the right.')},{t:tr('Stotiny zapíš ako percentá.','Write the hundredths as per cent.'),q:`${MAT.fr(N(p.k),100)} = {0} %`,a:[p.k],h:tr('Jedna stotina je 1 %.','One hundredth is 1%.')}],
+   end:`${N(e)} = ${MAT.fr(N(p.k),100)} = ${P(p.k)}`};
+  return{task:tr('Zapíš zlomok v percentách.','Write the fraction as a percentage.'),q:`${z} =`,qs:' ? %',ans:[p.k],u:'%',fig:i=>i>1?f():'',
+   steps:[{t:tr('Akým číslom treba zlomok rozšíriť, aby mal menovateľa 100?','By what number must you expand the fraction to get the denominator 100?'),q:`100 ${D()} ${p.b} = {0}`,a:[K],h:tr(`Koľkokrát sa ${p.b} zmestí do 100?`,`How many times does ${p.b} go into 100?`)},{t:tr('Rozšír zlomok na stotiny.','Expand the fraction to hundredths.'),q:`${z} = ${Z}`,a:[p.k],h:`${p.a} ${X()} ${N(K)} = ?`},{t:tr('Stotiny zapíš ako percentá.','Write the hundredths as per cent.'),q:`${MAT.fr(N(p.k),100)} = {0} %`,a:[p.k],h:tr('Jedna stotina je 1 %.','One hundredth is 1%.')}],
+   end:`${z} = ${MAT.fr(N(p.k),100)} = ${N(e)} = ${P(p.k)}`}}},
+jp:{n:['Výpočet veľkosti 1 %','Finding 1%'],
+ r:()=>tr('Základ je 100 %. Jedno percento je stotina základu, preto základ delíme číslom 100. Desatinná čiarka sa posunie o dve miesta doľava.','The whole is 100%. One per cent is one hundredth of the whole, so we divide by 100. The decimal point moves two places to the left.'),
+ gen:l=>({v:R(0,4),z:l==0?100*R(1,30):l==1?until(()=>R(11,999),z=>z%100):until(()=>R(11,999)/10,z=>z%1)}),
+ mk(p){const [u,s,e]=[['','z čísla','the number'],['€','zo sumy','the amount'],['kg','z hmotnosti','the weight'],['km','z dĺžky trasy','the route length'],['l','z objemu','the volume']][p.v],U=J(u),x=r3(p.z/100);
+  return{task:p.v?tr(`Vypočítaj 1 % ${s} ${N(p.z)} ${u}.`,`Calculate 1% of ${e} ${N(p.z)} ${u}.`):tr(`Vypočítaj 1 % z čísla ${N(p.z)}.`,`Calculate 1% of ${N(p.z)}.`),word:1,q:vq(u),ans:[x],u,
+   steps:[{t:tr(`Základ je ${N(p.z)}${U}. Koľko je to percent?`,`The whole is ${N(p.z)}${U}. How many per cent is that?`),q:`${N(p.z)}${U} … {0} %`,a:[100],h:tr('Základ je celok.','The whole is everything.')},
+    j1(p.z,U,tr('Jedno percento je stotina základu. Vypočítaj ho.','One per cent is one hundredth of the whole. Calculate it.'))],
+   fig:i=>pasiky([{l:tr('Základ','The whole'),p:100,q:i<1,v:N(p.z)+U,k:'a'},{l:tr('Jedno percento','One per cent'),p:1,v:i>1?N(x)+U:'?',k:'c'}]),
+   end:`${tr('Skúška','Check')}: 100 ${X()} ${N(x)} = ${N(p.z)}`}},
+ own:{l:()=>[tr('Základ','The whole')],d:[250],mk:([z])=>fin(z/100)?{v:0,z}:null}},
+pc:{n:['Výpočet percentovej časti','Finding the part'],
+ r:()=>tr('Poznáš základ a počet percent. Vypočítaj 1 % (základ : 100) a vynásob ho počtom percent.','You know the whole and the per cent. Calculate 1% (the whole ÷ 100) and multiply it by the number of per cent.'),
+ gen:nam,
+ mk(p){const c=NAM[p.v],C=cast(p),U=J(c.u),e=r3(p.z/100),[lz,lc]=c.l();
+  return{task:c.c(N(p.z),P(p.p)),word:1,q:vq(c.u),ans:[C],u:c.u,steps:[j1(p.z,U),krat(e,p.p,U)],
+   fig:i=>pasiky([{l:V(lz),p:100,v:N(p.z)+U,k:'a'},{l:V(lc),p:p.p,v:i>1?N(C)+U:'?',k:'b'},...(i?[{l:tr('Jedno percento','One per cent'),p:1,v:N(e)+U,k:'c'}]:[])]),
+   end:tr(`Iný postup cez desatinné číslo: ${P(p.p)} = ${N(p.p/100)}, potom ${N(p.p/100)} · ${N(p.z)} = ${N(C)}.`,`Another way, using a decimal: ${P(p.p)} = ${N(p.p/100)}, then ${N(p.p/100)} × ${N(p.z)} = ${N(C)}.`)}},
+ own:{l:()=>[tr('Základ','The whole'),tr('Počet percent','Per cent')],d:[250,12],mk:([z,p])=>fin(z/100)&&fin(z*p/100)&&fin(p/100)?{v:0,z,p}:null}},
+pp:{n:['Výpočet počtu percent','Finding the per cent'],
+ r:()=>tr('Poznáš základ a percentovú časť. Vypočítaj 1 % (základ : 100) a zisti, koľkokrát sa zmestí do percentovej časti.','You know the whole and the part. Calculate 1% (the whole ÷ 100) and find how many times it goes into the part.'),
+ gen:nam,
+ mk(p){const c=NAM[p.v],C=cast(p),U=J(c.u),e=r3(p.z/100),[lz,lc]=c.l();
+  return{task:c.p(N(p.z),N(C)),word:1,q:vq('%'),ans:[p.p],u:'%',steps:[j1(p.z,U),kolko(C,e,U)],
+   fig:i=>pasiky([{l:V(lz),p:100,v:N(p.z)+U,k:'a'},{l:V(lc),p:p.p,q:i<2,v:N(C)+U,k:'b'},...(i?[{l:tr('Jedno percento','One per cent'),p:1,v:N(e)+U,k:'c'}]:[])]),
+   end:`${tr('Skúška','Check')}: ${N(p.p)} ${X()} ${N(e)} = ${N(C)}`}},
+ own:{l:()=>[tr('Základ','The whole'),tr('Percentová časť','The part')],d:[250,30],mk:([z,c])=>fin(z/100)&&fin(c/z*100)?{v:0,z,p:r3(c/z*100)}:null}},
+zk:{n:['Výpočet základu','Finding the whole'],
+ r:()=>tr('Poznáš percentovú časť a jej počet percent. Vypočítaj 1 % (percentová časť : počet percent) a vynásob ho číslom 100.','You know the part and its per cent. Calculate 1% (the part ÷ the per cent) and multiply it by 100.'),
+ gen:nam,
+ mk(p){const c=NAM[p.v],C=cast(p),U=J(c.u),e=r3(p.z/100),[lz,lc]=c.l();
+  return{task:c.k(N(C),P(p.p)),word:1,q:vq(c.u),ans:[p.z],u:c.u,steps:[jz(C,p.p,U),krat(e,100,U,tr('Základ je 100 %. Vypočítaj ho.','The whole is 100%. Calculate it.'))],
+   fig:i=>pasiky([{l:V(lc),p:p.p,v:N(C)+U,k:'b'},{l:V(lz),p:100,v:i>1?N(p.z)+U:'?',k:'a'},...(i?[{l:tr('Jedno percento','One per cent'),p:1,v:N(e)+U,k:'c'}]:[])]),
+   end:tr(`Skúška: ${P(p.p)} z čísla ${N(p.z)} je ${N(p.p)} · ${N(e)} = ${N(C)}.`,`Check: ${P(p.p)} of ${N(p.z)} is ${N(p.p)} × ${N(e)} = ${N(C)}.`)}},
+ own:{l:()=>[tr('Percentová časť','The part'),tr('Počet percent','Per cent')],d:[30,12],mk:([c,p])=>fin(c/p)&&fin(c/p*100)?{v:0,z:r3(c/p*100),p}:null}},
+uc:{n:['Úmera: hľadám percentovú časť','Proportion: finding the part'],r:URULE,gen:nam,mk:p=>umer(p,'c')},
+up:{n:['Úmera: hľadám počet percent','Proportion: finding the per cent'],r:URULE,gen:nam,mk:p=>umer(p,'p')},
+uz:{n:['Úmera: hľadám základ','Proportion: finding the whole'],r:URULE,gen:nam,mk:p=>umer(p,'k')},
+zc:{n:['Zľava, zlacnenie a zdraženie','Discounts and price rises'],
+ r:()=>tr('Pôvodná hodnota je 100 %. Pri znížení percentá odčítame od 100 %, pri zvýšení ich pripočítame. Novú hodnotu vypočítame cez 1 %.','The original value is 100%. Subtract the percentage from 100% for a decrease, add it for an increase. Then find the new value using 1%.'),
+ gen:zmn,
+ mk(p){const c=ZM[p.v],U=J(c.u),n=nova(p),w=r3(100+c.s*p.p),e=r3(p.z/100),zn=c.s>0?'+':'−';
+  return{task:c.c(N(p.z),P(p.p)),word:1,q:vq(c.u),ans:[n],u:c.u,
+   steps:[{t:tr('Pôvodná hodnota je 100 %. Koľko percent z nej je nová hodnota?','The original value is 100%. What percentage of it is the new value?'),q:`100 ${zn} ${N(p.p)} = {0} %`,a:[w],h:c.s>0?tr('Hodnota sa zvýšila, preto percentá pripočítaj.','The value increased, so add the percentage.'):tr('Hodnota sa znížila, preto percentá odčítaj.','The value decreased, so subtract the percentage.')},
+    j1(p.z,U,tr('Vypočítaj 1 % pôvodnej hodnoty.','Calculate 1% of the original value.')),krat(e,w,U,tr(`Vypočítaj novú hodnotu, teda ${P(w)}.`,`Calculate the new value, that is ${P(w)}.`))],
+   fig:i=>pasiky([{l:tr('Pôvodná hodnota','Original value'),p:100,v:N(p.z)+U,k:'a'},{l:tr('Nová hodnota','New value'),p:w,q:i<1,v:i>2?N(n)+U:'?',k:'b'}]),
+   end:tr(`Iný postup: zmena je ${P(p.p)}, teda ${N(Math.abs(n-p.z))}${U}, a ${N(p.z)} ${zn} ${N(Math.abs(n-p.z))} = ${N(n)}.`,`Another way: the change is ${P(p.p)}, that is ${N(Math.abs(n-p.z))}${U}, and ${N(p.z)} ${zn} ${N(Math.abs(n-p.z))} = ${N(n)}.`)}}},
+ok:{n:['O koľko percent sa hodnota zmenila','By what percentage did it change'],
+ r:()=>tr('Najprv vypočítaj rozdiel hodnôt. Potom zisti, koľko percent z <b>pôvodnej</b> hodnoty tvorí. Základom je vždy pôvodná hodnota.','First calculate the difference. Then find what percentage of the <b>original</b> value it is. The whole is always the original value.'),
+ gen:zmn,
+ mk(p){const c=ZM[p.v],U=J(c.u),n=nova(p),d=r3(Math.abs(n-p.z)),e=r3(p.z/100),[a,b]=c.s>0?[n,p.z]:[p.z,n];
+  return{task:c.p(N(p.z),N(n)),word:1,q:vq('%'),ans:[p.p],u:'%',
+   steps:[{t:tr('O koľko sa hodnota zmenila?','By how much did the value change?'),q:`${N(a)} − ${N(b)} = {0}${U}`,a:[d],h:tr('Od väčšej hodnoty odčítaj menšiu.','Subtract the smaller value from the larger one.')},
+    {...j1(p.z,U,tr('Základom je pôvodná hodnota. Vypočítaj 1 %.','The whole is the original value. Calculate 1%.')),q:`{0} ${D()} 100 = {1}${U}`,a:[p.z,e],h:tr(`Pôvodná hodnota je ${N(p.z)}${U}. Vydeľ ju číslom 100.`,`The original value is ${N(p.z)}${U}. Divide it by 100.`)},
+    kolko(d,e,U,tr(`Koľko percent je zmena ${N(d)}${U}?`,`What percentage is the change of ${N(d)}${U}?`))],
+   fig:i=>pasiky([{l:tr('Pôvodná hodnota','Original value'),p:100,v:N(p.z)+U,k:'a'},{l:tr('Nová hodnota','New value'),p:100+c.s*p.p,q:i<3,v:N(n)+U,k:'b'},...(i?[{l:tr('Zmena','Change'),p:p.p,q:i<3,v:N(d)+U,k:'c'}]:[])]),
+   end:`${tr('Skúška','Check')}: ${N(p.p)} ${X()} ${N(e)} = ${N(d)}, ${N(p.z)} ${c.s>0?'+':'−'} ${N(d)} = ${N(n)}`}}},
+po:{n:['Pôvodná hodnota pred zmenou','The original value before a change'],
+ r:()=>tr('Nová hodnota nie je 100 %. Najprv zisti, koľko percent z pôvodnej hodnoty tvorí, potom vypočítaj 1 % a napokon 100 %.','The new value is not 100%. First find what percentage of the original value it is, then calculate 1% and finally 100%.'),
+ gen:zmn,
+ mk(p){const c=ZM[p.v],U=J(c.u),n=nova(p),w=r3(100+c.s*p.p),e=r3(p.z/100),zn=c.s>0?'+':'−';
+  return{task:c.k(N(n),P(p.p)),word:1,q:vq(c.u),ans:[p.z],u:c.u,
+   steps:[{t:tr(`Pôvodná hodnota je 100 %. Koľko percent z nej je nová hodnota ${N(n)}${U}?`,`The original value is 100%. What percentage of it is the new value ${N(n)}${U}?`),q:`100 ${zn} ${N(p.p)} = {0} %`,a:[w],h:c.s>0?tr('Hodnota sa zvýšila, preto percentá pripočítaj.','The value increased, so add the percentage.'):tr('Hodnota sa znížila, preto percentá odčítaj.','The value decreased, so subtract the percentage.')},
+    jz(n,w,U),krat(e,100,U,tr('Pôvodná hodnota je 100 %. Vypočítaj ju.','The original value is 100%. Calculate it.'))],
+   fig:i=>pasiky([{l:tr('Nová hodnota','New value'),p:w,q:i<1,v:N(n)+U,k:'b'},{l:tr('Pôvodná hodnota','Original value'),p:100,v:i>2?N(p.z)+U:'?',k:'a'}]),
+   end:tr(`Skúška: ${P(p.p)} z čísla ${N(p.z)} je ${N(Math.abs(n-p.z))} a ${N(p.z)} ${zn} ${N(Math.abs(n-p.z))} = ${N(n)}.`,`Check: ${P(p.p)} of ${N(p.z)} is ${N(Math.abs(n-p.z))} and ${N(p.z)} ${zn} ${N(Math.abs(n-p.z))} = ${N(n)}.`)}}},
+fi:{n:['Úrok a DPH','Interest and VAT'],
+ r:()=>tr('Úrok je percentová časť z vkladu alebo z pôžičky. DPH je daň, ktorá sa pripočítava k cene bez dane. Základom (100 %) je vklad alebo cena bez DPH.','Interest is a percentage of a deposit or a loan. VAT is a tax added to the price without tax. The whole (100%) is the deposit or the price without VAT.'),
+ /* m: 0 = úrok, 1 = vklad aj s úrokom, 2 = cena s DPH, 3 = cena bez DPH */
+ gen:l=>until(()=>{const m=l==0?0:l==1?R(1,2):R(1,3);return m<2?{m,z:l==2?50*R(3,99):100*R(2,50),p:l==2?R(1,9)/2:R(1,l?6:5)}:{m,z:l==2?R(20,400)/2:10*R(1,50),p:DPH}},p=>stot(p.z*p.p/100)&&(l<2||p.p%1||p.m>1)),
+ mk(p){const U=J('€'),C=cast(p),n=r3(p.z+C),e=r3(p.z/100),w=r3(100+p.p),Z=N(p.z),Q=P(p.p);
+  const task=[tr(`Na vkladnej knižke je ${Z} €. Banka pripíše za rok úrok ${Q}. Koľko eur bude úrok za jeden rok?`,`There are ${Z} € in a savings account. The bank pays ${Q} interest per year. How many euros is the interest for one year?`),
+   tr(`Na vkladnej knižke je ${Z} €. Banka pripíše za rok úrok ${Q}. Koľko eur bude na knižke po jednom roku?`,`There are ${Z} € in a savings account. The bank pays ${Q} interest per year. How many euros will be in the account after one year?`),
+   tr(`Cena tovaru bez DPH je ${Z} €. DPH je ${Q}. Koľko eur je cena s DPH?`,`The price of goods without VAT is ${Z} €. VAT is ${Q}. How many euros is the price with VAT?`),
+   tr(`Cena tovaru s DPH ${Q} je ${N(n)} €. Koľko eur je cena bez DPH?`,`The price of goods including ${Q} VAT is ${N(n)} €. How many euros is the price without VAT?`)][p.m];
+  const lz=p.m<2?tr('Vklad','Deposit'):tr('Cena bez DPH','Price without VAT'),lc=p.m<2?tr('Úrok','Interest'):tr('DPH','VAT'),ln=p.m<2?tr('Vklad s úrokom','Deposit with interest'):tr('Cena s DPH','Price with VAT');
+  if(p.m==3)return{task,word:1,q:vq('€'),ans:[p.z],u:'€',
+   steps:[{t:tr('Cena bez DPH je 100 %. Koľko percent je cena s DPH?','The price without VAT is 100%. How many per cent is the price with VAT?'),q:`100 + ${N(p.p)} = {0} %`,a:[w],h:tr('Daň sa k cene pripočítala.','The tax was added to the price.')},jz(n,w,U),krat(e,100,U,tr('Cena bez DPH je 100 %. Vypočítaj ju.','The price without VAT is 100%. Calculate it.'))],
+   fig:i=>pasiky([{l:ln,p:w,q:i<1,v:N(n)+U,k:'b'},{l:lz,p:100,v:i>2?Z+U:'?',k:'a'}]),end:tr(`DPH je ${N(n)} − ${Z} = ${N(C)}${U}.`,`VAT is ${N(n)} − ${Z} = ${N(C)}${U}.`)};
+  return{task,word:1,q:vq('€'),ans:[p.m?n:C],u:'€',
+   steps:[j1(p.z,U,tr(`${lz} je základ. Vypočítaj 1 %.`,`${lz}: this is the whole. Calculate 1%.`)),krat(e,p.p,U,tr(`${lc} je ${Q}. Vypočítaj, koľko je to eur.`,`${lc} is ${Q}. Calculate how many euros it is.`)),...(p.m?[{t:tr('Pripočítaj k základu.','Add it to the whole.'),q:`${Z} + ${N(C)} = {0}${U}`,a:[n],h:tr(`${ln} je súčet obidvoch súm.`,`${ln} is the sum of the two amounts.`)}]:[])],
+   fig:i=>pasiky([{l:lz,p:100,v:Z+U,k:'a'},{l:lc,p:p.p,v:i>1?N(C)+U:'?',k:'c'},...(p.m?[{l:ln,p:w,v:i>2?N(n)+U:'?',k:'b'}]:[])]),
+   end:p.m?tr(`Iný postup: ${P(w)} je ${N(w)} · ${N(e)} = ${N(n)}${U}.`,`Another way: ${P(w)} is ${N(w)} × ${N(e)} = ${N(n)}${U}.`):`${tr('Skúška','Check')}: ${N(C)} ${D()} ${N(e)} = ${N(p.p)} (%)`}}},
+rz:{n:['Roztoky','Solutions'],
+ r:()=>tr('Základom je hmotnosť celého roztoku, teda voda aj rozpustená látka spolu. Percentá hovoria, akú časť roztoku tvorí rozpustená látka.','The whole is the mass of the entire solution: water and the dissolved substance together. The percentage says what part of the solution the substance makes up.'),
+ /* m: 0 = koľko látky, 1 = koľkopercentný roztok, 2 = koľko vody pridať */
+ gen:l=>until(()=>({m:l==2?R(1,2):l,v:R(0,1),z:l==2?20*R(5,60):l?50*R(2,20):100*R(1,10),p:l==2?R(2,50)/2:R(2,l?25:20)}),p=>cele(p.z*p.p/100)&&(p.v||p.p<=20)&&(l<2||p.p%1)),
+ mk(p){const L=tr(LATKA[p.v][0],LATKA[p.v][1]),U=J('g'),C=cast(p),o=r3(p.z-C),e=r3(p.z/100),Z=N(p.z),Q=P(p.p),lz=tr('Celý roztok','The whole solution'),lc=tr(LATKA[p.v][2],V(LATKA[p.v][1]));
+  const F=(a,b,c)=>i=>pasiky([{l:lz,p:100,v:i>=a?Z+U:'?',k:'a'},{l:lc,p:p.p,q:i<b,v:i>=c?N(C)+U:'?',k:'b'}]);
+  if(!p.m)return{task:tr(`Roztok má hmotnosť ${Z} g a obsahuje ${Q} ${L}. Koľko gramov ${L} je v roztoku?`,`A solution has a mass of ${Z} g and contains ${Q} ${L}. How many grams of ${L} are in the solution?`),word:1,q:vq('g'),ans:[C],u:'g',
+   steps:[j1(p.z,U),krat(e,p.p,U)],fig:F(0,0,2),end:tr(`Vody je v roztoku ${Z} − ${N(C)} = ${N(o)}${U}.`,`The mass of water is ${Z} − ${N(C)} = ${N(o)}${U}.`)};
+  if(p.m==1)return{task:tr(`V ${N(o)} g vody sme rozpustili ${N(C)} g ${L}. Koľkopercentný roztok vznikol?`,`We dissolved ${N(C)} g of ${L} in ${N(o)} g of water. What is the percentage concentration of the solution?`),word:1,q:vq('%'),ans:[p.p],u:'%',
+   steps:[{t:tr('Základ je hmotnosť celého roztoku. Vypočítaj ju.','The whole is the mass of the entire solution. Calculate it.'),q:`${N(o)} + ${N(C)} = {0}${U}`,a:[p.z],h:tr('Sčítaj hmotnosť vody a rozpustenej látky.','Add the mass of the water and of the dissolved substance.')},j1(p.z,U,tr('Vypočítaj 1 % roztoku.','Calculate 1% of the solution.')),kolko(C,e,U)],
+   fig:F(1,3,0),end:`${tr('Skúška','Check')}: ${N(p.p)} ${X()} ${N(e)} = ${N(C)}`};
+  return{task:tr(`Máme ${N(C)} g ${L}. Koľko gramov vody treba, aby vznikol roztok, ktorý obsahuje ${Q} ${L}?`,`We have ${N(C)} g of ${L}. How many grams of water do we need to make a solution containing ${Q} ${L}?`),word:1,q:vq('g'),ans:[o],u:'g',
+   steps:[jz(C,p.p,U),krat(e,100,U,tr('Celý roztok je 100 %. Vypočítaj jeho hmotnosť.','The whole solution is 100%. Calculate its mass.')),{t:tr('Koľko z toho je voda?','How much of it is water?'),q:`${Z} − ${N(C)} = {0}${U}`,a:[o],h:tr('Od hmotnosti roztoku odčítaj rozpustenú látku.','Subtract the dissolved substance from the mass of the solution.')}],
+   fig:F(2,0,0),end:tr(`Voda tvorí ${P(100-p.p)} roztoku.`,`Water makes up ${P(100-p.p)} of the solution.`)}}},
+dv:{n:['Dve zmeny po sebe','Two changes in a row'],
+ r:()=>tr('Pri druhej zmene je základom už <b>nová</b> hodnota po prvej zmene. Percentá dvoch zmien preto nemôžeme jednoducho sčítať.','For the second change the whole is the <b>new</b> value after the first change. That is why we cannot simply add the two percentages.'),
+ gen:l=>until(()=>{const s=l==0?[-1,-1]:pick([[1,-1],[-1,1],[1,1],[-1,-1]]),q=l==2?1:5,p=l==0?10*R(1,5):q*R(l==2?3:1,l==2?30:8);return{z:l==0?100*R(1,9):l==1?20*R(2,45):R(20,900),p,q:l==2&&R(0,1)?p:l==0?10*R(1,5):q*R(l==2?3:1,l==2?30:8),s,v:R(0,2)}},
+  p=>{const a=p.z*(100+p.s[0]*p.p)/100,b=a*(100+p.s[1]*p.q)/100;return stot(a)&&stot(b)&&(l==2?p.p%10&&(p.p!=p.q||p.s[0]!=p.s[1]):cele(a))}),
+ mk(p){const U=J('€'),w=100+p.s[0]*p.p,y=100+p.s[1]*p.q,a=r3(p.z*w/100),b=r3(a*y/100),t=r3(w*y/100),z=s=>s>0?'+':'−',Z=N(p.z);
+  const co=[tr('Kabát stál','A coat cost'),tr('Mobil stál','A phone cost'),tr('Stan stál','A tent cost')][p.v],sl=s=>s>0?tr('zdražel','up'):tr('zlacnel','down'),za=p.s[0]==p.s[1];
+  return{task:tr(`${co} ${Z} €. Najprv ${sl(p.s[0])} o ${P(p.p)}, potom ${za?'ešte ':''}${sl(p.s[1])} o ${P(p.q)}${za?' z novej ceny':''}. Koľko eur stojí teraz?`,`${co} ${Z} €. First the price went ${sl(p.s[0])} by ${P(p.p)}, then the new price went ${sl(p.s[1])} by ${P(p.q)}. How many euros does it cost now?`),word:1,q:vq('€'),ans:[b],u:'€',
+   steps:[{t:tr('Koľko percent pôvodnej ceny je cena po prvej zmene?','What percentage of the original price is the price after the first change?'),q:`100 ${z(p.s[0])} ${p.p} = {0} %`,a:[w],h:tr('Zdraženie pripočítaj, zlacnenie odčítaj.','Add for a price rise, subtract for a price cut.')},
+    {t:tr('Vypočítaj cenu po prvej zmene.','Calculate the price after the first change.'),q:`${Z} ${D()} 100 ${X()} ${w} = {0}${U}`,a:[a],h:tr(`1 % je ${N(p.z/100)}${U}.`,`1% is ${N(p.z/100)}${U}.`)},
+    {t:tr('Z ktorej ceny sa počíta druhá zmena?','Which price is the second change calculated from?'),ch:[[tr(`z pôvodnej ceny ${Z}${U}`,`the original price ${Z}${U}`),false],[tr(`z ceny po prvej zmene ${N(a)}${U}`,`the price after the first change ${N(a)}${U}`),true]],h:tr('Mení sa cena, ktorá platí práve vtedy.','The price that changes is the one valid at that moment.')},
+    {t:tr('Koľko percent z nej je konečná cena?','What percentage of it is the final price?'),q:`100 ${z(p.s[1])} ${p.q} = {0} %`,a:[y],h:tr('Zdraženie pripočítaj, zlacnenie odčítaj.','Add for a price rise, subtract for a price cut.')},
+    {t:tr('Vypočítaj konečnú cenu.','Calculate the final price.'),q:`${N(a)} ${D()} 100 ${X()} ${y} = {0}${U}`,a:[b],h:tr(`Základom je teraz ${N(a)}${U}.`,`The whole is now ${N(a)}${U}.`)}],
+   fig:i=>pasiky([{l:tr('Pôvodná cena','Original price'),p:100,v:Z+U,k:'a'},{l:tr('Po prvej zmene','After the first change'),p:w,q:i<1,v:i>1?N(a)+U:'?',k:'b'},...(i>4?[{l:tr('Konečná cena, percentá z pôvodnej ceny','Final price, per cent of the original price'),p:t,v:N(b)+U,k:'c'}]:[])]),
+   end:t==100?tr('Konečná cena je rovnaká ako pôvodná.','The final price is the same as the original one.'):tr(`Konečná cena je ${P(t)} pôvodnej ceny, teda o ${P(Math.abs(t-100))} ${t>100?'vyššia':'nižšia'}.`,`The final price is ${P(t)} of the original price, that is ${P(Math.abs(t-100))} ${t>100?'higher':'lower'}.`)}}}
+};
+const TABS=[['pojmy',['Základné pojmy','Basic terms'],['obr','vyf','poj','zap']],['jedno',['Veľkosť 1 %','Finding 1%'],['jp']],['cast',['Percentová časť','The part'],['pc']],['pocet',['Počet percent','The per cent'],['pp']],['zaklad',['Základ','The whole'],['zk']],['umernost',['Priama úmernosť','Direct proportion'],['uc','up','uz']],['ulohy',['Aplikačné úlohy','Word problems'],['zc','ok','po','fi','rz','dv']]];
+const LV=[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],ORD=TABS.flatMap(t=>t[2]);
+
+/* ---------- stav ---------- */
+let st={t:'obr',l:0,n:{}};
+try{const s=JSON.parse(localStorage.getItem('percenta-v1'));if(s&&TY[s.t]&&LV[s.l]&&s.n)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('percenta-v1',JSON.stringify(st))}catch(e){}};
+const tab=()=>TABS.find(t=>t[2].includes(st.t));
+let S,B; /* S: príklad p, i = hotové kroky, err, help, hint = pomôcka otvorená, demo = iba ukážka postupu */
+function start(p,x={}){S={p:p||TY[st.t].gen(st.l),i:0,err:0,help:0,hint:false,...x};B=TY[st.t].mk(S.p);if(S.demo)S.i=B.steps.length;render()}
+function choose(t){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start()}
+
+/* ---------- vykreslenie ---------- */
+const vysl=b=>b.ans.map((x,i)=>(i?` ${b.sep} `.replace(' ;',';'):'')+N(x)).join('');
+const doplnene=s=>s.kl?`<b>${tr('Vyfarbené dieliky','Coloured parts')}: ${s.a[0]} ${tr('z','of')} ${s.kl.n}</b>`:s.ch?`<b>${s.ch.find(c=>c[1])[0]}</b>`:s.q.replace(/\{(\d)\}/g,(_,i)=>`<b>${N(s.a[i])}</b>`);
+const pole=s=>s.q.replace(/\{(\d)\}/g,(_,i)=>`<input data-i="${i}" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${tr('Doplň číslo','Fill in the number')}">`);
+const farby=s=>`<div class="kl" role="slider" tabindex="0" aria-label="${tr('Počet vyfarbených dielikov','Number of coloured parts')}" aria-valuemin="0" aria-valuemax="${s.kl.n}" aria-valuenow="${S.kl||0}">${obrazok({...s.kl,c:S.kl||0},true)}<p>${tr('Vyfarbené dieliky','Coloured parts')}: ${S.kl||0}</p></div>`;
+function vyfarbi(c){const s=B.steps[S.i];S.kl=Math.max(0,Math.min(s.kl.n,c));$('.kl').outerHTML=farby(s);$('.kl').focus({preventScroll:true})}
+function ctl(){
+ const t=tab(),T=TY[st.t],od=T.own;
+ $('#nav').innerHTML=TABS.map((x,i)=>`<a href="#${x[0]}"${x==t?' aria-current="page"':''}>${i+1}. ${tr(...x[1])}</a>`).join('');
+ $('#nav [aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#ctl').innerHTML=`<h2>${tr(...t[1])}</h2>
+ ${t[2].length>1?`<div class="seg" role="group" aria-label="${tr('Typ príkladu','Type of question')}">${t[2].map(k=>`<button type="button" data-t="${k}" aria-pressed="${k==st.t}"><span>${tr(...TY[k].n)}</span>${st.n[k]?`<span style="white-space:nowrap" aria-label="${tr('vyriešené','solved')}: ${st.n[k]}">✓ ${st.n[k]}</span>`:''}</button>`).join('')}</div>`:''}
+ <div role="group" aria-label="${tr('Náročnosť','Difficulty')}"><span class="lb">${tr('Náročnosť','Difficulty')}</span><div class="lv">${LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i==st.l}">${tr(...l)}</button>`).join('')}</div></div>
+ <button type="button" class="p" data-new>${tr('Nový príklad','New problem')}</button>
+ ${od?`<details><summary>${tr('Zadať vlastný príklad','Enter your own problem')}</summary><form id="own" novalidate>${od.l().map((l,i)=>`<label>${l}<input inputmode="decimal" autocomplete="off" value="${N(od.d[i])}"></label>`).join('')}<button>${tr('Použiť','Use')}</button><p aria-live="polite"></p></form></details>`:''}
+ <p class="rule"><b>${tr('Pravidlo.','Rule.')}</b> ${T.r()}</p>`;
+}
+function render(vals){
+ ctl();
+ const n=B.steps.length,done=S.i>=n,s=B.steps[S.i],nx=ORD[ORD.indexOf(st.t)+1];
+ $('#stage').innerHTML=`<p class="task">${nz(B.task)}</p>${B.word?'':`<p class="big">${B.q}${B.qs||' ?'}</p>`}
+ <div class="fig">${B.fig(S.i)}</div>
+ <ol class="steps">${B.steps.slice(0,S.i).map((x,i)=>`<li><p>${i+1}. ${x.t}</p><div class="eq"${x.ch?' style="font-size:18px"':''}>${doplnene(x)}</div></li>`).join('')}
+ ${done?'':`<li><p id="kr"><b>${tr(`Krok ${S.i+1} z ${n}.`,`Step ${S.i+1} of ${n}.`)}</b> ${s.t}</p>
+ <form id="f" novalidate style="display:grid;gap:12px" aria-labelledby="kr">${s.ch?`<div class="ch">${s.ch.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div>`:s.kl?farby(s):`<div class="eq">${pole(s)}</div>`}
+ <p class="fb bad" aria-live="polite"></p>${S.hint?`<p class="hint">${s.h}</p>`:''}
+ <div class="act">${s.ch?'':`<button class="p">${tr('Skontrolovať','Check')}</button>`}${S.hint?'':`<button type="button" data-hint>${tr('Pomôcka','Hint')}</button>`}<button type="button" data-show>${tr('Ukázať tento krok','Show this step')}</button></div></form></li>`}</ol>
+ ${done?`<div class="end" tabindex="-1"><p class="okt"><b>${S.demo?tr('Postup riešenia','Solution'):S.err||S.help?tr('Hotovo, príklad je vyriešený.','Done, the problem is solved.'):tr('Výborne, bez jedinej chyby!','Excellent, no mistakes!')}</b></p>
+ <p class="big">${tr('Výsledok','Result')}: ${B.l?B.ans.map((x,i)=>`${B.l[i]} ${N(x)}${J(B.ul?B.ul[i]:B.u)}`).join(', '):(B.x?'x = ':'')+vysl(B)+J(B.u)}</p><p>${B.end}</p>
+ <div class="act"><button type="button" class="p" data-new>${tr('Ďalší príklad','Next problem')}</button>${nx?`<button type="button" data-t="${nx}">${tr('Ďalej','Go on')}: ${tr(...TY[nx].n)} →</button>`:`<button type="button" data-mat="test">${tr('Preskúšať sa','Test yourself')}</button>`}</div></div>`:''}`;
+ if(vals)$('#f')?.querySelectorAll('input').forEach((e,i)=>e.value=vals[i]??'');
+}
+const zaostri=()=>($('#f input, #f .ch button, #f .kl')||$('.end'))?.focus({preventScroll:false});
+function dalej(){
+ S.i++;S.hint=false;
+ if(S.i==B.steps.length){st.n[st.t]=(st.n[st.t]||0)+1;save();window.MAT?.practice('percenta',{err:S.err,help:S.help})}
+ render();zaostri();
+}
+function chyba(txt,zapocitaj=true){if(zapocitaj)S.err++;$('.fb').textContent=txt}
+
+document.addEventListener('submit',e=>{
+ if(e.target.id=='f'){
+  e.preventDefault();const s=B.steps[S.i];if(s.ch)return;
+  if(s.kl){if((S.kl||0)==s.a[0])return dalej();chyba(tr('Ešte to nie je správne. Porovnaj počet vyfarbených dielikov s predchádzajúcim krokom.','Not quite right. Compare the number of coloured parts with the previous step.'));$('.kl').classList.add('w');return}
+  const inp=[...e.target.querySelectorAll('input')],v=inp.map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d);
+  inp.forEach(n=>n.classList.remove('w'));
+  if(v.includes(null)){chyba(tr('Doplň do každého políčka číslo.','Write a number in every box.'),false);inp[v.indexOf(null)].focus();return}
+  const eq=(x,y)=>Math.abs(x-y)<1e-9,by=inp.map(n=>s.a[+n.dataset.i]);
+  let ok=v.map((x,i)=>eq(x,by[i]));
+  if(ok.every(Boolean))return dalej();
+  inp.forEach((n,i)=>n.classList.toggle('w',!ok[i]));
+  chyba(s.a.length==2&&eq(v[0],by[1])&&eq(v[1],by[0])?tr('Čísla sú správne, ale v opačnom poradí.','The numbers are right, but in the wrong order.'):tr('Ešte to nie je správne. Prepočítaj červené políčka alebo si otvor pomôcku.','Not quite right. Check the red boxes or open the hint.'));
+  inp[ok.indexOf(false)].select();
+ }
+ if(e.target.id=='own'){
+  e.preventDefault();const v=[...e.target.querySelectorAll('input')].map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d),er=e.target.querySelector('p');
+  if(v.some(x=>!x||x<0||x>100000||!fin(x))){er.textContent=tr('Zadaj kladné čísla, najviac 100 000 a najviac 3 desatinné miesta.','Enter positive numbers up to 100,000 with at most 3 decimal places.');return}
+  const p=TY[st.t].own.mk(v);
+  if(!p||typeof p=='string'){er.textContent=p||tr('Pri týchto číslach nevyjde presný výsledok. Zvoľ iné.','These numbers do not give an exact result. Choose others.');return}
+  start(p);$('#stage').scrollIntoView({block:'nearest'});zaostri();
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('main button');if(!b)return;const d=b.dataset;
+ if(d.t){choose(d.t);if(b.closest('#stage')){scrollTo(0,0);zaostri()}else $(`#ctl [data-t="${d.t}"]`)?.focus({preventScroll:true})}
+ else if(d.l){st.l=+d.l;save();start();$(`#ctl [data-l="${d.l}"]`).focus({preventScroll:true})}
+ else if('new' in d){start();$('.task').scrollIntoView({block:'nearest'});zaostri()}
+ else if('hint' in d){const v=[...document.querySelectorAll('#f input')].map(n=>n.value);S.hint=true;S.help++;render(v);zaostri()}
+ else if('show' in d){S.help++;dalej()}
+ else if(d.c){if(B.steps[S.i].ch[+d.c][1])dalej();else{b.disabled=true;chyba(tr('To nie je správne. Skús ešte raz alebo si otvor pomôcku.','That is not right. Try again or open the hint.'))}}
+});
+/* vyfarbovanie: klik na posledný vyfarbený dielik ho zase zruší */
+document.addEventListener('click',e=>{const k=e.target.closest('.kl [data-k]');if(k){const c=+k.dataset.k+1;vyfarbi(c==S.kl?c-1:c)}});
+document.addEventListener('keydown',e=>{
+ if(!e.target.closest('.kl'))return;
+ if(e.key=='Enter'){e.preventDefault();return $('#f').requestSubmit()}
+ const {s,n}=B.steps[S.i].kl,w=s=='g'?STL[n]:1,d={ArrowRight:1,ArrowLeft:-1,ArrowUp:s=='g'?-w:1,ArrowDown:s=='g'?w:-1,Home:-n,End:n}[e.key];
+ if(d){e.preventDefault();vyfarbi((S.kl||0)+d)}
+});
+addEventListener('hashchange',()=>{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())choose(t[2][0])});
+
+/* rozpracovaný príklad prežije prepnutie jazyka */
+JAZYK.drz('percenta',()=>({t:st.t,S,v:[...document.querySelectorAll('#f input')].map(n=>n.value)}));
+const pr=JAZYK.stav('percenta');
+if(pr&&TY[pr.t]){st.t=pr.t;S=pr.S;B=TY[st.t].mk(S.p);render(pr.v)}
+else{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())st.t=t[2][0];start()}
+
+/* ---------- preskúšanie ---------- */
+MAT.app({
+ id:'percenta',name:['Percentá','Percentages'],levels:LV,
+ types:ORD.map(id=>({id,name:TY[id].n})),
+ gradTxt:['postupne zo všetkých siedmich častí','from all seven parts, one after another'],
+ get grad(){return[['obr',0],[pick(['vyf','poj','zap']),0],['jp',0],['pc',1],['pp',1],['zk',1],[pick(['uc','up','uz']),1],['zc',1],[pick(['ok','po']),2],[pick(['fi','rz','dv']),2]]},
+ gen:(t,l)=>TY[t].gen(l),
+ ask(t,p){
+  const b=TY[t].mk(p),sol=(b.fl?b.ans.map((x,i)=>`${b.fl[i]} ${N(x)}`).join('; '):vysl(b))+J(b.u),task=nz(b.tt||b.task);
+  return{task:task+(b.of?b.fig(0):''),q:b.q+(b.qs||''),sol,f:b.ans.map((_,i)=>({kind:'num',l:b.fl?b.fl[i]:'',a:b.l?b.l[i]:tr('Výsledok','Result')})),
+   full:b.of?`<span style="font-weight:600;font-size:17px">${b.full}</span> ${sol}`:`${b.word?`<span style="font-weight:600;font-size:17px">${task}</span> `:''}${b.fl?'':b.word?b.x?'x = ':'':b.q+' '}${sol}`};
+ },
+ check(t,p,v){const a=TY[t].mk(p).ans,x=v.map(s=>MAT.num(s));return x.includes(null)?null:x.every((y,i)=>Math.abs(y.n/y.d-a[i])<1e-9)},
+ open(t,p){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start(p,{demo:true})}
+});
+window.PERCENTA={TY,ORD,vysl,now(){const s=B.steps[S.i];return{...s,ch:s.ch?s.ch.findIndex(c=>c[1]):-1}}};
+}
+</script>
+</body>
+</html>
