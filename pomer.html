@@ -89,7 +89,7 @@ input.w{border-color:var(--bad);background:light-dark(#fff0f1,#3a1a22)}
 <header class="band"><div class="in">
 <div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
 <h1 data-en="Ratio, direct and inverse proportion">Pomer, priama a nepriama úmernosť</h1>
-<p data-en="Go through the parts from 1 to 6. Solve each problem step by step: fill in the boxes and check.">Prechádzaj časťami od 1 po 6. Každý príklad rieš krok za krokom: doplň políčka a skontroluj.</p>
+<p data-en="Go through the parts from 1 to 5. Solve each problem step by step: fill in the boxes and check.">Prechádzaj časťami od 1 po 5. Každý príklad rieš krok za krokom: doplň políčka a skontroluj.</p>
 <nav class="tabs" id="nav" aria-label="Časti" data-en-aria-label="Parts"></nav>
 </div></header>
 <main class="band"><div class="in"><aside id="ctl"></aside><section id="stage"></section></div></main>
@@ -344,7 +344,7 @@ nu:{n:['Úlohy na nepriamu úmernosť','Inverse proportion problems'],
  gen:l=>until(()=>{const v=R(0,NU.length-1),c=NU[v],s=c.s||1,g=()=>s*R(c.ra[0]/s,c.ra[1]/s);return{v,a:g(),b:R(...c.rb),c:g()}},p=>{const c=NU[p.v],x=p.a*p.b/p.c;return p.a!=p.c&&x>=1.5&&x<=(c.u[1]=='h'&&c.s?12:60)&&(!c.m||c.m(p.a,p.b,p.c))&&(l==0?x%1==0&&(p.a%p.c==0||p.c%p.a==0):l==1?x%1==0&&p.a%p.c&&p.c%p.a:c.int?x%1==0&&p.a*p.b>150&&p.a%p.c&&p.c%p.a:x%1&&x*4%1==0)}),
  mk:p=>troj(p,false,NU[p.v])}
 };
-const TABS=[['pomer',['Pomer','Ratio'],['zap','zjed','rozs','zakl']],['rozdelovanie',['Rozdeľovanie v pomere','Dividing in a ratio'],['roz2','roz3','spoj','obm']],['zmena',['Zmena v pomere','Changing in a ratio'],['zm','zv']],['trojclenka',['Trojčlenka (úmera)','Rule of three'],['um','tro']],['priama',['Priama úmernosť','Direct proportion'],['pu']],['nepriama',['Nepriama úmernosť','Inverse proportion'],['nu']]];
+const TABS=[['pomer',['Pomer','Ratio'],['zap','zjed','rozs','zakl']],['rozdelovanie',['Rozdeľovanie v pomere','Dividing in a ratio'],['roz2','roz3','spoj','obm']],['zmena',['Zmena v pomere','Changing in a ratio'],['zm','zv']],['trojclenka',['Trojčlenka (úmera)','Rule of three'],['um','tro']],['umernost',['Priama a nepriama úmernosť','Direct and inverse proportion'],['pu','nu']]];
 const LV=[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],ORD=TABS.flatMap(t=>t[2]);
 
 /* ---------- stav ---------- */
@@ -437,7 +437,7 @@ else{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())st.t=t[2]
 MAT.app({
  id:'pomer',name:['Pomer a úmernosť','Ratio and proportion'],levels:LV,
  types:ORD.map(id=>({id,name:TY[id].n})),
- gradTxt:['postupne zo všetkých šiestich častí','from all six parts, one after another'],
+ gradTxt:['postupne zo všetkých piatich častí','from all five parts, one after another'],
  get grad(){return[[pick(['zap','zjed']),0],['rozs',0],['zakl',1],['roz2',0],[pick(['roz3','spoj']),1],['obm',1],[pick(['zm','zv']),1],[pick(['um','tro']),1],['pu',2],['nu',2]]},
  gen:(t,l)=>TY[t].gen(l),
  ask(t,p){
