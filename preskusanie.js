@@ -3,7 +3,7 @@
 {
 const KEY='mat-aktivita',POCET=10,PAUZA=3*3600e3;
 const {tr,oba}=JAZYK;
-const APPS={rovnice:tr('Rovnice na váhach','Equations on a balance scale'),nasobenie:tr('Násobenie','Multiplication'),delenie:tr('Delenie','Division'),zlomky:tr('Zlomky','Fractions'),pomer:tr('Pomer a úmernosť','Ratio and proportion'),percenta:tr('Percentá','Percentages')};
+const APPS={rovnice:tr('Rovnice na váhach','Equations on a balance scale'),nasobenie:tr('Násobenie','Multiplication'),delenie:tr('Delenie','Division'),zlomky:tr('Zlomky','Fractions'),pomer:tr('Pomer a úmernosť','Ratio and proportion'),percenta:tr('Percentá','Percentages'),utvary:tr('Obvod a obsah','Perimeter and area')};
 /* text uložený v oboch jazykoch [sk, en]; staršie záznamy sú len po slovensky */
 const tx=a=>Array.isArray(a)?tr(...a):a,qt=q=>q.txt?tx(q.txt):q;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

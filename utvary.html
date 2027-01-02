@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Perimeter and area of plane shapes">Obvod a obsah rovinných útvarov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1526);--ink:light-dark(#14213d,#e8edf9);--mut:light-dark(#6b4f40,#c9b3a6);
+--hd:light-dark(#a8430f,#6b2b0a);--pan:light-dark(#fcf3ec,#211d2a);--line:light-dark(#e6d0c0,#54433c);
+--co:light-dark(#a8430f,#ffb184);--on:light-dark(#ffffff,#0d1526);
+--a:light-dark(#2f5bea,#7d9aff);--b:light-dark(#ffb92e,#f0ac23);--c:light-dark(#2aa36b,#4cc48c);
+--ok:light-dark(#0f7040,#5fd69a);--bad:light-dark(#b3202e,#ff8a94)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff;padding-top:22px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 18px;max-width:64ch;color:#fdeadd}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.home:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 4px 0;margin:0 -4px}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 7px;border-radius:12px 12px 0 0;font-weight:700;font-size:15px;background:rgba(255,255,255,.12)}
+.tabs a:hover{background:rgba(255,255,255,.24)}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 48px}
+main .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){main .in{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--pan);border-radius:16px;padding:20px;display:grid;gap:18px}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800}
+.lb{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.seg{display:grid;gap:6px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button{font:inherit;font-weight:700;color:var(--co);background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;cursor:pointer;line-height:1.25}
+.seg button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;color:var(--ink)}
+.lv button{padding:8px 4px;color:var(--ink)}
+button:hover{border-color:var(--co)}
+main button[aria-pressed=true],button.p{background:var(--co);border-color:var(--co);color:var(--on)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.tabs a:focus-visible{outline-offset:-3px}
+.rule{margin:0;font-size:16px;color:var(--mut)}.rule b{color:var(--ink)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--co)}
+summary::before{content:"+";width:1.2em;font-size:22px;line-height:1}
+details[open] summary::before{content:"−"}
+#own{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#own label{display:grid;font-size:15px;font-weight:700;color:var(--mut)}
+input{font:inherit;font-weight:700;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--co);border-radius:10px;height:46px;width:5em;padding:2px 8px;text-align:center}
+#own p{flex-basis:100%;margin:0;color:var(--bad);font-weight:700;font-size:16px}
+#stage{display:grid;gap:20px}
+.task{font-size:clamp(19px,2.2vw,22px);line-height:1.45;margin:0;max-width:62ch}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.2;margin:0}
+.fig{background:var(--pan);border-radius:16px;padding:18px;display:grid;gap:12px;overflow-x:auto}
+.fig:empty{display:none}
+.ob{display:block;max-width:100%;height:auto}
+.ob text{font:700 16px Nunito,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pan);stroke-width:4px;stroke-linejoin:round}
+.ob .mu{fill:var(--mut);font-weight:600}.ob .fa{fill:var(--bad)}.ob .sz{fill:#14213d;stroke:none;font-weight:800}
+.ob path,.ob rect{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ob .vy{fill:light-dark(#ffd98a,#7a5a1a);stroke-width:2.5;stroke-linejoin:round}.ob .vy.ob-o{fill:var(--bg);stroke:var(--a);stroke-width:5}
+.ob .mr{stroke:light-dark(#a8761c,#d9ab55);stroke-width:1}.ob .po{stroke:var(--mut);stroke-dasharray:6 5}
+.ob .hv{stroke:var(--a);stroke-width:2.5;stroke-dasharray:7 4}.ob .us{stroke:var(--a);stroke-width:8}
+.ob .ru,.ob .sb{fill:var(--bg)}.ob .sf{fill:light-dark(#ffc74f,#a87a1c);stroke:none}
+.ob .sc{fill:var(--bg);stroke:var(--line)}.ob .sc.z{fill:var(--b)}.ob .sc.n{fill:light-dark(#8fd9b6,#4cc48c)}
+.pz{margin:0;font-weight:700}
+sub{font-size:.68em;line-height:0}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
+.steps p{margin:0;max-width:66ch}
+.eq{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:clamp(21px,2.8vw,26px);font-weight:800;line-height:1.35}
+.eq b{color:var(--ok)}
+.eq input{font-size:24px;height:52px}
+input.w{border-color:var(--bad);background:light-dark(#fff0f1,#3a1a22)}
+.ch{display:grid;gap:8px;max-width:640px}
+.ch button{text-align:left;color:var(--ink);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.fb{font-weight:700;margin:0}.fb:empty{display:none}.bad{color:var(--bad)}.okt{color:var(--ok)}
+.hint{background:light-dark(#fff5da,#3a2f10);border-radius:12px;padding:10px 14px}
+.end{background:light-dark(#e6f6ec,#11301f);border-radius:16px;padding:20px;display:grid;gap:12px}
+.end p{margin:0;max-width:66ch}.end .big{color:var(--ok);font-size:clamp(24px,3.6vw,34px)}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="mt-bar"><a class="home" href="index.html" data-en="← All apps">← Všetky aplikácie</a><button type="button" class="mt-p" data-mat="test" data-en="Test yourself">Preskúšať sa</button><button type="button" data-mat="end" data-en="Finish learning">Ukončiť učenie</button></div>
+<h1 data-en="Perimeter and area of plane shapes">Obvod a obsah rovinných útvarov</h1>
+<p data-en="Go through the parts from 1 to 9. Solve each problem step by step: fill in the boxes and check.">Prechádzaj časťami od 1 po 9. Každý príklad rieš krok za krokom: doplň políčka a skontroluj.</p>
+<nav class="tabs" id="nav" aria-label="Časti" data-en-aria-label="Parts"></nav>
+</div></header>
+<main class="band"><div class="in"><aside id="ctl"></aside><section id="stage"></section></div></main>
+<script src="jazyk.js"></script><script src="preskusanie.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),{tr}=JAZYK,{rnd:R,pick}=MAT;
+const r6=x=>Math.round(x*1e6)/1e6,cele=x=>Math.abs(x-Math.round(x))<1e-9,des=(x,n)=>cele(x*10**n); /* des: najviac n desatinných miest */
+/* číslo po slovensky aj po anglicky; od 10 000 s medzerou medzi tisícami */
+const N=x=>{const[a,b]=String(r6(x)).split('.');return(a.length>4?a.replace(/\B(?=(\d{3})+$)/g,'\u00a0'):a)+(b?tr(',','.')+b:'')};
+const X=()=>tr('·','×'),D=()=>tr(':','÷');
+const J=u=>u?'\u00a0'+u:'',U=(x,u)=>N(x)+J(u);
+const until=(f,ok)=>{let p,n=0;do p=f();while(!ok(p)&&n++<50000);return p};
+const nz=s=>s.replace(/(\d) (?=(?:km|dm|cm|mm|ha|[alm€])(?![\p{L}]))/gu,'$1\u00a0'); /* číslo a jednotka na jednom riadku */
+const sq=u=>u+'²';
+/* značky veličín: obvod, obsah, výška, uhlopriečky */
+const Ob=()=>tr('o','P'),Sb=()=>tr('S','A'),Vy=()=>tr('v','h'),sub=(a,i)=>`${a}<sub>${i}</sub>`,Uh=i=>sub(tr('u','d'),i);
+
+/* ---------- jednotky ---------- */
+const LEN={km:1e6,m:1000,dm:100,cm:10,mm:1},PLO={'km²':1e12,ha:1e10,a:1e8,'m²':1e6,'dm²':1e4,'cm²':100,'mm²':1};
+const DL=Object.keys(LEN),PL=Object.keys(PLO),TAB=u=>u in LEN?LEN:PLO;
+const cv=(x,u,w)=>r6(x*TAB(u)[u]/TAB(w)[w]);
+/* premena x z jednotky u na jednotku w ako jeden krok */
+const krokPrem=(x,u,w,t)=>{const T=TAB(u),n=T[u]>T[w],f=n?T[u]/T[w]:T[w]/T[u];
+ return{t:t||tr(`Premeň na ${w}, aby boli jednotky rovnaké.`,`Convert to ${w} so that the units are the same.`),q:`${U(x,u)} = {0} ${w}`,a:[cv(x,u,w)],
+  h:n?`1 ${u} = ${U(f,w)}, ${N(x)} ${X()} ${N(f)} = ?`:`1 ${w} = ${U(f,u)}, ${N(x)} ${D()} ${N(f)} = ?`}};
+
+/* ---------- obrázky ---------- */
+const svg=(w,h,s,popis,c='')=>`<svg class="ob ${c}" viewBox="0 0 ${r6(w)} ${r6(h)}" style="width:${Math.round(w)}px" role="img" aria-label="${popis}">${s}</svg>`;
+const sT=t=>String(t).replace(/<sub>(.*?)<\/sub>/g,'<tspan font-size="12" dy="4">$1</tspan><tspan dy="-4">\u200b</tspan>');
+const txt=(x,y,t,a='middle',c='')=>`<text x="${r6(x)}" y="${r6(y)}" text-anchor="${a}" class="${c}">${sT(t)}</text>`;
+const sirka=t=>String(t).replace(/<.*?>/g,'').length*9.2;
+/* rovinný útvar v mierke. P = vrcholy proti smeru hodinových ručičiek (y hore), L = popisy strán, M = mená vrcholov,
+   H = [{z: odkiaľ, k: päta, s: bod na strane, t: popis}] výšky, Q = úsečky s popisom (uhlopriečky), G = pomocný útvar,
+   K = pravé uhly vo vrcholoch, I = [stĺpce, riadky] štvorčeky, E = výrez, T = voľné popisy, ob = zvýrazniť obvod */
+function kresli(o){
+ const A=[...o.P,...(o.G||[]),...(o.H||[]).map(h=>h.k)],mx=Math.min(...A.map(p=>p[0])),Mx=Math.max(...A.map(p=>p[0])),my=Math.min(...A.map(p=>p[1])),My=Math.max(...A.map(p=>p[1]));
+ const s=Math.min(260/(Mx-mx),190/(My-my)),kx=Math.max(s,60/(Mx-mx)),ky=Math.max(s,48/(My-my));
+ const Z=([x,y])=>[(x-mx)*kx,(My-y)*ky],pt=a=>a.map(p=>Z(p).map(r6).join(' ')).join('L');
+ const lab=[],B=[0,(Mx-mx)*kx,0,(My-my)*ky];
+ const add=(x,y,t,a,c)=>{const w=sirka(t),l=a=='start'?x:a=='end'?x-w:x-w/2;B[0]=Math.min(B[0],l);B[1]=Math.max(B[1],l+w);B[2]=Math.min(B[2],y-16);B[3]=Math.max(B[3],y+6);lab.push([x,y,t,a,c])};
+ const uhol=(q,a,b)=>{const[x,y]=Z(q),j=p=>{const[u,v]=Z(p),d=Math.hypot(u-x,v-y)||1;return[(u-x)/d*12,(v-y)/d*12]},[c,d]=j(a),[e,f]=j(b);return`<path class="cr" d="M${x+c} ${y+d}l${e} ${f}l${-c} ${-d}"/>`};
+ let m=`<path class="vy${o.ob?' ob-o':''}" fill-rule="evenodd" d="M${pt(o.P)}z${o.E?`M${pt(o.E)}z`:''}"/>`;
+ if(o.I){const[a,b]=o.I;let d='';for(let i=1;i<a;i++)d+=`M${pt([[i,0],[i,b]])}`;for(let i=1;i<b;i++)d+=`M${pt([[0,i],[a,i]])}`;m+=`<path class="mr" d="${d}"/>`}
+ if(o.G)m+=`<path class="po" d="M${pt(o.G)}z"/>`;
+ const n=o.P.length;
+ (o.L||[]).forEach((t,i)=>{if(!t)return;const a=Z(o.P[i]),b=Z(o.P[(i+1)%n]),d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d;
+  add((a[0]+b[0])/2+nx*10,(a[1]+b[1])/2+6+ny*15,t,nx>.3?'start':nx<-.3?'end':'middle')});
+ if(o.M){const c=[0,1].map(j=>o.P.reduce((x,p)=>x+Z(p)[j],0)/n);o.P.forEach((p,i)=>{const[x,y]=Z(p),d=Math.hypot(x-c[0],y-c[1]);add(x+(x-c[0])/d*14,y+5+(y-c[1])/d*14,o.M[i],'middle','mu')})}
+ for(const i of o.K||[])m+=uhol(o.P[i],o.P[(i+1)%n],o.P[(i+n-1)%n]);
+ for(const h of o.H||[]){m+=`<path class="hv" d="M${pt([h.z,h.k])}"/>`+uhol(h.k,h.s,h.z);const a=Z(h.z),b=Z(h.k);if(h.t)add((a[0]+b[0])/2+8,(a[1]+b[1])/2+6,h.t,'start')}
+ for(const q of o.Q||[]){m+=`<path class="hv" d="M${pt(q.a)}"/>`;if(q.t){const a=Z(q.a[0]),b=Z(q.a[1]),f=q.f??.5;add(a[0]+(b[0]-a[0])*f+(q.x||0),a[1]+(b[1]-a[1])*f+(q.y||0),q.t,q.k||'start')}}
+ for(const t of o.T||[]){const[x,y]=Z(t.p);add(x+(t.x||0),y+(t.y||0),t.t,t.k||'middle')}
+ const g=6,w=B[1]-B[0]+2*g,h=B[3]-B[2]+2*g;
+ return svg(w,h,`<g transform="translate(${r6(g-B[0])} ${r6(g-B[2])})">${m}${lab.map(l=>txt(...l)).join('')}</g>`,tr('Obrázok útvaru','Figure of the shape'));
+}
+/* schodíky jednotiek: A = [väčšia, menšia] zvýraznené, sm = 0 (ešte neprezradiť), 1 násobíme, -1 delíme */
+function schody(z,na,sm){
+ const E=z in LEN?DL:PL,T=TAB(z),w=E.length>5?66:84,v=30,i1=E.indexOf(z),i2=E.indexOf(na),lo=Math.min(i1,i2),hi=Math.max(i1,i2),H=E.length*v+44;
+ return svg(E.length*w+4,H+4,E.map((u,i)=>{const y=i*v+24,f=i&&T[E[i-1]]/T[u],on=i>lo&&i<=hi;
+  return`<rect class="sc${i==i1?' z':i==i2?' n':''}" x="${i*w+2}" y="${y}" width="${w}" height="${H-y}"/>${txt(i*w+2+w/2,y+22,u,'middle',i==i1||i==i2?'sz':'')}${i?txt(i*w+4+w/2,y-8,(sm&&on?(sm>0?X():D())+' ':'')+N(f),'middle',on?'fa':'mu'):''}`}).join(''),
+  tr(`Schodíky jednotiek od najväčšej po najmenšiu: ${E.join(', ')}`,`Steps of units from the largest to the smallest: ${E.join(', ')}`))+(sm?`<p class="pz">${sm>0?tr('Ideme po schodíkoch dole, preto násobíme.','We go down the steps, so we multiply.'):tr('Ideme po schodíkoch hore, preto delíme.','We go up the steps, so we divide.')}</p>`:'');
+}
+/* pravítko 0 až 10 cm a úsečka od a po b (v milimetroch) */
+function pravitko(a,b){
+ const k=4.4,o=16,x=m=>o+m*k;let d='';for(let i=0;i<=100;i++)d+=`M${r6(x(i))} 56v${i%10?i%5?9:14:20}`;
+ return svg(100*k+2*o+30,104,`<rect class="ru" x="2" y="56" width="${100*k+2*o+24}" height="46" rx="4"/><path class="cr" d="${d}"/>${[...Array(11).keys()].map(i=>txt(x(i*10),94,i)).join('')}${txt(x(100)+27,94,'cm','middle','mu')}
+ <path class="us" d="M${x(a)} 36H${x(b)}"/><path class="cr" d="M${x(a)} 26v30M${x(b)} 26v30"/>${txt(x(a),19,'A')}${txt(x(b),19,'B')}`,tr('Úsečka AB priložená k pravítku so stupnicou v milimetroch','Line segment AB placed against a ruler with a millimetre scale'));
+}
+/* veľké štvorce rozdelené na 10 × 10 menších; c = koľko menších je spolu vyfarbených */
+function siet(n,c,u){
+ const k=n>2?118:n>1?160:230,g=16,st=Math.min(n,3),d=k/10;let m='';
+ for(let q=0;q<n;q++){const x=q%3*(k+g)+2,y=Math.floor(q/3)*(k+g+16)+24,f=Math.max(0,Math.min(100,c-q*100)),ro=Math.floor(f/10),z=f%10;
+  m+=`<rect class="sb" x="${x}" y="${y}" width="${k}" height="${k}"/>${ro?`<rect class="sf" x="${x}" y="${y}" width="${k}" height="${ro*d}"/>`:''}${z?`<rect class="sf" x="${x}" y="${y+ro*d}" width="${z*d}" height="${d}"/>`:''}
+  <path class="mr" d="${[...Array(9).keys()].map(i=>`M${r6(x+(i+1)*d)} ${y}v${k}M${x} ${r6(y+(i+1)*d)}h${k}`).join('')}"/><rect class="cr" x="${x}" y="${y}" width="${k}" height="${k}"/>${txt(x+k/2,y-7,'1 '+u)}`}
+ return svg(st*(k+g)-g+4,Math.ceil(n/3)*(k+g+16)+14,m,tr(`Štvorce so stranou 1 ${u} rozdelené na 10 krát 10 menších štvorčekov, vyfarbených: ${c}`,`Squares with side 1 ${u} divided into 10 by 10 smaller squares, coloured: ${c}`));
+}
+
+/* ---------- spoločné kroky a zadania ---------- */
+/* výber vzorca: prvá možnosť je správna, poradie na obrazovke závisí od príkladu */
+function vzor(p,t,o,h){const n=[...JSON.stringify(p)].reduce((a,c)=>a*7+c.charCodeAt(0)&1023,0)%o.length,c=o.map((x,i)=>[x,i==0]);return{t,ch:[...c.slice(n),...c.slice(0,n)],h}}
+const pocitaj=(t,q,a,u,h)=>({t,q:`${q} = {0}${J(u)}`,a:[r6(a)],h});
+const VO=()=>tr('Ktorý vzorec použiješ na výpočet obvodu?','Which formula will you use for the perimeter?'),VS=()=>tr('Ktorý vzorec použiješ na výpočet obsahu?','Which formula will you use for the area?');
+const HO=()=>tr('Obvod je súčet dĺžok všetkých strán.','The perimeter is the sum of the lengths of all sides.');
+const DOS=()=>tr('Dosaď a vypočítaj.','Substitute and calculate.');
+const spoj=g=>g.length>1?g.slice(0,-1).join(', ')+tr(', ',' and ')+g.at(-1):g[0]; /* po slovensky čiarka, lebo „a a = 5“ by miatlo */
+/* rozmer: n = značka, x = hodnota, i = je daný v druhej jednotke (p.w) */
+const dm=(p,n,x,i)=>`${n} = ${i&&p.w?U(cv(x,p.u,p.w),p.w):U(x,p.u)}`;
+const zad=(co,g,p,u)=>tr(`Vypočítaj ${co[0]}, ak ${spoj(g)}.`,`Calculate ${co[1]} if ${spoj(g)}.`).replace(/ = /g,'\u00a0=\u00a0')+(p.w?' '+tr(`Výsledok zapíš v ${u}.`,`Give the result in ${u}.`):'');
+const premR=(p,x)=>p.w?[krokPrem(cv(x,p.u,p.w),p.w,p.u)]:[];
+/* jednotky príkladu: ľahká = celé čísla, stredná = desatinné čísla alebo rôzne jednotky, ťažká = obrátené príklady */
+const JED=[['cm','mm'],['cm','dm'],['dm','cm'],['m','dm'],['m','cm']];
+function zaklad(l){if(l!=1||R(0,1))return{l,u:pick(['cm','cm','m','dm','mm']),...(l==1?{u:pick(['cm','m','dm']),d:1}:{})};const[u,w]=pick(JED);return{l,u,w}}
+const cis=(z,a,b)=>z.d?until(()=>R(a*10,b*10)/10,x=>!cele(x)):R(a,b);
+const tvar=(z,f,ok)=>until(()=>({...z,...f()}),ok||(()=>1));
+const fo=(p,n,r,x)=>r?`${n} = ${x}`:n; /* popis na obrázku: neznáma je „?“, kým nie je hotová */
+
+/* kreslenie jednotlivých útvarov: a, b… rozmery, L = popisy, S = ide o obsah */
+const stv=(a,b,L,S)=>kresli({P:[[0,0],[a,0],[a,b],[0,b]],L,M:'ABCD',K:[0,1,2,3],ob:!S,I:S&&!L.some(t=>/\?/.test(t))&&cele(a)&&cele(b)&&a<=15&&b<=15?[a,b]:null});
+const troj=(a,b,L,S,o={})=>kresli({P:[[0,0],[a,0],[0,b]],L,M:'CBA',K:[0],ob:!S,G:S?[[a,0],[a,b],[0,b]]:null,...o});
+/* rovnobežník: p = posun hornej strany; S = ukáž výšku a obdĺžnik s rovnakým obsahom */
+const rov=(a,p,v,L,S,o={})=>kresli({P:[[0,0],[a,0],[a+p,v],[p,v]],L,M:'ABCD',ob:!S,...(S?{H:[{z:[p,v],k:[p,0],s:[a,0],t:S}],G:[[p,0],[a+p,0],[a+p,v],[p,v]]}:{}),...o});
+const lich=(a,c,p,v,L,S,G)=>kresli({P:[[0,0],[a,0],[p+c,v],[p,v]],L,M:'ABCD',ob:!S,...(S?{H:[{z:[p,v],k:[p,0],s:[a,0],t:S}]}:{}),...(G?{G:[[a,0],[a+c,0],[a+c+p,v],[p+c,v]]}:{})});
+
+/* ---------- premena jednotiek: spoločné pre dĺžku a obsah ---------- */
+function genPrem(E,l){return until(()=>{
+ const T=TAB(E[0]),i=R(0,E.length-1),j=R(0,E.length-1),z=E[i],na=E[j],f=Math.max(T[z],T[na])/Math.min(T[z],T[na]);
+ const x=l==0?(i<j?R(2,60):R(2,60)*f):l==1?(i<j?R(11,999)/10:R(3,999)):(i<j?R(1,999)/100:R(11,9999)/10);
+ return{l,z,na,x:r6(x),f}},
+ p=>{const k=Math.abs(E.indexOf(p.z)-E.indexOf(p.na)),y=p.x*TAB(p.z)[p.z]/TAB(p.na)[p.na];return k&&(l==0?k==1:l==1?k<=2&&!(cele(p.x)&&p.x%10==0):k>=(E==DL?2:1)&&k<=(E==DL?3:2))&&p.f<=1e5&&y<1e6&&y>=.001&&des(y,4)&&p.x<1e6})}
+function mkPrem(p,task){
+ const{z,na,x,f}=p,dole=TAB(z)[z]>TAB(na)[na],y=cv(x,z,na),[v,m]=dole?[z,na]:[na,z],o=dole?X():D();
+ return{task,q:`${U(x,z)} =`,qs:' ? '+na,ans:[y],u:na,
+  steps:[{t:tr(`Premieňame z ${z} na ${na}. Budeme násobiť alebo deliť?`,`We convert from ${z} to ${na}. Do we multiply or divide?`),ch:[[tr(`Násobiť, lebo ${na} je menšia jednotka a bude ich viac.`,`Multiply, because ${na} is a smaller unit and there will be more of them.`),dole],[tr(`Deliť, lebo ${na} je väčšia jednotka a bude ich menej.`,`Divide, because ${na} is a larger unit and there will be fewer of them.`),!dole]],h:tr('Pozri sa na schodíky: najväčšia jednotka je vľavo hore, najmenšia vpravo dole.','Look at the steps: the largest unit is at the top left, the smallest at the bottom right.')},
+   {t:tr(`Koľko ${m} je 1 ${v}?`,`How many ${m} are there in 1 ${v}?`),q:`1 ${v} = {0} ${m}`,a:[f],h:tr('Vynásob čísla nad schodíkmi, ktoré prejdeš.','Multiply the numbers above the steps you take.')},
+   pocitaj(tr('Vypočítaj.','Calculate.'),`${N(x)} ${o} ${N(f)}`,y,na,dole?tr('Desatinná čiarka sa posúva doprava o toľko miest, koľko núl má číslo, ktorým násobíme.','The decimal point moves to the right by as many places as there are zeros in the multiplier.'):tr('Desatinná čiarka sa posúva doľava o toľko miest, koľko núl má číslo, ktorým delíme.','The decimal point moves to the left by as many places as there are zeros in the divisor.'))],
+  fig:i=>schody(z,na,i?dole?1:-1:0),end:`${tr('Skúška','Check')}: ${N(y)} ${dole?D():X()} ${N(f)} = ${N(x)}`}}
+/* dve jednotky naraz: x V (+ alebo −) y M = ? na; z = znamienko, 0 = iba zápis „3 m 5 cm“ */
+function genDve(E,l){const T=TAB(E[0]);return until(()=>{
+ const i=R(0,E.length-2),j=Math.min(E.length-1,i+(l?R(1,2):1)),V=E[i],M=E[j],f=T[V]/T[M];
+ return{l,V,M,f,x:l==2?R(11,99)/10:R(1,l?20:9),y:R(1,Math.min(f,1000)-1),z:l==2?pick([1,-1]):0,na:l==0?M:pick([V,M])}},
+ p=>p.f<=(E==DL?1000:1e4)&&p.x*p.f<1e6&&p.x-p.y/p.f>0&&(l<2||!cele(p.x))&&(p.na==p.M||des(p.y/p.f,3)))}
+function mkDve(p,task){
+ const{V,M,x,y,z,na}=p,d=na==M,A=d?cv(x,V,M):x,B=d?y:cv(y,M,V),s=z<0?'−':'+',v=r6(A+(z||1)*B);
+ return{task,q:z?`${U(x,V)} ${s} ${U(y,M)} =`:`${U(x,V)} ${U(y,M)} =`,qs:' ? '+na,ans:[v],u:na,
+  steps:[krokPrem(d?x:y,d?V:M,na,tr(`Premeň ${d?U(x,V):U(y,M)} na ${na}.`,`Convert ${d?U(x,V):U(y,M)} to ${na}.`)),
+   pocitaj(z<0?tr('Jednotky sú rovnaké. Odčítaj.','The units are the same. Subtract.'):tr('Jednotky sú rovnaké. Sčítaj.','The units are the same. Add.'),`${U(A,na)} ${s} ${U(B,na)}`,v,na,tr('Píš desatinné čiarky pod seba.','Line up the decimal points.'))],
+  fig:i=>schody(d?V:M,na,i?d?1:-1:0),end:`${U(v,na)} = ${U(cv(v,na,d?V:M),d?V:M)}`}}
+
+const TROJ=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[10,24,26],[20,21,29],[15,20,25],[12,9,15],[8,6,10],[15,8,17],[4,3,5],[16,12,20]];
+const pomer=(a,b)=>Math.max(a,b)/Math.min(a,b);
+const PRK=()=>tr('Skúška','Check');
+/* vlastný príklad: kontrola a tvar */
+const own=(l,d,f)=>({l,d,mk:v=>{const p=f(v);return p&&typeof p=='object'?{l:0,u:'cm',...p}:p}});
+const TROJUH=()=>tr('Taký útvar neexistuje. Zvoľ iné čísla.','Such a shape does not exist. Choose other numbers.');
+
+/* ---------- typy úloh ---------- */
+/* mk(p) vráti: task (zadanie), q (krátky zápis), word (slovná úloha), of + full (obrázok aj v preskúšaní), ans (výsledok), u (jednotka),
+   steps, fig(koľko krokov je hotových), end (záver); krok: t = pokyn, q = zápis s miestami {0}, a = správne hodnoty, h = pomôcka, ch = možnosti */
+const RP=()=>tr('Pri premene na <b>menšiu</b> jednotku násobíme, na <b>väčšiu</b> jednotku delíme.','To convert to a <b>smaller</b> unit, multiply. To convert to a <b>larger</b> unit, divide.');
+const RD=()=>RP()+' 1 km = 1000 m, 1 m = 10 dm, 1 dm = 10 cm, 1 cm = 10 mm.';
+const RO=()=>RP()+' '+tr('Susedné jednotky obsahu sa líšia <b>stokrát</b>, lebo štvorec má 10 riadkov po 10 štvorčekoch.','Neighbouring units of area differ by a factor of <b>100</b>, because a square has 10 rows of 10 small squares.')+' 1 ha = 100 a, 1 a = 100 m².';
+const TY={
+jo:{n:['Meranie pravítkom','Measuring with a ruler'],
+ r:()=>tr('Na pravítku je 1 cm rozdelený na 10 rovnakých dielikov. Jeden dielik je 1 mm, preto 1 cm = 10 mm.','On a ruler 1 cm is divided into 10 equal parts. One part is 1 mm, so 1 cm = 10 mm.'),
+ gen:l=>{if(l==0)return{l,a:0,b:10*R(1,10),w:pick(['mm','dm'])};if(l==1)return{l,a:0,b:until(()=>R(11,99),x=>x%10)};return until(()=>({l,a:R(5,60),b:R(20,99)}),p=>p.b-p.a>12&&(p.b-p.a)%10&&p.a%10)},
+ mk(p){const L=p.b-p.a,c=Math.floor(L/10),m=L%10,f=()=>pravitko(p.a,p.b),t=u=>tr(`Koľko ${u} meria úsečka AB?`,`How many ${u} long is the line segment AB?`);
+  const z={word:1,of:1,fig:f};
+  if(p.l==0){const mm=p.w=='mm';return{...z,task:t(p.w),q:`AB (${p.w}) =`,full:tr(`Úsečka na pravítku má ${c} cm,`,`A segment on a ruler is ${c} cm,`)+` AB =`,ans:[mm?L:L/100],u:p.w,
+   steps:[{t:tr('Odčítaj dĺžku úsečky na pravítku.','Read the length of the segment on the ruler.'),q:'AB = {0} cm',a:[c],h:tr('Úsečka začína pri nule. Pozri sa, pri ktorom čísle končí.','The segment starts at zero. Look at which number it ends.')},
+    mm?pocitaj(tr('Premeň na milimetre.','Convert to millimetres.'),`${c} ${X()} 10`,L,'mm',tr('1 cm je 10 mm.','1 cm is 10 mm.')):pocitaj(tr('Premeň na decimetre.','Convert to decimetres.'),`${c} ${D()} 10`,L/100,'dm',tr('1 dm je 10 cm.','1 dm is 10 cm.'))],end:`AB = ${c} cm = ${L} mm = ${U(L/100,'dm')}`}}
+  if(p.l==1)return{...z,task:t('mm'),q:'AB (mm) =',full:tr(`Úsečka na pravítku má ${c} cm ${m} mm,`,`A segment on a ruler is ${c} cm ${m} mm,`)+' AB =',ans:[L],u:'mm',
+   steps:[{t:tr('Odčítaj dĺžku: celé centimetre a dieliky navyše.','Read the length: whole centimetres and extra parts.'),q:'AB = {0} cm {1} mm',a:[c,m],h:tr('Jeden malý dielik je 1 mm, dlhšia čiarka v strede označuje 5 mm.','One small part is 1 mm, the longer mark in the middle is 5 mm.')},
+    pocitaj(tr('Zapíš celú dĺžku v milimetroch.','Write the whole length in millimetres.'),`${c} ${X()} 10 + ${m}`,L,'mm',tr('1 cm je 10 mm.','1 cm is 10 mm.'))],end:`AB = ${L} mm = ${U(L/10,'cm')}`};
+  return{...z,task:t('cm')+' '+tr('Pozor, úsečka nezačína pri nule.','Careful, the segment does not start at zero.'),q:'AB (cm) =',full:tr(`Úsečka na pravítku od ${p.a} mm po ${p.b} mm,`,`A segment on a ruler from ${p.a} mm to ${p.b} mm,`)+' AB =',ans:[L/10],u:'cm',
+   steps:[{t:tr('Pri koľkých milimetroch sú body A a B?','At how many millimetres are the points A and B?'),q:'A: {0} mm, B: {1} mm',a:[p.a,p.b],h:tr('Číslo 3 na pravítku znamená 3 cm, teda 30 mm.','The number 3 on the ruler means 3 cm, that is 30 mm.')},
+    pocitaj(tr('Vypočítaj dĺžku úsečky.','Calculate the length of the segment.'),`${p.b} − ${p.a}`,L,'mm',tr('Odčítaj začiatok od konca.','Subtract the start from the end.')),
+    pocitaj(tr('Premeň na centimetre.','Convert to centimetres.'),`${L} ${D()} 10`,L/10,'cm',tr('10 mm je 1 cm.','10 mm is 1 cm.'))],end:`AB = ${U(L/10,'cm')} = ${c} cm ${m} mm`}}},
+jd:{n:['Premena na schodíkoch','Converting on the steps'],r:RD,gen:l=>genPrem(DL,l),mk:p=>mkPrem(p,tr('Premeň jednotky dĺžky.','Convert the units of length.'))},
+js:{n:['Dve jednotky naraz','Two units at once'],r:RD,gen:l=>genDve(DL,l),mk:p=>mkDve(p,tr('Vypočítaj a zapíš v danej jednotke.','Calculate and write in the given unit.'))},
+oo:{n:['Štvorčeky v štvorci','Small squares in a square'],
+ r:()=>tr('Štvorec so stranou 1 dm má stranu dlhú 10 cm. Zmestí sa doň 10 riadkov po 10 štvorčekov s obsahom 1 cm², preto 1 dm² = 100 cm².','A square with side 1 dm has sides of 10 cm. It holds 10 rows of 10 small squares of 1 cm², so 1 dm² = 100 cm².'),
+ gen:l=>({l,j:R(0,2),n:l==0?R(2,6):l==1?1:R(2,3),c:l==0?0:R(3,97)}),
+ mk(p){const[v,m]=[['dm','cm'],['cm','mm'],['m','dm']][p.j],c=p.l==0?p.n*100:(p.n-1)*100+p.c,z={word:1,of:1,fig:()=>siet(p.n,c,v)};
+  const s1={t:tr(`Strana veľkého štvorca je 1 ${v}. Koľko je to ${m}?`,`The side of the large square is 1 ${v}. How many ${m} is that?`),q:`1 ${v} = {0} ${m}`,a:[10],h:tr('Spočítaj štvorčeky v jednom riadku.','Count the small squares in one row.')};
+  const s2=pocitaj(tr(`Koľko štvorčekov s obsahom 1 ${m}² je v jednom veľkom štvorci?`,`How many small squares of 1 ${m}² are in one large square?`),`10 ${X()} 10`,100,'',tr('V každom z 10 riadkov je 10 štvorčekov.','There are 10 small squares in each of the 10 rows.'));
+  if(p.l==0)return{...z,task:tr(`Každý veľký štvorec má obsah 1 ${v}². Koľko ${m}² majú všetky spolu?`,`Each large square has an area of 1 ${v}². How many ${m}² do they have altogether?`),q:`${m}²:`,full:`${p.n} ${v}² =`,ans:[c],u:m+'²',
+   steps:[s1,s2,pocitaj(tr('Vypočítaj obsah všetkých veľkých štvorcov.','Calculate the area of all the large squares.'),`${p.n} ${X()} 100`,c,m+'²',tr(`Veľkých štvorcov je ${p.n}.`,`There are ${p.n} large squares.`))],end:`${p.n} ${v}² = ${c} ${m}²`};
+  return{...z,task:tr(`Malý štvorček má obsah 1 ${m}², veľký štvorec 1 ${v}². Koľko ${v}² je vyfarbených?`,`A small square has an area of 1 ${m}², a large one 1 ${v}². How many ${v}² are coloured?`),q:`${v}²:`,full:`${c} ${m}² =`,ans:[c/100],u:v+'²',
+   steps:[s1,s2,{t:tr('Koľko malých štvorčekov je vyfarbených?','How many small squares are coloured?'),q:`{0} ${m}²`,a:[c],h:p.n>1?tr('Plný veľký štvorec má 100 štvorčekov, plný riadok 10.','A full large square has 100 small squares, a full row has 10.'):tr('Jeden plný riadok má 10 štvorčekov.','One full row has 10 small squares.')},
+    pocitaj(tr(`Premeň na ${v}².`,`Convert to ${v}².`),`${c} ${D()} 100`,c/100,v+'²',tr(`100 ${m}² je 1 ${v}².`,`100 ${m}² is 1 ${v}².`))],end:`${c} ${m}² = ${U(c/100,v+'²')}`}}},
+od:{n:['Premena na schodíkoch','Converting on the steps'],r:RO,gen:l=>genPrem(PL,l),mk:p=>mkPrem(p,tr('Premeň jednotky obsahu.','Convert the units of area.'))},
+os:{n:['Dve jednotky naraz','Two units at once'],r:RO,gen:l=>genDve(PL,l),mk:p=>mkDve(p,tr('Vypočítaj a zapíš v danej jednotke.','Calculate and write in the given unit.'))},
+
+so:stvorO(['Obvod štvorca','Perimeter of a square'],['obvod štvorca','the perimeter of a square'],['stranu štvorca','the side of a square'],(p,t,S)=>stv(p.a,p.a,[t],S)),
+ss:{n:['Obsah štvorca','Area of a square'],
+ r:l=>l<2?tr('Štvorec so stranou a má obsah <b>S = a · a</b>. Obsah je počet jednotkových štvorcov, ktoré útvar vyplnia.','A square with side a has the area <b>A = a × a</b>. The area is the number of unit squares that fill the shape.'):tr('Obrátený príklad: hľadáme číslo, ktoré vynásobené samým sebou dá obsah. Z obvodu vypočítame stranu <b>a = o : 4</b>.','A reverse problem: find the number that multiplied by itself gives the area. From the perimeter, the side is <b>a = P ÷ 4</b>.'),
+ gen:l=>{const z=zaklad(l);return l<2?tvar(z,()=>({a:z.w?R(2,15):cis(z,2,l?9:12)})):tvar(z,()=>({k:R(0,1),a:R(3,20)}))},
+ mk(p){const{u,a,k}=p,S=r6(a*a),u2=sq(u),s=Sb(),o=Ob(),A=()=>dm(p,'a',a,1);
+  const vs=vzor(p,VS(),[`${s} = a ${X()} a`,`${s} = 4 ${X()} a`,`${s} = a + a`],tr('V štvorci je a riadkov po a štvorčekoch.','In the square there are a rows of a unit squares.')),ps=pocitaj(DOS(),`${s} = ${N(a)} ${X()} ${N(a)}`,S,u2,tr('Násob stranu samu sebou.','Multiply the side by itself.'));
+  const e=tr(`Obvod toho istého štvorca je ${U(4*a,u)}. Obvod je dĺžka, obsah je plocha, preto má jednotky ${u2}.`,`The perimeter of the same square is ${U(4*a,u)}. Perimeter is a length, area is a surface, so its units are ${u2}.`);
+  if(p.l<2)return{task:zad(['obsah štvorca','the area of a square'],[A()],p,u2),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,steps:[...premR(p,a),vs,ps],fig:()=>stv(a,a,[A()],1),end:e};
+  if(k)return{task:zad(['obsah štvorca','the area of a square'],[tr('jeho obvod je ','its perimeter is ')+`${o} = ${U(4*a,u)}`],p),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,
+   steps:[pocitaj(tr('Najprv vypočítaj stranu štvorca.','First calculate the side of the square.'),`a = ${N(4*a)} ${D()} 4`,a,u,tr('Štvorec má štyri rovnaké strany.','A square has four equal sides.')),vs,ps],fig:i=>stv(a,a,[i?dm(p,'a',a):'a = ?'],i>2),end:`${PRK()}: 4 ${X()} ${N(a)} = ${N(4*a)}`};
+  return{task:zad(['stranu štvorca','the side of a square'],[tr('jeho obsah je ','its area is ')+`${s} = ${U(S,u2)}`],p),word:1,q:`a (${u}) =`,ans:[a],u,
+   steps:[vzor(p,tr('Čo platí pre stranu a?','What is true for the side a?'),[`a ${X()} a = ${N(S)}`,`4 ${X()} a = ${N(S)}`,`a + a = ${N(S)}`],tr('Obsah štvorca je a · a.','The area of a square is a × a.')),
+    {t:tr('Ktoré číslo vynásobené samým sebou dá tento obsah? Doplň dvakrát to isté číslo.','Which number multiplied by itself gives this area? Write the same number twice.'),q:`{0} ${X()} {0} = ${N(S)}`,a:[a],h:tr(`Skúšaj: 10 · 10 = 100, 15 · 15 = 225, 20 · 20 = 400.`,`Try: 10 × 10 = 100, 15 × 15 = 225, 20 × 20 = 400.`)}],
+   fig:i=>stv(a,a,[i>1?dm(p,'a',a):'a = ?'],1),end:`${PRK()}: ${N(a)} ${X()} ${N(a)} = ${N(S)}`}},
+ own:own(()=>['a (cm)'],[6],([a])=>({a}))},
+
+bo:rovnoO(['Obvod obdĺžnika','Perimeter of a rectangle'],['obdĺžnika','a rectangle'],(p,L)=>stv(p.a,p.b,L)),
+bs:{n:['Obsah obdĺžnika','Area of a rectangle'],
+ r:l=>l<2?tr('Obdĺžnik so stranami a, b má obsah <b>S = a · b</b>.','A rectangle with sides a, b has the area <b>A = a × b</b>.'):tr('Obrátený príklad: zo vzorca S = a · b vypočítame stranu <b>b = S : a</b>. Z obvodu platí a + b = o : 2.','A reverse problem: from A = a × b we get the side <b>b = A ÷ a</b>. From the perimeter, a + b = P ÷ 2.'),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:z.w?R(3,20):cis(z,3,l?12:15),b:z.w?R(2,15):cis(z,2,l?9:12),...(l==2?{k:R(0,2)}:{})}),p=>p.a>p.b&&p.a<p.b*4)},
+ mk(p){const{u,a,b,k}=p,S=r6(a*b),u2=sq(u),s=Sb(),o=Ob(),O=r6(2*(a+b)),A=dm(p,'a',a),B=dm(p,'b',b,1),ob=['obdĺžnika','of a rectangle'];
+  const vs=vzor(p,VS(),[`${s} = a ${X()} b`,`${s} = 2 ${X()} (a + b)`,`${s} = a + b`],tr('V obdĺžniku je b riadkov po a štvorčekoch.','In the rectangle there are b rows of a unit squares.')),ps=pocitaj(DOS(),`${s} = ${N(a)} ${X()} ${N(b)}`,S,u2,tr('Vynásob dĺžku a šírku.','Multiply the length and the width.'));
+  if(p.l<2)return{task:zad(['obsah obdĺžnika','the area of a rectangle'],[A,B],p,u2),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,steps:[...premR(p,b),vs,ps],fig:()=>stv(a,b,[A,B],1),end:tr(`Obvod toho istého obdĺžnika je ${U(O,u)}.`,`The perimeter of the same rectangle is ${U(O,u)}.`)};
+  if(k==2)return{task:zad(['obsah obdĺžnika','the area of a rectangle'],[`${o} = ${U(O,u)}`,A],p),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,
+   steps:[pocitaj(tr('Koľko je a + b? Je to polovica obvodu.','What is a + b? It is half of the perimeter.'),`${N(O)} ${D()} 2`,a+b,u,tr('V obvode je každá strana dvakrát.','Each side is counted twice in the perimeter.')),pocitaj(tr('Vypočítaj stranu b.','Calculate the side b.'),`b = ${N(a+b)} − ${N(a)}`,b,u,tr('Od súčtu strán odčítaj stranu a.','Subtract the side a from the sum of the sides.')),vs,ps],
+   fig:i=>stv(a,b,[A,i>1?dm(p,'b',b):'b = ?'],i>2),end:`${PRK()}: 2 ${X()} (${N(a)} + ${N(b)}) = ${N(O)}`};
+  const sb=[vzor(p,tr('Ako vypočítaš stranu b?','How do you calculate the side b?'),[`b = ${s} ${D()} a`,`b = ${s} ${X()} a`,`b = ${s} − a`],tr('Platí a · b = S. Delenie je opačný výkon k násobeniu.','We know that a × b = A. Division is the inverse of multiplication.')),pocitaj(DOS(),`b = ${N(S)} ${D()} ${N(a)}`,b,u,tr(`Ktorým číslom treba vynásobiť ${N(a)}, aby vyšlo ${N(S)}?`,`By what number must you multiply ${N(a)} to get ${N(S)}?`))];
+  if(k)return{task:zad(['obvod obdĺžnika','the perimeter of a rectangle'],[`${s} = ${U(S,u2)}`,A],p),word:1,q:`${o} (${u}) =`,ans:[O],u,steps:[...sb,pocitaj(tr('Teraz vypočítaj obvod.','Now calculate the perimeter.'),`${o} = 2 ${X()} (${N(a)} + ${N(b)})`,O,u,HO())],fig:i=>stv(a,b,[A,i>1?dm(p,'b',b):'b = ?'],i<2),end:`${PRK()}: ${N(a)} ${X()} ${N(b)} = ${N(S)}`};
+  return{task:zad(['stranu b obdĺžnika','the side b of a rectangle'],[`${s} = ${U(S,u2)}`,A],p),word:1,q:`b (${u}) =`,ans:[b],u,steps:sb,fig:i=>stv(a,b,[A,i>1?dm(p,'b',b):'b = ?'],1),end:`${PRK()}: ${N(a)} ${X()} ${N(b)} = ${N(S)}`}},
+ own:own(()=>['a (cm)','b (cm)'],[8,5],([a,b])=>({a,b}))},
+
+to:{n:['Obvod trojuholníka','Perimeter of a triangle'],
+ r:l=>tr('Pravouhlý trojuholník má dve odvesny a, b (zvierajú pravý uhol) a preponu c (najdlhšia strana). ','A right-angled triangle has two legs a, b (they form the right angle) and the hypotenuse c (the longest side). ')+(l<2?tr('Obvod je <b>o = a + b + c</b>.','The perimeter is <b>P = a + b + c</b>.'):tr('Obrátený príklad: neznámu stranu dostaneme, keď od obvodu odčítame dve známe strany.','A reverse problem: subtract the two known sides from the perimeter to get the unknown side.')),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>{const t=pick(TROJ),f=z.d?pick([.5,.1,.3,.7]):1;return{a:r6(t[0]*f),b:r6(t[1]*f),c:r6(t[2]*f),...(l==2?{k:R(0,2)}:{})}},p=>!p.d||!cele(p.a)||!cele(p.b))},
+ mk(p){const{u,k}=p,V=[p.a,p.b,p.c],n=['a','b','c'],O=r6(p.a+p.b+p.c),o=Ob(),ob=['pravouhlého trojuholníka','of a right-angled triangle'],G=n.map((x,i)=>dm(p,x,V[i],i==2));
+  const lab=(h)=>{const t=n.map((x,i)=>p.l==2&&i==k&&!h?x+' = ?':p.l==2?dm(p,x,V[i]):G[i]);return[t[0],t[2],t[1]]};
+  if(p.l<2)return{task:zad(['obvod '+ob[0],'the perimeter '+ob[1]],G,p,u),word:1,q:`${o} (${u}) =`,ans:[O],u,
+   steps:[...premR(p,p.c),vzor(p,VO(),[`${o} = a + b + c`,`${o} = a ${X()} b ${D()} 2`,`${o} = 2 ${X()} (a + b)`],HO()),pocitaj(DOS(),`${o} = ${V.map(N).join(' + ')}`,O,u,HO())],fig:()=>troj(p.a,p.b,lab(1)),end:tr(`Najdlhšia strana je prepona c = ${U(p.c,u)}, leží oproti pravému uhlu.`,`The longest side is the hypotenuse c = ${U(p.c,u)}; it lies opposite the right angle.`)};
+  const z=n.filter((_,i)=>i!=k),zv=V.filter((_,i)=>i!=k),su=r6(zv[0]+zv[1]),m=k==2?['preponu c','the hypotenuse c']:['odvesnu '+n[k],'the leg '+n[k]];
+  return{task:zad([m[0]+' '+ob[0],m[1]+' '+ob[1]],[`${o} = ${U(O,u)}`,...z.map((x,i)=>dm(p,x,zv[i]))],p),word:1,q:`${n[k]} (${u}) =`,ans:[V[k]],u,
+   steps:[vzor(p,tr(`Ako vypočítaš stranu ${n[k]}?`,`How do you calculate the side ${n[k]}?`),[`${n[k]} = ${o} − (${z.join(' + ')})`,`${n[k]} = ${o} + ${z.join(' + ')}`,`${n[k]} = ${o} ${D()} 3`],HO()),pocitaj(tr('Sčítaj známe strany.','Add the known sides.'),zv.map(N).join(' + '),su,u,tr('Obidve strany sú v zadaní.','Both sides are given in the problem.')),pocitaj(tr('Odčítaj ich od obvodu.','Subtract them from the perimeter.'),`${n[k]} = ${N(O)} − ${N(su)}`,V[k],u,HO())],
+   fig:i=>troj(p.a,p.b,lab(i>2)),end:`${PRK()}: ${V.map(N).join(' + ')} = ${N(O)}`}}},
+ts:{n:['Obsah trojuholníka','Area of a triangle'],
+ r:l=>l<2?tr('Pravouhlý trojuholník je polovica obdĺžnika so stranami a, b. Preto <b>S = (a · b) : 2</b>, kde a, b sú odvesny.','A right-angled triangle is half of a rectangle with sides a, b. So <b>A = (a × b) ÷ 2</b>, where a, b are the legs.'):tr('Obrátený príklad: dvojnásobok obsahu je obsah celého obdĺžnika, teda a · b = 2 · S. Preto <b>b = 2 · S : a</b>. Podobne pre preponu a výšku na ňu platí c · v = 2 · S.','A reverse problem: twice the area is the area of the whole rectangle, so a × b = 2 × A. Hence <b>b = 2 × A ÷ a</b>. For the hypotenuse and the height to it, c × h = 2 × A.'),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>{if(l==2&&R(0,2)==0){const t=pick(TROJ.filter(t=>des(t[0]*t[1]/t[2],2)));return{k:1,a:t[0],b:t[1],c:t[2]}}
+  if(z.d){const t=pick(TROJ),f=pick([.5,.1,.3]);return{a:r6(t[0]*f),b:r6(t[1]*f),c:r6(t[2]*f)}}
+  return{a:R(3,l?20:12),b:R(3,l?20:12),...(l==2?{k:0}:{})}},p=>pomer(p.a,p.b)<3.2&&(!p.d||!cele(p.a)||!cele(p.b))&&(l||cele(p.a*p.b/2)))},
+ mk(p){const{u,a,b,c,k}=p,S=r6(a*b/2),u2=sq(u),s=Sb(),A=dm(p,'a',a),B=dm(p,'b',b,1),C=c?dm(p,'c',c):'',ob=['pravouhlého trojuholníka','of a right-angled triangle'];
+  const vs=vzor(p,VS(),[`${s} = (a ${X()} b) ${D()} 2`,`${s} = a ${X()} b`,c?`${s} = a + b + c`:`${s} = a + b`],tr('Trojuholník je polovica obdĺžnika so stranami a, b. Pozri prerušovanú čiaru.','The triangle is half of the rectangle with sides a, b. See the dashed line.'));
+  const p2=[pocitaj(tr('Vypočítaj obsah celého obdĺžnika.','Calculate the area of the whole rectangle.'),`${N(a)} ${X()} ${N(b)}`,a*b,u2,tr('Vynásob odvesny.','Multiply the legs.')),pocitaj(tr('Trojuholník je jeho polovica.','The triangle is half of it.'),`${s} = ${N(a*b)} ${D()} 2`,S,u2,tr('Vydeľ dvoma.','Divide by two.'))];
+  if(p.l<2)return{task:zad(['obsah '+ob[0],'the area '+ob[1]],[A,B,...(c?[tr('prepona ','hypotenuse ')+C]:[])],p,u2),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,steps:[...premR(p,b),vs,...p2],fig:()=>troj(a,b,[A,C,B],1),end:tr(`Dva také trojuholníky tvoria obdĺžnik s obsahom ${U(a*b,u2)}.`,`Two such triangles make a rectangle with the area ${U(a*b,u2)}.`)};
+  if(k){const v=r6(a*b/c),q=b*b/(a*a+b*b),F=[a*q,b*(1-q)];return{task:zad([`výšku na preponu c ${ob[0]}`,`the height to the hypotenuse c ${ob[1]}`],[A,B,C],p),word:1,q:`${Vy()} (${u}) =`,ans:[v],u,
+   steps:[pocitaj(tr('Z odvesien vypočítaj obsah.','Use the legs to calculate the area.'),`${s} = ${N(a)} ${X()} ${N(b)} ${D()} 2`,S,u2,tr('Obsah je polovica súčinu odvesien.','The area is half of the product of the legs.')),vzor(p,tr('Ako z obsahu vypočítaš výšku na preponu?','How do you get the height to the hypotenuse from the area?'),[`${Vy()} = 2 ${X()} ${s} ${D()} c`,`${Vy()} = ${s} ${D()} c`,`${Vy()} = 2 ${X()} ${s} ${X()} c`],tr('Platí aj S = (c · v) : 2.','It is also true that A = (c × h) ÷ 2.')),pocitaj(DOS(),`${Vy()} = 2 ${X()} ${N(S)} ${D()} ${N(c)}`,v,u,`2 ${X()} ${N(S)} = ${N(2*S)}`)],
+   fig:i=>troj(a,b,[A,C,B],0,{H:[{z:[0,0],k:F,s:[a,0],t:i>2?`${Vy()} = ${U(v,u)}`:Vy()+' = ?'}]}),end:`${PRK()}: ${N(c)} ${X()} ${N(v)} ${D()} 2 = ${N(S)}`}}
+  return{task:zad(['odvesnu b '+ob[0],'the leg b '+ob[1]],[`${s} = ${U(S,u2)}`,A],p),word:1,q:`b (${u}) =`,ans:[b],u,
+   steps:[vzor(p,tr('Ako vypočítaš odvesnu b?','How do you calculate the leg b?'),[`b = 2 ${X()} ${s} ${D()} a`,`b = ${s} ${D()} a`,`b = ${s} ${D()} 2 ${D()} a`],tr('Celý obdĺžnik má obsah 2 · S.','The whole rectangle has the area 2 × A.')),pocitaj(tr('Vypočítaj obsah celého obdĺžnika.','Calculate the area of the whole rectangle.'),`2 ${X()} ${N(S)}`,2*S,u2,tr('Trojuholník je jeho polovica.','The triangle is half of it.')),pocitaj(tr('Vydeľ známou odvesnou.','Divide by the known leg.'),`b = ${N(2*S)} ${D()} ${N(a)}`,b,u,tr(`Ktorým číslom treba vynásobiť ${N(a)}, aby vyšlo ${N(2*S)}?`,`By what number must you multiply ${N(a)} to get ${N(2*S)}?`))],
+   fig:i=>troj(a,b,[A,'',i>2?dm(p,'b',b):'b = ?'],1),end:`${PRK()}: ${N(a)} ${X()} ${N(b)} ${D()} 2 = ${N(S)}`}},
+ own:own(()=>['a (cm)','b (cm)'],[6,8],([a,b])=>({a,b}))},
+
+ko:stvorO(['Obvod kosoštvorca','Perimeter of a rhombus'],['obvod kosoštvorca','the perimeter of a rhombus'],['stranu kosoštvorca','the side of a rhombus'],(p,t)=>rov(p.a,p.a*.38,p.a*.925,[t])),
+ks:{n:['Obsah zo strany a výšky','Area from side and height'],
+ r:l=>l<2?tr('Kosoštvorec môžeme rozstrihnúť pozdĺž výšky a zložiť z neho obdĺžnik so stranami a, v. Preto <b>S = a · v</b>.','A rhombus can be cut along its height and put together into a rectangle with sides a, h. So <b>A = a × h</b>.'):tr('Obrátený príklad: <b>v = S : a</b>, <b>a = S : v</b>. Z obvodu vypočítame stranu a = o : 4.','A reverse problem: <b>h = A ÷ a</b>, <b>a = A ÷ h</b>. From the perimeter, the side is a = P ÷ 4.'),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:cis(z,4,l?14:12),v:cis(z,3,12),...(l==2?{k:R(0,2)}:{})}),p=>p.v<p.a&&p.v>p.a*.55)},
+ mk:p=>rovS(p,['kosoštvorca','of a rhombus'],Math.sqrt(p.a*p.a-p.v*p.v)),
+ own:own(()=>['a (cm)',tr('v','h')+' (cm)'],[7,5],([a,v])=>v<=a?{a,v}:tr('Výška nemôže byť dlhšia ako strana.','The height cannot be longer than the side.'))},
+ku:{n:['Obsah z uhlopriečok','Area from the diagonals'],
+ r:l=>tr('Uhlopriečky kosoštvorca sú na seba kolmé a rozpoľujú sa. Kosoštvorec je polovica obdĺžnika so stranami u<sub>1</sub>, u<sub>2</sub>. ','The diagonals of a rhombus are perpendicular and bisect each other. The rhombus is half of a rectangle with sides d<sub>1</sub>, d<sub>2</sub>. ')+(l<2?tr('Preto <b>S = (u<sub>1</sub> · u<sub>2</sub>) : 2</b>.','So <b>A = (d<sub>1</sub> × d<sub>2</sub>) ÷ 2</b>.'):tr('Obrátene <b>u<sub>2</sub> = 2 · S : u<sub>1</sub></b>.','In reverse, <b>d<sub>2</sub> = 2 × A ÷ d<sub>1</sub></b>.')),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:cis(z,4,l?20:14),b:cis(z,3,l?15:12)}),p=>p.b<p.a&&p.a<p.b*2.5&&(l||cele(p.a*p.b/2)))},
+ mk(p){const{u,a,b}=p,S=r6(a*b/2),u2=sq(u),s=Sb(),n=Uh(1),m=Uh(2),A=dm(p,n,a),B=dm(p,m,b,1),ob=['kosoštvorca','of a rhombus'];
+  const f=(t)=>kresli({P:[[0,b/2],[a/2,0],[a,b/2],[a/2,b]],G:[[0,0],[a,0],[a,b],[0,b]],Q:[{a:[[0,b/2],[a,b/2]]},{a:[[a/2,0],[a/2,b]]}],T:[{p:[a/2,0],t:A,y:22},{p:[a,b/2],t,x:10,y:6,k:'start'}]});
+  if(p.l<2)return{task:zad(['obsah '+ob[0]+' s uhlopriečkami','the area '+ob[1]+' with diagonals'],[A,B],p,u2).replace(', ak',' ,').replace(' ,','').replace(' if ',' '),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,
+   steps:[...premR(p,b),vzor(p,VS(),[`${s} = (${n} ${X()} ${m}) ${D()} 2`,`${s} = ${n} ${X()} ${m}`,`${s} = ${n} + ${m}`],tr('Kosoštvorec je polovica obdĺžnika nakresleného prerušovanou čiarou.','The rhombus is half of the rectangle drawn with the dashed line.')),pocitaj(tr('Vynásob uhlopriečky.','Multiply the diagonals.'),`${N(a)} ${X()} ${N(b)}`,a*b,u2,tr('To je obsah celého obdĺžnika.','This is the area of the whole rectangle.')),pocitaj(tr('Kosoštvorec je polovica obdĺžnika.','The rhombus is half of the rectangle.'),`${s} = ${N(a*b)} ${D()} 2`,S,u2,tr('Vydeľ dvoma.','Divide by two.'))],
+   fig:()=>f(B),end:tr('Uhlopriečky rozdelia kosoštvorec na 4 zhodné pravouhlé trojuholníky.','The diagonals divide the rhombus into 4 congruent right-angled triangles.')};
+  return{task:zad([`uhlopriečku ${m} ${ob[0]}`,`the diagonal ${m} ${ob[1]}`],[`${s} = ${U(S,u2)}`,A],p),word:1,q:`${m} (${u}) =`,ans:[b],u,
+   steps:[vzor(p,tr(`Ako vypočítaš uhlopriečku ${m}?`,`How do you calculate the diagonal ${m}?`),[`${m} = 2 ${X()} ${s} ${D()} ${n}`,`${m} = ${s} ${D()} ${n}`,`${m} = ${s} ${D()} 2 ${D()} ${n}`],tr('Celý obdĺžnik má obsah 2 · S.','The whole rectangle has the area 2 × A.')),pocitaj(tr('Vypočítaj dvojnásobok obsahu.','Calculate twice the area.'),`2 ${X()} ${N(S)}`,2*S,u2,tr('To je obsah celého obdĺžnika.','This is the area of the whole rectangle.')),pocitaj(tr('Vydeľ známou uhlopriečkou.','Divide by the known diagonal.'),`${m} = ${N(2*S)} ${D()} ${N(a)}`,b,u,tr(`Ktorým číslom treba vynásobiť ${N(a)}, aby vyšlo ${N(2*S)}?`,`By what number must you multiply ${N(a)} to get ${N(2*S)}?`))],
+   fig:i=>f(i>2?dm(p,m,b):m+' = ?'),end:`${PRK()}: ${N(a)} ${X()} ${N(b)} ${D()} 2 = ${N(S)}`}},
+ own:own(()=>[tr('1. uhlopriečka (cm)','1st diagonal (cm)'),tr('2. uhlopriečka (cm)','2nd diagonal (cm)')],[10,6],([a,b])=>({a,b}))},
+
+do:rovnoO(['Obvod kosodĺžnika','Perimeter of a parallelogram'],['kosodĺžnika','a parallelogram'],(p,L)=>rov(p.a,p.b*.42,p.b*.9,L)),
+ds:{n:['Obsah kosodĺžnika','Area of a parallelogram'],
+ r:l=>l<2?tr('Kosodĺžnik môžeme rozstrihnúť pozdĺž výšky a zložiť z neho obdĺžnik so stranami a, v. Preto <b>S = a · v</b>, kde v je výška na stranu a. Šikmú stranu b na obsah nepotrebujeme.','A parallelogram can be cut along its height and put together into a rectangle with sides a, h. So <b>A = a × h</b>, where h is the height to the side a. The slanted side b is not needed.'):tr('Obrátený príklad: <b>v = S : a</b>, <b>a = S : v</b>. Obsah môžeme počítať z ktorejkoľvek strany a výšky na ňu: S = a · v<sub>a</sub> = b · v<sub>b</sub>.','A reverse problem: <b>h = A ÷ a</b>, <b>a = A ÷ h</b>. The area can be calculated from either side and the height to it: A = a × h<sub>a</sub> = b × h<sub>b</sub>.'),
+ gen:l=>{const z=zaklad(l),k=l==2?pick([0,1,3]):undefined;return tvar(z,()=>({a:cis(z,5,l?18:14),v:cis(z,3,l?12:10),...(k==3||z.d?{b:cis(z,4,14)}:{}),...(l==2?{k}:{})}),p=>p.a<p.v*3&&p.v<p.a*1.1&&(!p.b||p.b>p.v*1.04&&p.b<p.a&&Math.sqrt(p.b**2-p.v**2)<p.a*.7&&(p.k!=3||des(p.a*p.v/p.b,2)&&Math.sqrt(p.b**2-p.v**2)*p.a<=p.b*p.b)))},
+ mk:p=>p.k==3?dveV(p):rovS(p,['kosodĺžnika','of a parallelogram'],p.b?Math.sqrt(p.b*p.b-p.v*p.v):p.v*.5),
+ own:own(()=>['a (cm)',tr('v','h')+' (cm)'],[9,5],([a,v])=>({a,v}))},
+
+lo:{n:['Obvod lichobežníka','Perimeter of a trapezium'],
+ r:l=>tr('Lichobežník má dve rovnobežné strany, základne a, c, a dve ramená b, d. ','A trapezium has two parallel sides, the bases a, c, and two legs b, d. ')+(l<2?tr('Obvod je <b>o = a + b + c + d</b>.','The perimeter is <b>P = a + b + c + d</b>.'):tr('Obmenený príklad: od obvodu odčítame známe strany. Rovnoramenný lichobežník má rovnaké ramená, preto zvyšok vydelíme dvoma.','A varied problem: subtract the known sides from the perimeter. An isosceles trapezium has equal legs, so divide the rest by two.')),
+ gen:l=>{const z=zaklad(l),k=l==2?R(0,2):undefined;return tvar(z,()=>{const b=cis(z,3,10);return{a:cis(z,6,18),b,c:cis(z,3,12),d:k==1?b:cis(z,3,10),...(l==2?{k}:{})}},p=>lichOk(p)&&p.a<p.c*3)},
+ mk(p){const{u,a,b,c,d,k}=p,O=r6(a+b+c+d),o=Ob(),V=[a,b,c,d],n=['a','b','c','d'],[x,y]=lichXY(p),ob=['lichobežníka','of a trapezium'],f=L=>lich(a,c,x,y,L);
+  if(p.l<2){const G=n.map((m,i)=>dm(p,m,V[i],i==2));return{task:zad(['obvod '+ob[0],'the perimeter '+ob[1]],G,p,u),word:1,q:`${o} (${u}) =`,ans:[O],u,
+   steps:[...premR(p,c),vzor(p,VO(),[`${o} = a + b + c + d`,`${o} = 2 ${X()} (a + b)`,`${o} = (a + c) ${X()} ${Vy()} ${D()} 2`],HO()),pocitaj(DOS(),`${o} = ${V.map(N).join(' + ')}`,O,u,HO())],fig:()=>f(G),end:tr(`Základne sú a = ${U(a,u)} a c = ${U(c,u)}, ramená b = ${U(b,u)} a d = ${U(d,u)}.`,`The bases are a = ${U(a,u)} and c = ${U(c,u)}, the legs are b = ${U(b,u)} and d = ${U(d,u)}.`)}}
+  if(k==1){const s=r6(a+c),z=r6(O-s);return{task:zad(['rameno b rovnoramenného lichobežníka','the leg b of an isosceles trapezium'],[`${o} = ${U(O,u)}`,dm(p,'a',a),dm(p,'c',c)],p),word:1,q:`b (${u}) =`,ans:[b],u,
+   steps:[pocitaj(tr('Sčítaj základne.','Add the bases.'),`${N(a)} + ${N(c)}`,s,u,tr('Základne sú a, c.','The bases are a, c.')),pocitaj(tr('Koľko ostane z obvodu na obidve ramená?','How much of the perimeter is left for both legs?'),`${N(O)} − ${N(s)}`,z,u,HO()),pocitaj(tr('Ramená sú rovnaké. Vypočítaj jedno.','The legs are equal. Calculate one.'),`b = ${N(z)} ${D()} 2`,b,u,tr('Rovnoramenný znamená, že b = d.','Isosceles means that b = d.'))],
+   fig:i=>f([dm(p,'a',a),i>2?dm(p,'b',b):'b = ?',dm(p,'c',c),i>2?dm(p,'d',d):'d = b']),end:`${PRK()}: ${V.map(N).join(' + ')} = ${N(O)}`}}
+  const j=k?2:3,z=n.filter((_,i)=>i!=j),zv=V.filter((_,i)=>i!=j),s=r6(O-V[j]);
+  return{task:zad([j==2?'základňu c '+ob[0]:'rameno d '+ob[0],j==2?'the base c '+ob[1]:'the leg d '+ob[1]],[`${o} = ${U(O,u)}`,...z.map((m,i)=>dm(p,m,zv[i]))],p),word:1,q:`${n[j]} (${u}) =`,ans:[V[j]],u,
+   steps:[vzor(p,tr(`Ako vypočítaš stranu ${n[j]}?`,`How do you calculate the side ${n[j]}?`),[`${n[j]} = ${o} − (${z.join(' + ')})`,`${n[j]} = ${o} ${D()} 4`,`${n[j]} = ${o} + ${z.join(' + ')}`],HO()),pocitaj(tr('Sčítaj známe strany.','Add the known sides.'),zv.map(N).join(' + '),s,u,tr('Sú to tri strany zo zadania.','These are the three given sides.')),pocitaj(tr('Odčítaj ich od obvodu.','Subtract them from the perimeter.'),`${n[j]} = ${N(O)} − ${N(s)}`,V[j],u,HO())],
+   fig:i=>f(n.map((m,q)=>q==j&&i<3?m+' = ?':dm(p,m,V[q]))),end:`${PRK()}: ${V.map(N).join(' + ')} = ${N(O)}`}},
+ own:own(()=>['a (cm)','b (cm)','c (cm)','d (cm)'],[10,5,6,4],([a,b,c,d])=>a>c&&lichXY({a,b,c,d})[1]>0?{a,b,c,d}:TROJUH())},
+ls:{n:['Obsah lichobežníka','Area of a trapezium'],
+ r:l=>l<2?tr('Dva zhodné lichobežníky tvoria kosodĺžnik so stranou a + c a výškou v. Jeden je jeho polovica, preto <b>S = (a + c) · v : 2</b>.','Two congruent trapeziums make a parallelogram with the side a + c and the height h. One is half of it, so <b>A = (a + c) × h ÷ 2</b>.'):tr('Obmenený príklad: platí (a + c) · v = 2 · S. Preto <b>v = 2 · S : (a + c)</b> a <b>a + c = 2 · S : v</b>.','A varied problem: (a + c) × h = 2 × A. So <b>h = 2 × A ÷ (a + c)</b> and <b>a + c = 2 × A ÷ h</b>.'),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:cis(z,5,l?18:14),c:cis(z,3,12),v:cis(z,2,l?12:9),...(l==2?{k:R(0,1)}:{})}),p=>p.a>p.c&&p.a<p.c*2.6&&p.v>p.a*.3&&p.v<p.a*1.1&&(l==1||cele((p.a+p.c)*p.v/2)))},
+ mk(p){const{u,a,c,v,k}=p,S=r6((a+c)*v/2),s=Sb(),h=Vy(),u2=sq(u),t=r6(a+c),A=dm(p,'a',a),C=dm(p,'c',c),H=dm(p,h,v,1),ob=['lichobežníka','of a trapezium'],of=(a-c)*.35,f=(x,y,G)=>lich(a,c,of,v,[A,'',x],y,G);
+  const z2=tr('Dva také lichobežníky tvoria kosodĺžnik (prerušovaná čiara).','Two such trapeziums make a parallelogram (dashed line).');
+  if(p.l<2)return{task:zad(['obsah '+ob[0]+' so základňami a, c','the area '+ob[1]+' with bases a, c'],[A,C,tr('výška ','height ')+H],p,u2),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,
+   steps:[...premR(p,v),vzor(p,VS(),[`${s} = (a + c) ${X()} ${h} ${D()} 2`,`${s} = (a + c) ${X()} ${h}`,`${s} = a ${X()} c ${X()} ${h}`],z2),pocitaj(tr('Sčítaj základne.','Add the bases.'),`${N(a)} + ${N(c)}`,t,u,tr('Základne sú rovnobežné strany a, c.','The bases are the parallel sides a, c.')),pocitaj(tr('Vynásob výškou.','Multiply by the height.'),`${N(t)} ${X()} ${N(v)}`,t*v,u2,tr('To je obsah kosodĺžnika z dvoch lichobežníkov.','This is the area of the parallelogram made of two trapeziums.')),pocitaj(tr('Vydeľ dvoma.','Divide by two.'),`${s} = ${N(t*v)} ${D()} 2`,S,u2,tr('Jeden lichobežník je polovica kosodĺžnika.','One trapezium is half of the parallelogram.'))],
+   fig:i=>f(C,H,i>3+!!p.w),end:z2};
+  const d2=pocitaj(tr('Vypočítaj dvojnásobok obsahu.','Calculate twice the area.'),`2 ${X()} ${N(S)}`,2*S,u2,tr('Platí (a + c) · v = 2 · S.','We know that (a + c) × h = 2 × A.'));
+  if(!k)return{task:zad(['výšku '+ob[0],'the height '+ob[1]],[`${s} = ${U(S,u2)}`,A,C],p),word:1,q:`${h} (${u}) =`,ans:[v],u,
+   steps:[vzor(p,tr('Ako vypočítaš výšku?','How do you calculate the height?'),[`${h} = 2 ${X()} ${s} ${D()} (a + c)`,`${h} = ${s} ${D()} (a + c)`,`${h} = 2 ${X()} ${s} ${X()} (a + c)`],tr('Platí (a + c) · v = 2 · S.','We know that (a + c) × h = 2 × A.')),d2,pocitaj(tr('Sčítaj základne.','Add the bases.'),`${N(a)} + ${N(c)}`,t,u,tr('Základne sú a, c.','The bases are a, c.')),pocitaj(tr('Vypočítaj výšku.','Calculate the height.'),`${h} = ${N(2*S)} ${D()} ${N(t)}`,v,u,tr(`Ktorým číslom treba vynásobiť ${N(t)}, aby vyšlo ${N(2*S)}?`,`By what number must you multiply ${N(t)} to get ${N(2*S)}?`))],
+   fig:i=>f(C,i>3?H:h+' = ?'),end:`${PRK()}: (${N(a)} + ${N(c)}) ${X()} ${N(v)} ${D()} 2 = ${N(S)}`};
+  return{task:zad(['základňu c '+ob[0],'the base c '+ob[1]],[`${s} = ${U(S,u2)}`,A,tr('výška ','height ')+H],p),word:1,q:`c (${u}) =`,ans:[c],u,
+   steps:[d2,pocitaj(tr('Vypočítaj súčet základní a + c.','Calculate the sum of the bases a + c.'),`${N(2*S)} ${D()} ${N(v)}`,t,u,tr('Platí (a + c) · v = 2 · S, preto deľ výškou.','We know that (a + c) × h = 2 × A, so divide by the height.')),pocitaj(tr('Vypočítaj základňu c.','Calculate the base c.'),`c = ${N(t)} − ${N(a)}`,c,u,tr('Od súčtu základní odčítaj základňu a.','Subtract the base a from the sum of the bases.'))],
+   fig:i=>f(i>2?C:'c = ?',H),end:`${PRK()}: (${N(a)} + ${N(c)}) ${X()} ${N(v)} ${D()} 2 = ${N(S)}`}},
+ own:own(()=>['a (cm)','c (cm)',tr('v','h')+' (cm)'],[10,6,4],([a,c,v])=>a>c?{a,c,v}:tr('Základňa a musí byť dlhšia ako c.','The base a must be longer than c.'))},
+
+pl:{n:['Ploty, rámy a trasy','Fences, frames and routes'],
+ r:()=>tr('Pri plote, ráme, lemovaní alebo obehnutí ihriska ide o <b>obvod</b>. Najprv si načrtni obrázok a zapíš rozmery.','A fence, a frame, an edging or a run around a field is about the <b>perimeter</b>. First sketch the figure and write in the dimensions.'),
+ gen:l=>until(()=>({l,m:R(0,2),a:R(12,60),b:R(8,45),g:R(2,4),c:l==1?R(6,30)/2+1:0,k:pick([2,3,4,5])}),p=>p.a>p.b&&p.a<p.b*3&&(l<2||p.m!=1||(2*(p.a+p.b))%p.k==0)),
+ mk(p){const{l,m,a,b,g,c,k}=p,s=a+b,o=2*s,O=Ob(),f=(x,y)=>()=>stv(a,b,[x||U(a,'m'),y||U(b,'m')]);
+  const ps=pocitaj(tr('Vypočítaj obvod obdĺžnika.','Calculate the perimeter of the rectangle.'),`${O} = 2 ${X()} (${a} + ${b})`,o,'m',`${a} + ${b} = ${s}`),z=(task,ans,u,st,fig,end)=>({task,word:1,q:tr('Výsledok','Result')+` (${u}) =`,ans:[r6(ans)],u,steps:st,fig,end});
+  if(l==0){
+   if(m==0)return z(tr(`Záhrada má tvar obdĺžnika s rozmermi ${a} m a ${b} m. Koľko metrov pletiva treba na jej oplotenie?`,`A garden is a rectangle measuring ${a} m by ${b} m. How many metres of wire fence are needed to fence it?`),o,'m',[pocitaj(tr('Sčítaj dĺžku a šírku.','Add the length and the width.'),`${a} + ${b}`,s,'m',tr('Sú to dve susedné strany.','These are two neighbouring sides.')),ps],f(),tr('Pletivo vedie okolo celej záhrady, preto počítame obvod.','The fence goes all the way around the garden, so we calculate the perimeter.'));
+   if(m==1)return z(tr(`Štvorcový obraz má stranu ${b} cm. Koľko centimetrov lišty treba na jeho rám?`,`A square picture has a side of ${b} cm. How many centimetres of moulding are needed for its frame?`),4*b,'cm',[vzor(p,tr('Čo treba vypočítať?','What do we need to calculate?'),[tr('obvod štvorca, 4 · a','the perimeter of a square, 4 × a'),tr('obsah štvorca, a · a','the area of a square, a × a')],tr('Lišta vedie po okraji obrazu.','The moulding goes along the edge of the picture.')),pocitaj(DOS(),`${O} = 4 ${X()} ${b}`,4*b,'cm',tr('Štvorec má štyri rovnaké strany.','A square has four equal sides.'))],()=>stv(b,b,[b+' cm']),tr('Lišta vedie po okraji, preto počítame obvod.','The moulding goes along the edge, so we calculate the perimeter.'));
+   return z(tr(`Ihrisko má rozmery ${a} m a ${b} m. Jana ho obehla ${k}-krát dookola. Koľko metrov zabehla?`,`A playground measures ${a} m by ${b} m. Jana ran around it ${k} times. How many metres did she run?`),o*k,'m',[ps,pocitaj(tr('Vynásob počtom kôl.','Multiply by the number of laps.'),`${k} ${X()} ${o}`,o*k,'m',tr('Jedno kolo je jeden obvod.','One lap is one perimeter.'))],f(),tr(`Je to ${U(o*k/1000,'km')}.`,`That is ${U(o*k/1000,'km')}.`))}
+  if(l==1){const d=o-g,w=r6(d*c);return z(tr(`Obdĺžniková záhrada má rozmery ${a} m a ${b} m. Oplotíme ju a necháme ${g} m širokú bránu, kde plot nebude. Jeden meter pletiva stojí ${N(c)} €. Koľko eur zaplatíme za pletivo?`,`A rectangular garden measures ${a} m by ${b} m. We fence it, leaving a ${g} m wide gate without a fence. One metre of fence costs ${N(c)} €. How many euros will the fence cost?`),w,'€',[ps,pocitaj(tr('Odčítaj šírku brány.','Subtract the width of the gate.'),`${o} − ${g}`,d,'m',tr('Na mieste brány pletivo nebude.','There will be no fence at the gate.')),pocitaj(tr('Vypočítaj cenu pletiva.','Calculate the cost of the fence.'),`${d} ${X()} ${N(c)}`,w,'€',tr('Počet metrov vynásob cenou za jeden meter.','Multiply the number of metres by the price per metre.'))],f(),tr(`Za samotnú bránu sme ušetrili ${g} · ${N(c)} = ${U(g*c,'€')}.`,`The gate saved us ${g} × ${N(c)} = ${U(g*c,'€')}.`))}
+  if(m==1)return z(tr(`Obdĺžnikový pozemok má rozmery ${a} m a ${b} m. Okolo neho zasadíme stromčeky vo vzdialenosti ${k} m od seba. Koľko stromčekov potrebujeme?`,`A rectangular plot measures ${a} m by ${b} m. We plant young trees around it, ${k} m apart. How many trees do we need?`),o/k,tr('ks','pcs'),[ps,pocitaj(tr('Koľko medzier je okolo pozemku?','How many gaps are there around the plot?'),`${o} ${D()} ${k}`,o/k,'',tr('Obvod rozdeľ na rovnaké úseky.','Split the perimeter into equal sections.'))],f(),tr('Trasa je uzavretá, preto je stromčekov presne toľko ako medzier.','The route is closed, so there are exactly as many trees as gaps.'));
+  if(m==2)return z(tr(`Pri ${k} kolách okolo obdĺžnikového ihriska žiaci zabehli ${N(o*k)} m. Ihrisko je dlhé ${a} m. Aké je široké?`,`Pupils ran ${k} laps around a rectangular playground, ${N(o*k)} m in total. The playground is ${a} m long. How wide is it?`),b,'m',[pocitaj(tr('Vypočítaj dĺžku jedného kola.','Calculate the length of one lap.'),`${N(o*k)} ${D()} ${k}`,o,'m',tr('Jedno kolo je obvod ihriska.','One lap is the perimeter of the playground.')),pocitaj(tr('Koľko meria dĺžka a šírka spolu?','What do the length and the width make together?'),`${o} ${D()} 2`,s,'m',tr('Je to polovica obvodu.','It is half of the perimeter.')),pocitaj(tr('Vypočítaj šírku.','Calculate the width.'),`${s} − ${a}`,b,'m',tr('Odčítaj dĺžku ihriska.','Subtract the length of the playground.'))],i=>f(0,i>2?0:'?')(),`${PRK()}: ${k} ${X()} 2 ${X()} (${a} + ${b}) = ${N(o*k)}`);
+  return z(tr(`Na oplotenie celej obdĺžnikovej záhrady sme spotrebovali ${o} m pletiva. Záhrada je dlhá ${a} m. Aká je široká?`,`We used ${o} m of fence for a whole rectangular garden. The garden is ${a} m long. How wide is it?`),b,'m',[pocitaj(tr('Koľko meria dĺžka a šírka spolu?','What do the length and the width make together?'),`${o} ${D()} 2`,s,'m',tr('Je to polovica obvodu.','It is half of the perimeter.')),pocitaj(tr('Vypočítaj šírku.','Calculate the width.'),`${s} − ${a}`,b,'m',tr('Odčítaj dĺžku záhrady.','Subtract the length of the garden.'))],i=>f(0,i>1?0:'?')(),`${PRK()}: 2 ${X()} (${a} + ${b}) = ${o}`)}},
+pd:{n:['Podlahy, steny a trávniky','Floors, walls and lawns'],
+ r:()=>tr('Pri dlaždiciach, maľovaní, koberci alebo trávniku ide o <b>obsah</b>. Skontroluj, či sú všetky rozmery v rovnakých jednotkách.','Tiles, painting, carpets and lawns are about the <b>area</b>. Check that all dimensions are in the same units.'),
+ gen:l=>until(()=>l==0?{l,m:R(0,1),a:R(3,12),b:R(2,9),c:R(5,25)}:l==1?{l,a:R(4,16)/2,b:R(3,12)/2,t:pick([20,25,50,10])}:{l,m:R(0,1),a:R(8,24)/2,b:R(5,12)/2,c:R(2,5)/2,d:R(2,4)/2,k:pick([5,6,8,10]),v:R(2,3)},
+  p=>p.a>p.b&&p.a<p.b*3.5&&(l!=1||cele(p.a*100/p.t)&&cele(p.b*100/p.t))&&(l<2||(p.m?cele(p.a):p.c<p.a*.5&&p.d<p.b*.6&&des((p.a*p.b-p.c*p.d)*p.v/p.k,2)))),
+ mk(p){const{l,m,a,b,c,d,k,t,v}=p,S=r6(a*b),s=Sb(),z=(task,ans,u,st,fig,end)=>({task,word:1,q:tr('Výsledok','Result')+` (${u}) =`,ans:[r6(ans)],u,steps:st,fig,end}),f=(y)=>stv(a,b,[U(a,'m'),y||U(b,'m')],1);
+  const ps=w=>pocitaj(w,`${s} = ${N(a)} ${X()} ${N(b)}`,S,'m²',tr('Obsah obdĺžnika je súčin dĺžky a šírky.','The area of a rectangle is the length times the width.'));
+  if(l==0)return m?z(tr(`Izba je dlhá ${a} m a široká ${b} m. Koľko eur stojí koberec na celú podlahu, ak 1 m² stojí ${c} €?`,`A room is ${a} m long and ${b} m wide. How many euros does a carpet for the whole floor cost if 1 m² costs ${c} €?`),S*c,'€',[ps(tr('Vypočítaj obsah podlahy.','Calculate the area of the floor.')),pocitaj(tr('Vypočítaj cenu.','Calculate the cost.'),`${S} ${X()} ${c}`,S*c,'€',tr('Obsah vynásob cenou za 1 m².','Multiply the area by the price per 1 m².'))],()=>f(),tr('Koberec zakrýva plochu, preto počítame obsah.','A carpet covers a surface, so we calculate the area.'))
+   :z(tr(`Trávnik má rozmery ${a} m a ${b} m. Na 1 m² treba ${c} g trávneho semena. Koľko gramov semena potrebujeme?`,`A lawn measures ${a} m by ${b} m. 1 m² needs ${c} g of grass seed. How many grams of seed do we need?`),S*c,'g',[ps(tr('Vypočítaj obsah trávnika.','Calculate the area of the lawn.')),pocitaj(tr('Vypočítaj hmotnosť semena.','Calculate the mass of the seed.'),`${S} ${X()} ${c}`,S*c,'g',tr('Obsah vynásob hmotnosťou na 1 m².','Multiply the area by the mass per 1 m².'))],()=>f(),tr(`Je to ${U(S*c/1000,'kg')} semena.`,`That is ${U(S*c/1000,'kg')} of seed.`));
+  if(l==1){const C=S*1e4,T=t*t;return z(tr(`Podlaha má rozmery ${N(a)} m a ${N(b)} m. Chceme ju vydláždiť štvorcovými dlaždicami so stranou ${t} cm. Koľko dlaždíc potrebujeme?`,`A floor measures ${N(a)} m by ${N(b)} m. We want to cover it with square tiles with a side of ${t} cm. How many tiles do we need?`),C/T,tr('ks','pcs'),[ps(tr('Vypočítaj obsah podlahy.','Calculate the area of the floor.')),krokPrem(S,'m²','cm²',tr('Premeň obsah podlahy na cm².','Convert the area of the floor to cm².')),pocitaj(tr('Vypočítaj obsah jednej dlaždice.','Calculate the area of one tile.'),`${t} ${X()} ${t}`,T,'cm²',tr('Dlaždica je štvorec, S = a · a.','The tile is a square, A = a × a.')),pocitaj(tr('Koľkokrát sa dlaždica zmestí na podlahu?','How many times does the tile fit on the floor?'),`${N(C)} ${D()} ${N(T)}`,C/T,'',tr('Obsah podlahy vydeľ obsahom jednej dlaždice.','Divide the area of the floor by the area of one tile.'))],()=>f(),tr(`Iný postup: ${N(a*100/t)} dlaždíc na dĺžku a ${N(b*100/t)} na šírku, ${N(a*100/t)} · ${N(b*100/t)} = ${N(C/T)}.`,`Another way: ${N(a*100/t)} tiles along the length and ${N(b*100/t)} along the width, ${N(a*100/t)} × ${N(b*100/t)} = ${N(C/T)}.`))}
+  if(m){const w=r6(S*k);return z(tr(`Za vydláždenie obdĺžnikovej terasy sme zaplatili ${N(w)} €. Jeden m² stál ${k} €. Terasa je dlhá ${N(a)} m. Aká je široká?`,`We paid ${N(w)} € for paving a rectangular terrace. One m² cost ${k} €. The terrace is ${N(a)} m long. How wide is it?`),b,'m',[pocitaj(tr('Z ceny vypočítaj obsah terasy.','Use the cost to calculate the area of the terrace.'),`${s} = ${N(w)} ${D()} ${k}`,S,'m²',tr('Celkovú cenu vydeľ cenou za 1 m².','Divide the total cost by the price per 1 m².')),pocitaj(tr('Vypočítaj šírku terasy.','Calculate the width of the terrace.'),`${N(S)} ${D()} ${N(a)}`,b,'m',tr('Obsah vydeľ dĺžkou.','Divide the area by the length.'))],i=>f(i>1?0:'?'),`${PRK()}: ${N(a)} ${X()} ${N(b)} ${X()} ${k} = ${N(w)}`)}
+  const o=r6(c*d),q=r6(S-o),w=r6(q*v/k),x0=a*.12,y0=b*.3;
+  return z(tr(`Stena je dlhá ${N(a)} m a vysoká ${N(b)} m. Je v nej okno s rozmermi ${N(c)} m a ${N(d)} m. Stenu natrieme ${v}-krát. Jeden liter farby vystačí na ${k} m². Koľko litrov farby potrebujeme?`,`A wall is ${N(a)} m long and ${N(b)} m high. It has a window measuring ${N(c)} m by ${N(d)} m. We give the wall ${v} coats of paint. One litre covers ${k} m². How many litres of paint do we need?`),w,'l',[ps(tr('Vypočítaj obsah celej steny.','Calculate the area of the whole wall.')),pocitaj(tr('Vypočítaj obsah okna.','Calculate the area of the window.'),`${N(c)} ${X()} ${N(d)}`,o,'m²',tr('Aj okno je obdĺžnik.','The window is a rectangle too.')),pocitaj(tr('Koľko m² budeme natierať pri jednom nátere?','How many m² do we paint in one coat?'),`${N(S)} − ${N(o)}`,q,'m²',tr('Okno nenatierame, preto ho odčítaj.','We do not paint the window, so subtract it.')),pocitaj(tr('Vypočítaj množstvo farby na všetky nátery.','Calculate the amount of paint for all coats.'),`${v} ${X()} ${N(q)} ${D()} ${k}`,w,'l',`${v} ${X()} ${N(q)} = ${N(q*v)}`)],
+   ()=>kresli({P:[[0,0],[a,0],[a,b],[0,b]],E:[[x0,y0],[x0+c,y0],[x0+c,y0+d],[x0,y0+d]],L:[U(a,'m'),U(b,'m')],T:[{p:[x0+c,y0+d/2],t:`${N(c)} m × ${N(d)} m`,x:8,y:6,k:'start'}]}),tr('Okno odčítame, lebo sa nenatiera.','We subtract the window because it is not painted.'))}},
+zl:{n:['Zložené útvary','Compound shapes'],
+ r:()=>tr('Zložený útvar rozdeľ na útvary, ktoré poznáš, a ich obsahy sčítaj. Alebo ho doplň na väčší útvar a chýbajúcu časť odčítaj.','Split a compound shape into shapes you know and add their areas. Or complete it to a larger shape and subtract the missing part.'),
+ gen:l=>until(()=>l<2?{l,m:l,a:R(7,l?24:14),b:R(5,l?18:12),c:R(3,10),d:R(2,8)}:{l,m:R(2,4),a:R(8,20),b:R(6,15),c:R(1,4),d:R(3,8)},
+  p=>p.a>=p.b&&p.a<p.b*2&&(l<2?p.c>=p.a*.38&&p.c<=p.a*.6&&p.d>=p.b*.4&&p.d<=p.b*.6:p.m==2?cele(p.a*p.d/2)&&p.d<=p.b&&p.d>=p.b*.4:p.m==3?p.c>=p.a*.2&&p.c<=p.a*.3:p.c<=p.b*.25)),
+ mk(p){const{m,a,b,c,d}=p,s=Sb(),O=Ob(),z=(task,full,ans,u,st,fig,end)=>({task,word:1,of:1,full,q:tr('Výsledok','Result')+` (${u}) =`,ans:[r6(ans)],u,steps:st,fig,end}),u='m',u2='m²',S=a*b;
+  const Lk=(L2)=>kresli({P:[[0,0],[a,0],[a,b-d],[a-c,b-d],[a-c,b],[0,b]],G:m?null:[[a-c,b-d],[a,b-d],[a,b],[a-c,b]],L:[a+' m',L2?b-d+' m':'',c+' m',d+' m',L2?a-c+' m':'',b+' m'],K:[0],ob:m==1});
+  if(m==0)return z(tr('Vypočítaj obsah pozemku na obrázku.','Calculate the area of the plot in the figure.'),tr(`Obdĺžnik ${a} m a ${b} m bez rohu ${c} m a ${d} m, obsah =`,`A rectangle ${a} m by ${b} m without a corner ${c} m by ${d} m, area =`),S-c*d,u2,[pocitaj(tr('Doplň útvar na celý obdĺžnik a vypočítaj jeho obsah.','Complete the shape to a whole rectangle and calculate its area.'),`${a} ${X()} ${b}`,S,u2,tr('Rozmery celého obdĺžnika sú dole a vľavo.','The dimensions of the whole rectangle are at the bottom and on the left.')),pocitaj(tr('Vypočítaj obsah chýbajúceho rohu.','Calculate the area of the missing corner.'),`${c} ${X()} ${d}`,c*d,u2,tr('Je to obdĺžnik nakreslený prerušovanou čiarou.','It is the rectangle drawn with the dashed line.')),pocitaj(tr('Vypočítaj obsah pozemku.','Calculate the area of the plot.'),`${s} = ${S} − ${c*d}`,S-c*d,u2,tr('Chýbajúcu časť odčítaj.','Subtract the missing part.'))],()=>Lk(),tr(`Iný postup, rozdelenie na dva obdĺžniky: ${a-c} · ${b} + ${c} · ${b-d} = ${(a-c)*b} + ${c*(b-d)} = ${S-c*d}.`,`Another way, splitting into two rectangles: ${a-c} × ${b} + ${c} × ${b-d} = ${(a-c)*b} + ${c*(b-d)} = ${S-c*d}.`));
+  if(m==1){const o=2*(a+b);return z(tr('Koľko metrov pletiva treba na oplotenie pozemku na obrázku?','How many metres of fence are needed for the plot in the figure?'),tr(`Obdĺžnik ${a} m a ${b} m bez rohu ${c} m a ${d} m, obvod =`,`A rectangle ${a} m by ${b} m without a corner ${c} m by ${d} m, perimeter =`),o,u,[pocitaj(tr('Vypočítaj chýbajúcu hornú stranu.','Calculate the missing top side.'),`${a} − ${c}`,a-c,u,tr('Spodná strana je rovnako dlhá ako obidve vodorovné časti hore spolu.','The bottom side is as long as the two horizontal parts above together.')),pocitaj(tr('Vypočítaj chýbajúcu pravú stranu.','Calculate the missing right side.'),`${b} − ${d}`,b-d,u,tr('Ľavá strana je rovnako dlhá ako obidve zvislé časti vpravo spolu.','The left side is as long as the two vertical parts on the right together.')),pocitaj(tr('Sčítaj všetkých šesť strán.','Add all six sides.'),`${O} = ${a} + ${b-d} + ${c} + ${d} + ${a-c} + ${b}`,o,u,HO())],i=>Lk(i>1),tr(`Obvod je rovnaký ako pri celom obdĺžniku: 2 · (${a} + ${b}) = ${o}. Obsah je však menší.`,`The perimeter is the same as for the whole rectangle: 2 × (${a} + ${b}) = ${o}. But the area is smaller.`))}
+  if(m==2){const t=a*d/2;return z(tr('Pozemok na obrázku sa skladá z obdĺžnika a pravouhlého trojuholníka. Vypočítaj jeho obsah.','The plot in the figure consists of a rectangle and a right-angled triangle. Calculate its area.'),tr(`Obdĺžnik ${a} m a ${b} m a pravouhlý trojuholník s odvesnami ${a} m a ${d} m, obsah =`,`A rectangle ${a} m by ${b} m and a right-angled triangle with legs ${a} m and ${d} m, area =`),S+t,u2,[pocitaj(tr('Vypočítaj obsah obdĺžnika.','Calculate the area of the rectangle.'),`${a} ${X()} ${b}`,S,u2,tr('Obdĺžnik je dolná časť.','The rectangle is the bottom part.')),pocitaj(tr('Vypočítaj obsah trojuholníka.','Calculate the area of the triangle.'),`${a} ${X()} ${d} ${D()} 2`,t,u2,tr('Jedna odvesna je rovnako dlhá ako obdĺžnik, druhá je vľavo hore.','One leg is as long as the rectangle, the other is at the top left.')),pocitaj(tr('Sčítaj obsahy.','Add the areas.'),`${s} = ${S} + ${t}`,S+t,u2,tr('Pozemok tvoria obidve časti spolu.','The plot is both parts together.'))],()=>kresli({P:[[0,0],[a,0],[a,b],[0,b+d]],L:[a+' m',b+' m'],K:[0,1],Q:[{a:[[0,b],[a,b]]}],T:[{p:[0,b+d/2],t:d+' m',x:-10,y:6,k:'end'},{p:[0,b/2],t:b+' m',x:-10,y:6,k:'end'}]}),tr(`Je to aj lichobežník: (${b+d} + ${b}) · ${a} : 2 = ${S+t}.`,`It is also a trapezium: (${b+d} + ${b}) × ${a} ÷ 2 = ${S+t}.`))}
+  if(m==3){const A=a*a,t=c*c/2;return z(tr(`Zo štvorcovej dosky so stranou ${a} dm odrezali všetky štyri rohy v tvare pravouhlých trojuholníkov s odvesnami ${c} dm. Vypočítaj obsah zvyšku dosky.`,`All four corners were cut off a square board with a side of ${a} dm. Each corner is a right-angled triangle with legs of ${c} dm. Calculate the area of the rest of the board.`),tr(`Štvorec ${a} dm bez štyroch rohov s odvesnami ${c} dm, obsah =`,`A square of ${a} dm without four corners with legs of ${c} dm, area =`),A-4*t,'dm²',[pocitaj(tr('Vypočítaj obsah celého štvorca.','Calculate the area of the whole square.'),`${a} ${X()} ${a}`,A,'dm²',tr('Obsah štvorca je a · a.','The area of a square is a × a.')),pocitaj(tr('Vypočítaj obsah jedného rohu.','Calculate the area of one corner.'),`${c} ${X()} ${c} ${D()} 2`,t,'dm²',tr('Pravouhlý trojuholník je polovica štvorca.','The right-angled triangle is half of a square.')),pocitaj(tr('Odčítaj všetky štyri rohy.','Subtract all four corners.'),`${s} = ${A} − 4 ${X()} ${N(t)}`,A-4*t,'dm²',`4 ${X()} ${N(t)} = ${N(4*t)}`)],()=>kresli({P:[[c,0],[a-c,0],[a,c],[a,a-c],[a-c,a],[c,a],[0,a-c],[0,c]],G:[[0,0],[a,0],[a,a],[0,a]],T:[{p:[a/2,0],t:a+' dm',y:20},{p:[a-c/2,a],t:c+' dm',y:-8},{p:[a,a-c/2],t:c+' dm',x:8,y:6,k:'start'}]}),tr('Štyri rohy spolu tvoria dva štvorce so stranou rovnakou ako odvesna.','The four corners together make two squares with a side equal to the leg.'))}
+  const A=a+2*c,B=b+2*c;return z(tr(`Bazén má rozmery ${a} m a ${b} m. Okolo neho je chodník široký ${c} m. Vypočítaj obsah chodníka.`,`A swimming pool measures ${a} m by ${b} m. Around it there is a path ${c} m wide. Calculate the area of the path.`),tr(`Bazén ${a} m a ${b} m, chodník okolo široký ${c} m, obsah chodníka =`,`A pool ${a} m by ${b} m, a path ${c} m wide around it, area of the path =`),A*B-S,u2,[pocitaj(tr('Vypočítaj dĺžku bazéna aj s chodníkom.','Calculate the length of the pool with the path.'),`${a} + 2 ${X()} ${c}`,A,u,tr('Chodník je na obidvoch stranách.','The path is on both sides.')),pocitaj(tr('Vypočítaj šírku bazéna aj s chodníkom.','Calculate the width of the pool with the path.'),`${b} + 2 ${X()} ${c}`,B,u,tr('Chodník je na obidvoch stranách.','The path is on both sides.')),pocitaj(tr('Vypočítaj obsah celej plochy.','Calculate the area of the whole surface.'),`${A} ${X()} ${B}`,A*B,u2,tr('Vynásob dĺžku a šírku aj s chodníkom.','Multiply the length and the width including the path.')),pocitaj(tr('Odčítaj bazén.','Subtract the pool.'),`${A*B} − ${a} ${X()} ${b}`,A*B-S,u2,`${a} ${X()} ${b} = ${S}`)],i=>kresli({P:[[0,0],[A,0],[A,B],[0,B]],E:[[c,c],[c+a,c],[c+a,c+b],[c,c+b]],L:[i>0?A+' m':'',i>1?B+' m':''],T:[{p:[c+a/2,c+b],t:a+' m',y:20},{p:[c+a,c+b/2],t:b+' m',x:-8,y:6,k:'end'},{p:[0,B-c/2],t:c+' m',x:-10,y:6,k:'end'}]}),tr('Pozor, chodník pridáva svoju šírku na každej strane, teda dvakrát.','Careful, the path adds its width on each side, that is twice.'))}},
+iu:{n:['Pozemky, strechy a šarkany','Plots, roofs and kites'],
+ r:()=>tr('Najprv urči, aký útvar je v úlohe, a zapíš si vzorec. Skontroluj jednotky: 1 a = 100 m², 1 ha = 10 000 m².','First decide which shape is in the problem and write down the formula. Check the units: 1 a = 100 m², 1 ha = 10 000 m².'),
+ gen:l=>until(()=>{const m=R(0,2);
+  if(l==0)return m==0?{l,m,a:R(40,90),b:R(30,60)}:m==1?{l,m,a:R(3,12),b:R(3,12)}:{l,m,a:R(6,10),b:R(9,11)/2};
+  if(l==1)return m==0?{l,m,a:R(8,16),c:R(5,12),v:R(4,8),k:pick([10,12,15,20])}:m==1?{l,m,a:10*R(8,30),c:10*R(5,20),v:10*R(4,16)}:{l,m,a:R(15,40),b:R(12,40),k:R(20,90)};
+  return m==0?{l,m,a:10*R(8,30),c:10*R(5,20),v:10*R(4,16)}:m==1?{l,m,a:R(3,12),b:R(3,12),k:R(8,30)}:{l,m,a:R(40,90),b:R(30,60)}},
+  p=>p.c?p.a>p.c&&p.a<p.c*2.4&&p.v>p.a*.35&&p.v<p.a&&cele((p.a+p.c)*p.v/2):l==0&&p.m==2?1:pomer(p.a,p.b)<2.5&&cele(p.a*p.b/2)),
+ mk(p){const{l,m,a,b,c,v,k}=p,s=Sb(),z=(task,ans,u,st,fig,end)=>({task,word:1,q:tr('Výsledok','Result')+` (${u}) =`,ans:[r6(ans)],u,steps:st,fig,end}),S=c?(a+c)*v/2:r6(a*b/2);
+  const kt=(t,o)=>vzor(p,tr('Ktorý vzorec použiješ?','Which formula will you use?'),o,t),f3=(x,y)=>troj(a,b,[x,'',y],1);
+  const sar=y=>kresli({P:[[0,b/2],[a/2,0],[a,b/2],[a/2,b]],Q:[{a:[[0,b/2],[a,b/2]]},{a:[[a/2,0],[a/2,b]]}],T:[{p:[a/2,0],t:`${Uh(1)} = ${a} cm`,y:22},{p:[a,b/2],t:y,x:10,y:6,k:'start'}]});
+  const li=(y,x=c+' m')=>lich(a,c,(a-c)*.35,v,[a+' m','',x],y),vl=`${s} = (a + c) ${X()} ${Vy()} ${D()} 2`,sl=pocitaj(tr('Vypočítaj obsah lichobežníka.','Calculate the area of the trapezium.'),`${s} = (${a} + ${c}) ${X()} ${v} ${D()} 2`,S,'m²',`${a} + ${c} = ${a+c}, ${a+c} ${X()} ${v} = ${N((a+c)*v)}`);
+  const hl=tr('Základne sčítaj, vynásob výškou a vydeľ dvoma.','Add the bases, multiply by the height and divide by two.'),VL=[vl,`${s} = a ${X()} ${Vy()}`,`${s} = a + c + ${Vy()}`];
+  if(l==0){
+   if(m==0)return z(tr(`Šarkan má tvar kosoštvorca s uhlopriečkami ${a} cm a ${b} cm. Koľko cm² papiera je na ňom?`,`A kite has the shape of a rhombus with diagonals of ${a} cm and ${b} cm. How many cm² of paper does it have?`),S,'cm²',[kt(tr('Poznáme obidve uhlopriečky.','We know both diagonals.'),[`${s} = (${Uh(1)} ${X()} ${Uh(2)}) ${D()} 2`,`${s} = ${Uh(1)} ${X()} ${Uh(2)}`]),pocitaj(tr('Vynásob uhlopriečky.','Multiply the diagonals.'),`${a} ${X()} ${b}`,a*b,'cm²',tr('Násob písomne.','Multiply on paper.')),pocitaj(tr('Vydeľ dvoma.','Divide by two.'),`${N(a*b)} ${D()} 2`,S,'cm²',tr('Kosoštvorec je polovica obdĺžnika.','The rhombus is half of a rectangle.'))],()=>sar(`${Uh(2)} = ${b} cm`),tr(`Je to ${U(S/100,'dm²')} papiera.`,`That is ${U(S/100,'dm²')} of paper.`));
+   if(m==1)return z(tr(`Plachta lode má tvar pravouhlého trojuholníka s odvesnami ${a} m a ${b} m. Koľko m² látky je na nej?`,`A sail has the shape of a right-angled triangle with legs of ${a} m and ${b} m. How many m² of fabric does it have?`),S,'m²',[kt(tr('Trojuholník je polovica obdĺžnika.','The triangle is half of a rectangle.'),[`${s} = (a ${X()} b) ${D()} 2`,`${s} = a ${X()} b`]),pocitaj(tr('Vynásob odvesny.','Multiply the legs.'),`${a} ${X()} ${b}`,a*b,'m²',tr('To je obsah celého obdĺžnika.','This is the area of the whole rectangle.')),pocitaj(tr('Vydeľ dvoma.','Divide by two.'),`${a*b} ${D()} 2`,S,'m²',tr('Plachta je polovica obdĺžnika.','The sail is half of the rectangle.'))],()=>f3(a+' m',b+' m'),tr(`Z obdĺžnika látky ${a} m a ${b} m by sa dali ušiť dve také plachty.`,`Two such sails could be made from a rectangle of fabric ${a} m by ${b} m.`));
+   const q=r6(a/4+1),w=r6(q*b);return z(tr(`Šikmé parkovacie miesto má tvar kosodĺžnika so stranou ${N(q)} m a výškou na túto stranu ${N(b)} m. Akú plochu zaberá?`,`An angled parking space has the shape of a parallelogram with a side of ${N(q)} m and a height to this side of ${N(b)} m. What area does it take up?`),w,'m²',[kt(tr('Kosodĺžnik sa dá zložiť na obdĺžnik so stranami a, v.','A parallelogram can be rearranged into a rectangle with sides a, h.'),[`${s} = a ${X()} ${Vy()}`,`${s} = a ${X()} ${Vy()} ${D()} 2`]),pocitaj(DOS(),`${s} = ${N(q)} ${X()} ${N(b)}`,w,'m²',tr('Vynásob stranu a výšku na ňu.','Multiply the side and the height to it.'))],()=>rov(q,b*.35,b,[U(q,'m')],U(b,'m')),tr('Kolmé parkovacie miesto s rovnakými rozmermi má rovnaký obsah.','A perpendicular parking space with the same dimensions has the same area.'))}
+  if(l==1){
+   if(m==0)return z(tr(`Časť strechy má tvar lichobežníka so základňami ${a} m a ${c} m a výškou ${v} m. Na 1 m² treba ${k} škridiel. Koľko škridiel potrebujeme?`,`A part of a roof is a trapezium with bases of ${a} m and ${c} m and a height of ${v} m. 1 m² needs ${k} roof tiles. How many tiles do we need?`),S*k,tr('ks','pcs'),[kt(hl,VL),sl,pocitaj(tr('Vypočítaj počet škridiel.','Calculate the number of tiles.'),`${N(S)} ${X()} ${k}`,S*k,'',tr('Obsah vynásob počtom škridiel na 1 m².','Multiply the area by the number of tiles per 1 m².'))],()=>li(v+' m'),tr('V skutočnosti sa kupuje o niečo viac, lebo niektoré škridly treba rezať.','In practice you buy a few more, because some tiles have to be cut.'));
+   if(m==1)return z(tr(`Pole má tvar lichobežníka so základňami ${a} m a ${c} m a výškou ${v} m. Koľko árov má pole?`,`A field is a trapezium with bases of ${a} m and ${c} m and a height of ${v} m. How many ares does the field have?`),S/100,'a',[kt(hl,VL),sl,krokPrem(S,'m²','a',tr('Premeň na áre.','Convert to ares.'))],()=>li(v+' m'),tr(`Je to ${U(S/1e4,'ha')}.`,`That is ${U(S/1e4,'ha')}.`));
+   return z(tr(`Stavebný pozemok má tvar pravouhlého trojuholníka s odvesnami ${a} m a ${b} m. Koľko eur stojí, ak 1 m² stojí ${k} €?`,`A building plot is a right-angled triangle with legs of ${a} m and ${b} m. How many euros does it cost if 1 m² costs ${k} €?`),S*k,'€',[kt(tr('Trojuholník je polovica obdĺžnika.','The triangle is half of a rectangle.'),[`${s} = (a ${X()} b) ${D()} 2`,`${s} = a ${X()} b`,`${s} = 2 ${X()} (a + b)`]),pocitaj(tr('Vypočítaj obsah pozemku.','Calculate the area of the plot.'),`${s} = ${a} ${X()} ${b} ${D()} 2`,S,'m²',`${a} ${X()} ${b} = ${N(a*b)}`),pocitaj(tr('Vypočítaj cenu.','Calculate the cost.'),`${N(S)} ${X()} ${k}`,S*k,'€',tr('Obsah vynásob cenou za 1 m².','Multiply the area by the price per 1 m².'))],()=>f3(a+' m',b+' m'),tr(`Pozemok má ${U(S/100,'a')}.`,`The plot has an area of ${U(S/100,'a')}.`))}
+  if(m==0)return z(tr(`Pole má tvar lichobežníka so základňami ${a} m a ${c} m. Jeho výmera je ${N(S/100)} a. Ako ďaleko sú od seba rovnobežné strany poľa?`,`A field is a trapezium with bases of ${a} m and ${c} m. Its area is ${N(S/100)} a (ares). How far apart are the parallel sides of the field?`),v,'m',[krokPrem(S/100,'a','m²',tr('Premeň výmeru na m².','Convert the area to m².')),pocitaj(tr('Vypočítaj dvojnásobok obsahu.','Calculate twice the area.'),`2 ${X()} ${N(S)}`,2*S,'m²',tr('Platí (a + c) · v = 2 · S.','We know that (a + c) × h = 2 × A.')),pocitaj(tr('Sčítaj základne.','Add the bases.'),`${a} + ${c}`,a+c,'m',tr('Základne sú rovnobežné strany.','The bases are the parallel sides.')),pocitaj(tr('Vypočítaj výšku, teda hľadanú vzdialenosť.','Calculate the height, which is the distance we want.'),`${N(2*S)} ${D()} ${a+c}`,v,'m',tr('Dvojnásobok obsahu vydeľ súčtom základní.','Divide twice the area by the sum of the bases.'))],i=>li(i>3?v+' m':'?'),`${PRK()}: (${a} + ${c}) ${X()} ${v} ${D()} 2 = ${N(S)}`);
+  if(m==1){const w=S*k;return z(tr(`Za plachtu v tvare pravouhlého trojuholníka sme zaplatili ${N(w)} €. Jeden m² látky stál ${k} €. Jedna odvesna meria ${a} m. Koľko metrov meria druhá odvesna?`,`We paid ${N(w)} € for a sail in the shape of a right-angled triangle. One m² of fabric cost ${k} €. One leg is ${a} m long. How many metres long is the other leg?`),b,'m',[pocitaj(tr('Z ceny vypočítaj obsah plachty.','Use the cost to calculate the area of the sail.'),`${s} = ${N(w)} ${D()} ${k}`,S,'m²',tr('Celkovú cenu vydeľ cenou za 1 m².','Divide the total cost by the price per 1 m².')),pocitaj(tr('Vypočítaj dvojnásobok obsahu.','Calculate twice the area.'),`2 ${X()} ${N(S)}`,2*S,'m²',tr('To je obsah celého obdĺžnika, a · b.','This is the area of the whole rectangle, a × b.')),pocitaj(tr('Vypočítaj druhú odvesnu.','Calculate the other leg.'),`${N(2*S)} ${D()} ${a}`,b,'m',tr('Vydeľ známou odvesnou.','Divide by the known leg.'))],i=>f3(a+' m',i>2?b+' m':'?'),`${PRK()}: ${a} ${X()} ${b} ${D()} 2 = ${N(S)}, ${N(S)} ${X()} ${k} = ${N(w)}`)}
+  return z(tr(`Na šarkana v tvare kosoštvorca sa spotrebovalo ${N(S)} cm² papiera. Jedna palička (uhlopriečka) má dĺžku ${a} cm. Akú dĺžku v cm má druhá palička?`,`A rhombus-shaped kite took ${N(S)} cm² of paper. One stick (diagonal) is ${a} cm long. How many cm long is the other stick?`),b,'cm',[kt(tr('Platí u₁ · u₂ = 2 · S.','We know that d₁ × d₂ = 2 × A.'),[`${Uh(2)} = 2 ${X()} ${s} ${D()} ${Uh(1)}`,`${Uh(2)} = ${s} ${D()} ${Uh(1)}`,`${Uh(2)} = ${s} ${D()} 4`]),pocitaj(tr('Vypočítaj dvojnásobok obsahu.','Calculate twice the area.'),`2 ${X()} ${N(S)}`,2*S,'cm²',tr('Kosoštvorec je polovica obdĺžnika.','The rhombus is half of a rectangle.')),pocitaj(tr('Vydeľ známou uhlopriečkou.','Divide by the known diagonal.'),`${N(2*S)} ${D()} ${a}`,b,'cm',tr('Deľ písomne.','Divide on paper.'))],i=>sar(`${Uh(2)} = ${i>2?b+' cm':'?'}`),`${PRK()}: ${a} ${X()} ${b} ${D()} 2 = ${N(S)}`)}}
+};
+/* obvod štvorca a kosoštvorca: o = 4 · a */
+function stvorO(n,co,st,f){return{n,
+ r:l=>tr('Všetky štyri strany sú rovnako dlhé. ','All four sides have the same length. ')+(l<2?tr('Obvod je <b>o = 4 · a</b>.','The perimeter is <b>P = 4 × a</b>.'):tr('Obrátený príklad: poznáme obvod a hľadáme stranu, <b>a = o : 4</b>.','A reverse problem: we know the perimeter and look for the side, <b>a = P ÷ 4</b>.')),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:l==2?R(5,99)/pick([1,2]):z.w?R(2,30):cis(z,2,l?25:20)}))},
+ mk(p){const{u,a}=p,O=r6(4*a),o=Ob(),A=dm(p,'a',a,1);
+  if(p.l<2)return{task:zad(co,[A],p,u),word:1,q:`${o} (${u}) =`,ans:[O],u,steps:[...premR(p,a),vzor(p,VO(),[`${o} = 4 ${X()} a`,`${o} = a ${X()} a`,`${o} = 2 ${X()} a`],HO()),pocitaj(DOS(),`${o} = 4 ${X()} ${N(a)}`,O,u,tr('Štyri rovnaké strany.','Four equal sides.'))],fig:()=>f(p,A),end:`${PRK()}: ${N(a)} + ${N(a)} + ${N(a)} + ${N(a)} = ${N(O)}`};
+  return{task:zad(st,[tr('jeho obvod je ','its perimeter is ')+`${o} = ${U(O,u)}`],p),word:1,q:`a (${u}) =`,ans:[a],u,steps:[vzor(p,tr('Ako vypočítaš stranu a?','How do you calculate the side a?'),[`a = ${o} ${D()} 4`,`a = ${o} ${X()} 4`,`a = ${o} ${D()} 2`],tr('Obvod tvoria štyri rovnaké strany.','The perimeter is made of four equal sides.')),pocitaj(DOS(),`a = ${N(O)} ${D()} 4`,a,u,tr('Obvod rozdeľ na štyri rovnaké časti.','Split the perimeter into four equal parts.'))],fig:i=>f(p,i>1?A:'a = ?'),end:`${PRK()}: 4 ${X()} ${N(a)} = ${N(O)}`}},
+ own:own(()=>['a (cm)'],[7],([a])=>({a}))}}
+/* obvod obdĺžnika a kosodĺžnika: o = 2 · (a + b) */
+function rovnoO(n,ob,f){return{n,
+ r:l=>tr('Protiľahlé strany sú rovnako dlhé. ','Opposite sides have the same length. ')+(l<2?tr('Obvod je <b>o = 2 · (a + b)</b>.','The perimeter is <b>P = 2 × (a + b)</b>.'):tr('Obrátený príklad: polovica obvodu je a + b, preto <b>b = o : 2 − a</b>.','A reverse problem: half of the perimeter is a + b, so <b>b = P ÷ 2 − a</b>.')),
+ gen:l=>{const z=zaklad(l);return tvar(z,()=>({a:cis(z,4,l?25:16),b:cis(z,2,l?18:12)}),p=>p.a>p.b&&p.a<p.b*3.5)},
+ mk(p){const{u,a,b}=p,s=r6(a+b),O=r6(2*s),o=Ob(),A=dm(p,'a',a),B=dm(p,'b',b,1);
+  if(p.l<2)return{task:zad(['obvod '+ob[0],'the perimeter of '+ob[1]],[A,B],p,u),word:1,q:`${o} (${u}) =`,ans:[O],u,steps:[...premR(p,b),vzor(p,VO(),[`${o} = 2 ${X()} (a + b)`,`${o} = a ${X()} b`,`${o} = a + b`],HO()),pocitaj(tr('Sčítaj susedné strany.','Add two neighbouring sides.'),`${N(a)} + ${N(b)}`,s,u,'a + b'),pocitaj(tr('Vynásob dvoma.','Multiply by two.'),`${o} = 2 ${X()} ${N(s)}`,O,u,tr('Každá strana je v obvode dvakrát.','Each side is in the perimeter twice.'))],fig:()=>f(p,[A,B]),end:`${PRK()}: ${N(a)} + ${N(b)} + ${N(a)} + ${N(b)} = ${N(O)}`};
+  return{task:zad(['stranu b '+ob[0],'the side b of '+ob[1]],[`${o} = ${U(O,u)}`,A],p),word:1,q:`b (${u}) =`,ans:[b],u,steps:[vzor(p,tr('Ako vypočítaš stranu b?','How do you calculate the side b?'),[`b = ${o} ${D()} 2 − a`,`b = ${o} − a`,`b = ${o} ${D()} a`],tr('V obvode je každá strana dvakrát.','Each side is in the perimeter twice.')),pocitaj(tr('Koľko je a + b? Je to polovica obvodu.','What is a + b? It is half of the perimeter.'),`${N(O)} ${D()} 2`,s,u,tr('Obvod vydeľ dvoma.','Divide the perimeter by two.')),pocitaj(tr('Odčítaj známu stranu.','Subtract the known side.'),`b = ${N(s)} − ${N(a)}`,b,u,tr('Od súčtu strán odčítaj stranu a.','Subtract the side a from the sum of the sides.'))],fig:i=>f(p,[A,i>2?dm(p,'b',b):'b = ?']),end:`${PRK()}: 2 ${X()} (${N(a)} + ${N(b)}) = ${N(O)}`}},
+ own:own(()=>['a (cm)','b (cm)'],[8,5],([a,b])=>({a,b}))}}
+/* obsah kosoštvorca a kosodĺžnika: S = a · v; x = posun hornej strany; k: 0 výška, 1 strana, 2 z obvodu kosoštvorca */
+function rovS(p,ob,x){
+ const{u,a,b,v,k}=p,S=r6(a*v),s=Sb(),h=Vy(),o=Ob(),u2=sq(u),A=dm(p,'a',a),H=dm(p,h,v,1),B=b?dm(p,'b',b):'',vn=tr('výška na stranu a je ','the height to the side a is '),f=(y,t)=>rov(a,x,v,[y,B],t);
+ const vs=vzor(p,VS(),[`${s} = a ${X()} ${h}`,`${s} = a ${X()} ${h} ${D()} 2`,b?`${s} = a ${X()} b`:`${s} = 2 ${X()} (a + ${h})`],tr('Odstrihnutý trojuholník presunieme na druhú stranu a vznikne obdĺžnik so stranami a, v.','Move the cut-off triangle to the other side and you get a rectangle with sides a, h.')),ps=pocitaj(DOS(),`${s} = ${N(a)} ${X()} ${N(v)}`,S,u2,tr('Vynásob stranu a výšku na ňu.','Multiply the side and the height to it.'));
+ if(p.l<2)return{task:zad(['obsah '+ob[0],'the area '+ob[1]],[A,...(b?[B]:[]),vn+H],p,u2),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,steps:[...premR(p,v),vs,ps],fig:()=>f(A,H),end:(b?tr('Stranu b sme nepotrebovali. ','We did not need the side b. '):'')+tr('Obdĺžnik nakreslený prerušovanou čiarou má rovnaký obsah.','The rectangle drawn with the dashed line has the same area.')};
+ if(k==2)return{task:zad(['obsah '+ob[0],'the area '+ob[1]],[`${o} = ${U(4*a,u)}`,tr('výška ','height ')+H],p),word:1,q:`${s} (${u2}) =`,ans:[S],u:u2,steps:[pocitaj(tr('Z obvodu vypočítaj stranu.','Use the perimeter to calculate the side.'),`a = ${N(4*a)} ${D()} 4`,a,u,tr('Kosoštvorec má štyri rovnaké strany.','A rhombus has four equal sides.')),vs,ps],fig:i=>f(i?A:'a = ?',H),end:`${PRK()}: 4 ${X()} ${N(a)} = ${N(4*a)}`};
+ const[n,d,y,w]=k?['a',h,a,v]:[h,'a',v,a];
+ return{task:zad(k?['stranu a '+ob[0],'the side a '+ob[1]]:['výšku na stranu a '+ob[0],'the height to the side a '+ob[1]],[`${s} = ${U(S,u2)}`,k?vn+H:A],p),word:1,q:`${n} (${u}) =`,ans:[y],u,
+  steps:[vzor(p,k?tr('Ako vypočítaš stranu a?','How do you calculate the side a?'):tr('Ako vypočítaš výšku?','How do you calculate the height?'),[`${n} = ${s} ${D()} ${d}`,`${n} = ${s} ${X()} ${d}`,`${n} = 2 ${X()} ${s} ${D()} ${d}`],tr('Platí a · v = S.','We know that a × h = A.')),pocitaj(DOS(),`${n} = ${N(S)} ${D()} ${N(w)}`,y,u,tr(`Ktorým číslom treba vynásobiť ${N(w)}, aby vyšlo ${N(S)}?`,`By what number must you multiply ${N(w)} to get ${N(S)}?`))],
+  fig:i=>k?f(i>1?A:'a = ?',H):f(A,i>1?H:h+' = ?'),end:`${PRK()}: ${N(a)} ${X()} ${N(v)} = ${N(S)}`}}
+/* kosodĺžnik: z výšky na stranu a vypočítať výšku na stranu b */
+function dveV(p){
+ const{u,a,b,v}=p,S=r6(a*v),w=r6(S/b),s=Sb(),u2=sq(u),h=Vy(),x=Math.sqrt(b*b-v*v),q=a*x/(b*b),va=sub(h,'a'),vb=sub(h,'b'),A=dm(p,'a',a),B=dm(p,'b',b);
+ return{task:zad([`výšku ${vb} na stranu b kosodĺžnika`,`the height ${vb} to the side b of a parallelogram`],[A,B,`${va} = ${U(v,u)}`],p),word:1,q:`${vb} (${u}) =`,ans:[w],u,
+  steps:[pocitaj(tr('Zo strany a a výšky na ňu vypočítaj obsah.','Use the side a and the height to it to calculate the area.'),`${s} = ${N(a)} ${X()} ${N(v)}`,S,u2,tr('Vynásob stranu a výšku na ňu.','Multiply the side and the height to it.')),vzor(p,tr('Ako z obsahu vypočítaš výšku na stranu b?','How do you get the height to the side b from the area?'),[`${vb} = ${s} ${D()} b`,`${vb} = ${s} ${D()} a`,`${vb} = ${s} ${X()} b`],tr('Obsah je aj strana b krát výška na ňu.','The area is also the side b times the height to it.')),pocitaj(DOS(),`${vb} = ${N(S)} ${D()} ${N(b)}`,w,u,tr(`Ktorým číslom treba vynásobiť ${N(b)}, aby vyšlo ${N(S)}?`,`By what number must you multiply ${N(b)} to get ${N(S)}?`))],
+  fig:i=>rov(a,x,v,[A,B],0,{ob:0,H:i?[{z:[a,0],k:[x*q,v*q],s:[0,0],t:i>2?`${vb} = ${U(w,u)}`:vb+' = ?'}]:[{z:[x,v],k:[x,0],s:[a,0],t:`${va} = ${U(v,u)}`}]}),end:`${PRK()}: ${N(b)} ${X()} ${N(w)} = ${N(S)}`}}
+/* lichobežník zo strán: poloha vrcholu D */
+function lichXY({a,b,c,d}){const e=a-c,x=(d*d-b*b+e*e)/(2*e);return[x,Math.sqrt(Math.max(0,d*d-x*x))]}
+function lichOk(p){if(p.a<=p.c)return 0;const[x,y]=lichXY(p),e=p.a-p.c;return x>=0&&x<=e&&y>p.a*.28}
+
+const TABS=[['dlzka',['Jednotky dĺžky','Units of length'],['jo','jd','js']],['obsah',['Jednotky obsahu','Units of area'],['oo','od','os']],['stvorec',['Štvorec','Square'],['so','ss']],['obdlznik',['Obdĺžnik','Rectangle'],['bo','bs']],['trojuholnik',['Pravouhlý trojuholník','Right-angled triangle'],['to','ts']],['kosostvorec',['Kosoštvorec','Rhombus'],['ko','ks','ku']],['kosodlznik',['Kosodĺžnik','Parallelogram'],['do','ds']],['lichobeznik',['Lichobežník','Trapezium'],['lo','ls']],['ulohy',['Aplikačné úlohy','Word problems'],['pl','pd','zl','iu']]];
+const LV=[['Ľahká','Easy'],['Stredná','Medium'],['Ťažká','Hard']],ORD=TABS.flatMap(t=>t[2]);
+
+/* ---------- stav ---------- */
+let st={t:'jo',l:0,n:{}};
+try{const s=JSON.parse(localStorage.getItem('utvary-v1'));if(s&&TY[s.t]&&LV[s.l]&&s.n)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('utvary-v1',JSON.stringify(st))}catch(e){}};
+const tab=()=>TABS.find(t=>t[2].includes(st.t));
+let S,B; /* S: príklad p, i = hotové kroky, err, help, hint = pomôcka otvorená, demo = iba ukážka postupu */
+function start(p,x={}){S={p:p||TY[st.t].gen(st.l),i:0,err:0,help:0,hint:false,...x};B=TY[st.t].mk(S.p);if(S.demo)S.i=B.steps.length;render()}
+function choose(t){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start()}
+
+/* ---------- vykreslenie ---------- */
+const vysl=b=>b.ans.map((x,i)=>(i?` ${b.sep} `.replace(' ;',';'):'')+N(x)).join('');
+const doplnene=s=>s.ch?`<b>${s.ch.find(c=>c[1])[0]}</b>`:s.q.replace(/\{(\d)\}/g,(_,i)=>`<b>${N(s.a[i])}</b>`);
+const pole=s=>s.q.replace(/\{(\d)\}/g,(_,i)=>`<input data-i="${i}" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${tr('Doplň číslo','Fill in the number')}">`);
+function ctl(){
+ const t=tab(),T=TY[st.t],od=T.own;
+ $('#nav').innerHTML=TABS.map((x,i)=>`<a href="#${x[0]}"${x==t?' aria-current="page"':''}>${i+1}. ${tr(...x[1])}</a>`).join('');
+ $('#nav [aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#ctl').innerHTML=`<h2>${tr(...t[1])}</h2>
+ ${t[2].length>1?`<div class="seg" role="group" aria-label="${tr('Typ príkladu','Type of question')}">${t[2].map(k=>`<button type="button" data-t="${k}" aria-pressed="${k==st.t}"><span>${tr(...TY[k].n)}</span>${st.n[k]?`<span style="white-space:nowrap" aria-label="${tr('vyriešené','solved')}: ${st.n[k]}">✓ ${st.n[k]}</span>`:''}</button>`).join('')}</div>`:''}
+ <div role="group" aria-label="${tr('Náročnosť','Difficulty')}"><span class="lb">${tr('Náročnosť','Difficulty')}</span><div class="lv">${LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i==st.l}">${tr(...l)}</button>`).join('')}</div>${/^[sbtkdl]/.test(st.t)?`<p class="rule" style="margin-top:8px">${st.t[0]=='l'?tr('Ťažká: obmenené a obrátené príklady','Hard: varied and reverse problems'):tr('Ťažká: obrátené príklady','Hard: reverse problems')}</p>`:''}</div>
+ <button type="button" class="p" data-new>${tr('Nový príklad','New problem')}</button>
+ ${od?`<details><summary>${tr('Zadať vlastný príklad','Enter your own problem')}</summary><form id="own" novalidate>${od.l().map((l,i)=>`<label>${l}<input inputmode="decimal" autocomplete="off" value="${N(od.d[i])}"></label>`).join('')}<button>${tr('Použiť','Use')}</button><p aria-live="polite"></p></form></details>`:''}
+ <p class="rule"><b>${tr('Pravidlo.','Rule.')}</b> ${T.r(S.p.l)}</p>`;
+}
+function render(vals){
+ ctl();
+ const n=B.steps.length,done=S.i>=n,s=B.steps[S.i],nx=ORD[ORD.indexOf(st.t)+1];
+ $('#stage').innerHTML=`<p class="task">${nz(B.task)}</p>${B.word?'':`<p class="big">${B.q}${B.qs||' ?'}</p>`}
+ <div class="fig">${B.fig(S.i)}</div>
+ <ol class="steps">${B.steps.slice(0,S.i).map((x,i)=>`<li><p>${i+1}. ${x.t}</p><div class="eq"${x.ch?' style="font-size:18px"':''}>${doplnene(x)}</div></li>`).join('')}
+ ${done?'':`<li><p id="kr"><b>${tr(`Krok ${S.i+1} z ${n}.`,`Step ${S.i+1} of ${n}.`)}</b> ${s.t}</p>
+ <form id="f" novalidate style="display:grid;gap:12px" aria-labelledby="kr">${s.ch?`<div class="ch">${s.ch.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div>`:`<div class="eq">${pole(s)}</div>`}
+ <p class="fb bad" aria-live="polite"></p>${S.hint?`<p class="hint">${s.h}</p>`:''}
+ <div class="act">${s.ch?'':`<button class="p">${tr('Skontrolovať','Check')}</button>`}${S.hint?'':`<button type="button" data-hint>${tr('Pomôcka','Hint')}</button>`}<button type="button" data-show>${tr('Ukázať tento krok','Show this step')}</button></div></form></li>`}</ol>
+ ${done?`<div class="end" tabindex="-1"><p class="okt"><b>${S.demo?tr('Postup riešenia','Solution'):S.err||S.help?tr('Hotovo, príklad je vyriešený.','Done, the problem is solved.'):tr('Výborne, bez jedinej chyby!','Excellent, no mistakes!')}</b></p>
+ <p class="big">${tr('Výsledok','Result')}: ${B.l?B.ans.map((x,i)=>`${B.l[i]} ${N(x)}${J(B.ul?B.ul[i]:B.u)}`).join(', '):(B.x?'x = ':'')+vysl(B)+J(B.u)}</p><p>${B.end}</p>
+ <div class="act"><button type="button" class="p" data-new>${tr('Ďalší príklad','Next problem')}</button>${nx?`<button type="button" data-t="${nx}">${tr('Ďalej','Go on')}: ${tr(...TY[nx].n)} →</button>`:`<button type="button" data-mat="test">${tr('Preskúšať sa','Test yourself')}</button>`}</div></div>`:''}`;
+ if(vals)$('#f')?.querySelectorAll('input').forEach((e,i)=>e.value=vals[i]??'');
+}
+const zaostri=()=>($('#f input, #f .ch button')||$('.end'))?.focus({preventScroll:false});
+function dalej(){
+ S.i++;S.hint=false;
+ if(S.i==B.steps.length){st.n[st.t]=(st.n[st.t]||0)+1;save();window.MAT?.practice('utvary',{err:S.err,help:S.help})}
+ render();zaostri();
+}
+function chyba(txt,zapocitaj=true){if(zapocitaj)S.err++;$('.fb').textContent=txt}
+
+document.addEventListener('submit',e=>{
+ if(e.target.id=='f'){
+  e.preventDefault();const s=B.steps[S.i];if(s.ch)return;
+  const inp=[...e.target.querySelectorAll('input')],v=inp.map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d);
+  inp.forEach(n=>n.classList.remove('w'));
+  if(v.includes(null)){chyba(tr('Doplň do každého políčka číslo.','Write a number in every box.'),false);inp[v.indexOf(null)].focus();return}
+  const eq=(x,y)=>Math.abs(x-y)<1e-9,by=inp.map(n=>s.a[+n.dataset.i]);
+  let ok=v.map((x,i)=>eq(x,by[i]));
+  if(ok.every(Boolean))return dalej();
+  inp.forEach((n,i)=>n.classList.toggle('w',!ok[i]));
+  chyba(s.a.length==2&&eq(v[0],by[1])&&eq(v[1],by[0])?tr('Čísla sú správne, ale v opačnom poradí.','The numbers are right, but in the wrong order.'):tr('Ešte to nie je správne. Prepočítaj červené políčka alebo si otvor pomôcku.','Not quite right. Check the red boxes or open the hint.'));
+  inp[ok.indexOf(false)].select();
+ }
+ if(e.target.id=='own'){
+  e.preventDefault();const v=[...e.target.querySelectorAll('input')].map(n=>MAT.num(n.value)).map(x=>x&&x.n/x.d),er=e.target.querySelector('p');
+  if(v.some(x=>!x||x<0||x>100000||!des(x,3))){er.textContent=tr('Zadaj kladné čísla, najviac 100 000 a najviac 3 desatinné miesta.','Enter positive numbers up to 100,000 with at most 3 decimal places.');return}
+  const p=TY[st.t].own.mk(v);
+  if(!p||typeof p=='string'){er.textContent=p||tr('Pri týchto číslach nevyjde presný výsledok. Zvoľ iné.','These numbers do not give an exact result. Choose others.');return}
+  start(p);$('#stage').scrollIntoView({block:'nearest'});zaostri();
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('main button');if(!b)return;const d=b.dataset;
+ if(d.t){choose(d.t);if(b.closest('#stage')){scrollTo(0,0);zaostri()}else $(`#ctl [data-t="${d.t}"]`)?.focus({preventScroll:true})}
+ else if(d.l){st.l=+d.l;save();start();$(`#ctl [data-l="${d.l}"]`).focus({preventScroll:true})}
+ else if('new' in d){start();$('.task').scrollIntoView({block:'nearest'});zaostri()}
+ else if('hint' in d){const v=[...document.querySelectorAll('#f input')].map(n=>n.value);S.hint=true;S.help++;render(v);zaostri()}
+ else if('show' in d){S.help++;dalej()}
+ else if(d.c){if(B.steps[S.i].ch[+d.c][1])dalej();else{b.disabled=true;chyba(tr('To nie je správne. Skús ešte raz alebo si otvor pomôcku.','That is not right. Try again or open the hint.'))}}
+});
+addEventListener('hashchange',()=>{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())choose(t[2][0])});
+
+/* rozpracovaný príklad prežije prepnutie jazyka */
+JAZYK.drz('utvary',()=>({t:st.t,S,v:[...document.querySelectorAll('#f input')].map(n=>n.value)}));
+const pr=JAZYK.stav('utvary');
+if(pr&&TY[pr.t]){st.t=pr.t;S=pr.S;B=TY[st.t].mk(S.p);render(pr.v)}
+else{const t=TABS.find(t=>t[0]==location.hash.slice(1));if(t&&t!=tab())st.t=t[2][0];start()}
+
+/* ---------- preskúšanie ---------- */
+MAT.app({
+ id:'utvary',name:['Obvod a obsah','Perimeter and area'],levels:LV,
+ types:ORD.map(id=>({id,name:TY[id].n})),
+ gradTxt:['postupne zo všetkých deviatich častí','from all nine parts, one after another'],
+ get grad(){return[[pick(['jo','jd']),0],[pick(['oo','od']),0],[pick(['so','ss']),0],[pick(['bo','bs']),1],[pick(['to','ts']),1],[pick(['ko','ks','ku']),1],[pick(['do','ds']),1],[pick(['lo','ls']),2],[pick(['pl','pd']),1],[pick(['zl','iu']),2]]},
+ gen:(t,l)=>TY[t].gen(l),
+ ask(t,p){
+  const b=TY[t].mk(p),sol=(b.fl?b.ans.map((x,i)=>`${b.fl[i]} ${N(x)}`).join('; '):vysl(b))+J(b.u),task=nz(b.tt||b.task);
+  return{task:task+(b.of?b.fig(0):''),q:b.q+(b.qs||''),sol,f:b.ans.map((_,i)=>({kind:'num',l:b.fl?b.fl[i]:'',a:b.l?b.l[i]:tr('Výsledok','Result')})),
+   full:b.of?`<span style="font-weight:600;font-size:17px">${b.full}</span> ${sol}`:`${b.word?`<span style="font-weight:600;font-size:17px">${task}</span> `:''}${b.fl?'':b.word?b.x?'x = ':'':b.q+' '}${sol}`};
+ },
+ check(t,p,v){const a=TY[t].mk(p).ans,x=v.map(s=>MAT.num(s));return x.includes(null)?null:x.every((y,i)=>Math.abs(y.n/y.d-a[i])<1e-9)},
+ open(t,p){st.t=t;save();history.replaceState(null,'','#'+tab()[0]);start(p,{demo:true})}
+});
+window.UTVARY={TY,ORD,vysl,now(){const s=B.steps[S.i];return{...s,ch:s.ch?s.ch.findIndex(c=>c[1]):-1}}};
+}
+</script>
+</body>
+</html>
